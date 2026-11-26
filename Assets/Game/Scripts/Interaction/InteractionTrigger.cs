@@ -1,23 +1,31 @@
 using UnityEngine;
+
 public enum InteractionType
 {
     Crafting,
     EquipmentInventory,
-    AdvancedMaterialInventory
+    AdvancedMaterialInventory,
+    PotionCrafting,
+    LevelUp
 }
+
 public class InteractionTrigger : MonoBehaviour
 {
     [SerializeField] private bool isDetected;
     [SerializeField] private InteractionType interactionType;
+    [SerializeField] private InteractionBubble interactionBubble;
+    private AvatarButtonUI avatarButtonUI;
 
     public bool IsDetected => isDetected;
+
+    private void Start()
+    {
+        avatarButtonUI = PersistentCanvas.Instance.GetComponentInChildren<AvatarButtonUI>(true);
+    }
 
     public void SetDetected(bool value)
     {
         isDetected = value;
-
-        if (PersistentCanvas.Instance == null)
-            return;
 
         if (isDetected)
         {
@@ -34,21 +42,34 @@ public class InteractionTrigger : MonoBehaviour
         switch (interactionType)
         {
             case InteractionType.Crafting:
-                PersistentCanvas.Instance.CraftingPanelButtonUI.Open();
+                interactionBubble.Show();
                 break;
 
             case InteractionType.EquipmentInventory:
-                PersistentCanvas.Instance.EquipmentButtonUI.Open();
+                interactionBubble.Show();
                 break;
 
             case InteractionType.AdvancedMaterialInventory:
-                PersistentCanvas.Instance.AdvancedMaterialButtonUI.Open();
+                interactionBubble.Show();
+                break;
+
+            case InteractionType.PotionCrafting:
+                interactionBubble.Show();
+                break;
+            case InteractionType.LevelUp:
+                interactionBubble.Show();
                 break;
         }
     }
 
     private void CloseInteraction()
     {
+        if (interactionBubble != null)
+            interactionBubble.Hide();
+
+        if (PersistentCanvas.Instance == null)
+            return;
+
         switch (interactionType)
         {
             case InteractionType.Crafting:
@@ -62,6 +83,17 @@ public class InteractionTrigger : MonoBehaviour
             case InteractionType.AdvancedMaterialInventory:
                 PersistentCanvas.Instance.AdvancedMaterialButtonUI.Close();
                 break;
+
+            case InteractionType.PotionCrafting:
+                PersistentCanvas.Instance.PotionPanelUI.Close();
+                break;
+
+            case InteractionType.LevelUp:
+                PersistentCanvas.Instance.LevelUpPanelUI.Close();
+                break;
         }
+
+        if (avatarButtonUI != null)
+            avatarButtonUI.Close();
     }
 }

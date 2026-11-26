@@ -11,16 +11,6 @@ public class AdvancedMaterialButtonUI : MonoBehaviour
     [SerializeField] private BackpackUI backpackUI;
     [SerializeField] private CraftingPanelButtonUI craftingPanelButtonUI;
 
-    public void Toggle()
-    {
-        if (isPanelOpen)
-        {
-            Close();
-            return;
-        }
-
-        Open();
-    }
     public void Close()
     {
         isPanelOpen = false;
@@ -32,8 +22,6 @@ public class AdvancedMaterialButtonUI : MonoBehaviour
     public void Open()
     {
         avatarButtonUI.Close();
-        equipmentButtonUI.Close();
-        craftingPanelButtonUI.Close();
 
         isPanelOpen = true;
 

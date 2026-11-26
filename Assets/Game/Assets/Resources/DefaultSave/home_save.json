@@ -1,16 +1,21 @@
 {
     "playerSaveData": {
-        "level": 1,
-        "currentExp": 0,
-        "expToNextLevel": 1000,
-        "baseHp": 1000,
-        "currentHpRatio": 1.0,
-        "baseHpDamage": 100,
-        "baseStabilityDamage": 100,
-        "baseDefense": 10,
-        "baseAttackSpeed": 1.0,
-        "baseMoveSpeed": 1.0
-    },
+    "level": 1,
+    "currentExp": 0,
+    "expToNextLevel": 1000,
+
+    "potentialPoint": 0,
+    "summonCapacityCost": 1,
+
+    "baseHp": 1000,
+    "currentHpRatio": 1.0,
+    "baseHpDamage": 100,
+    "baseStabilityDamage": 100,
+    "baseDefense": 10,
+    "baseAttackSpeed": 1.0,
+    "baseMoveSpeed": 1.0,
+    "summonCapacity": 0
+},
     "basicMaterialSaveData": {
         "chitinFragment": 0,
         "proteinFiber": 0,

@@ -22,6 +22,9 @@ public class PlayerSaveData
     public int currentExp;
     public int expToNextLevel;
 
+    public int potentialPoint;
+    public int summonCapacityCost;
+
     public int baseHp;
     public float currentHpRatio;
 
@@ -30,6 +33,7 @@ public class PlayerSaveData
     public int baseDefense;
     public float baseAttackSpeed;
     public float baseMoveSpeed;
+    public int summonCapacity;
 }
 [Serializable]
 public class BasicMaterialSaveData

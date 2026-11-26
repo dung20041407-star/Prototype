@@ -15,34 +15,17 @@ public class EquipmentButtonUI : MonoBehaviour
 
     [SerializeField] private CraftingPanelButtonUI craftingPanelButtonUI;
 
-    public void Toggle()
-    {
-        if (isPanelOpen)
-        {
-            Close();
-            return;
-        }
-
-        Open();
-    }
-
     public void Close()
     {
         isPanelOpen = false;
-
         backpackPanel.SetActive(false);
         equipmentInventoryPanel.SetActive(false);
     }
     public void Open()
     {
         avatarButtonUI.Close();
-        advancedMaterialButtonUI.Close();
-        craftingPanelButtonUI.Close();
-
         isPanelOpen = true;
-
         backpackUI.SetMode(BackpackMode.TransferToEquipment);
-
         backpackPanel.SetActive(true);
         equipmentInventoryPanel.SetActive(true);
     }

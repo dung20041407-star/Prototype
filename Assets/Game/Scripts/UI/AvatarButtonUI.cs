@@ -9,6 +9,7 @@ public class AvatarButtonUI : MonoBehaviour
     [SerializeField] private GameObject craftingPanel;
     [SerializeField] private GameObject equipmentInventoryPanel;
     [SerializeField] private GameObject advancedMaterialInventoryPanel;
+    [SerializeField] private GameObject potionCraftingPanel;
 
     [SerializeField] private BasicMaterialPanelUI basicMaterialPanelUI;
 
@@ -20,6 +21,10 @@ public class AvatarButtonUI : MonoBehaviour
     [SerializeField] private BackpackUI backpackUI;
 
     [SerializeField] private CraftingPanelButtonUI craftingPanelButtonUI;
+
+    [SerializeField] private PotionPanelUI potionPanelUI;
+
+    [SerializeField] private LevelUpPanelUI levelUpPanelUI;
 
     public void Toggle()
     {
@@ -38,14 +43,16 @@ public class AvatarButtonUI : MonoBehaviour
         backpackPanel.SetActive(false);
         playerStatsPanel.SetActive(false);
         equipmentPanel.SetActive(false);
-        craftingPanel.SetActive(false);
-        equipmentInventoryPanel.SetActive(false);
-        advancedMaterialInventoryPanel.SetActive(false);
+        craftingPanelButtonUI.Close();
+        equipmentButtonUI.Close();
+        advancedMaterialButtonUI.Close();
+        potionPanelUI.Close();
+        levelUpPanelUI.Close();
         basicMaterialPanelUI.Open();
     }
     public void Open()
     {
-        if (craftingPanelButtonUI.IsPanelOpen || equipmentButtonUI.IsPanelOpen || advancedMaterialButtonUI.IsPanelOpen)
+        if (craftingPanelButtonUI.IsPanelOpen || equipmentButtonUI.IsPanelOpen || advancedMaterialButtonUI.IsPanelOpen || potionPanelUI.IsPanelOpen || levelUpPanelUI.IsPanelOpen)
         {
             Close();
             return;
@@ -54,6 +61,8 @@ public class AvatarButtonUI : MonoBehaviour
         advancedMaterialButtonUI.Close();
         craftingPanelButtonUI.Close();
         basicMaterialPanelUI.Close();
+        potionPanelUI.Close();
+        levelUpPanelUI.Close();
         isPanelOpen = true;
 
         backpackUI.SetMode(BackpackMode.Equipment);

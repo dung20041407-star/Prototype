@@ -21,6 +21,7 @@ public class SaveSystem : MonoBehaviour
     [SerializeField] private List<EquipmentSO> equipmentSOs;
     [SerializeField] private List<AdvancedMaterialSO> advancedMaterialSOs;
     [SerializeField] private List<HealingPotionSO> healingPotionSOs;
+    private bool isLoaded;
 
     private void Awake()
     {
@@ -42,14 +43,12 @@ public class SaveSystem : MonoBehaviour
     private void Start()
     {
         LoadHome();
-    }
-
-    private void Update()
-    {
+        isLoaded = true;
     }
 
     public void SaveHome()
     {
+        if (!isLoaded) return;
         HomeSaveData data = new HomeSaveData();
 
         data.playerSaveData = new PlayerSaveData();
@@ -69,6 +68,8 @@ public class SaveSystem : MonoBehaviour
         data.playerSaveData.level = levelSystem.Level;
         data.playerSaveData.currentExp = levelSystem.CurrentExp;
         data.playerSaveData.expToNextLevel = levelSystem.ExpToNextLevel;
+        data.playerSaveData.potentialPoint = levelSystem.PotentialPoint;
+        data.playerSaveData.summonCapacityCost = levelSystem.SummonCapacityCost;
 
 
         // =========================
@@ -81,6 +82,7 @@ public class SaveSystem : MonoBehaviour
         data.playerSaveData.baseDefense = playerStats.BaseDefense;
         data.playerSaveData.baseAttackSpeed = playerStats.BaseAttackSpeed;
         data.playerSaveData.baseMoveSpeed = playerStats.BaseMoveSpeed;
+        data.playerSaveData.summonCapacity = playerStats.SummonCapacity;
         data.playerSaveData.currentHpRatio = playerStats.CurrentHpRatio;
 
 
@@ -171,6 +173,7 @@ public class SaveSystem : MonoBehaviour
 
         // 11. Disassembler
         LoadDisassembler(data.disassemblerSaveData);
+        Debug.Log("LOAD!!!");
     }
     public BackpackSaveData SaveBackpack()
     {

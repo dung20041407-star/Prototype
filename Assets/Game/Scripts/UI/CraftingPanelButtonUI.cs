@@ -4,7 +4,6 @@ public class CraftingPanelButtonUI : MonoBehaviour
 {
     [SerializeField] private GameObject EquipmentCraftingPanel;
     [SerializeField] private GameObject EquipmentRepairingPanel;
-    [SerializeField] private GameObject PotionCraftingPanel;
     [SerializeField] private GameObject DisassemblerPanel;
     [SerializeField] private GameObject backpackPanel;
     [SerializeField] private BackpackUI backpackUI;
@@ -15,14 +14,13 @@ public class CraftingPanelButtonUI : MonoBehaviour
     [SerializeField] private EquipmentButtonUI equipmentButtonUI;
     [SerializeField] private AvatarButtonUI avatarButtonUI;
 
-    private bool isPanelOpen;
+    [SerializeField] private bool isPanelOpen;
     public bool IsPanelOpen => isPanelOpen;
     public void ToggleEquipmentCraftingButtonPanel()
     {
         craftingSystem.ClearSelectedRecipe();
         EquipmentCraftingPanel.SetActive(true);
         EquipmentRepairingPanel.SetActive(false);
-        PotionCraftingPanel.SetActive(false);
         DisassemblerPanel.SetActive(false);
         backpackPanel.SetActive(true);
         backpackUI.SetMode(BackpackMode.None);
@@ -33,7 +31,6 @@ public class CraftingPanelButtonUI : MonoBehaviour
         craftingSystem.ClearSelectedRecipe();
         EquipmentRepairingPanel.SetActive(true);
         EquipmentCraftingPanel.SetActive(false);
-        PotionCraftingPanel.SetActive(false);
         DisassemblerPanel.SetActive(false);
         backpackPanel.SetActive(true);
         backpackUI.SetMode(BackpackMode.TransferToRepair);
@@ -44,7 +41,6 @@ public class CraftingPanelButtonUI : MonoBehaviour
         craftingSystem.ClearSelectedRecipe();
         EquipmentCraftingPanel.SetActive(false);
         EquipmentRepairingPanel.SetActive(false);
-        PotionCraftingPanel.SetActive(true);
         DisassemblerPanel.SetActive(false);
         backpackPanel.SetActive(true);
         backpackUI.SetMode(BackpackMode.TransferToHealingPotion);
@@ -55,22 +51,11 @@ public class CraftingPanelButtonUI : MonoBehaviour
         craftingSystem.ClearSelectedRecipe();
         EquipmentCraftingPanel.SetActive(false);
         EquipmentRepairingPanel.SetActive(false);
-        PotionCraftingPanel.SetActive(false);
         DisassemblerPanel.SetActive(true);
         backpackPanel.SetActive(true);
         backpackUI.SetMode(BackpackMode.TransferToDisassembler);
     }
-    public void ToggleSelf()
-    {
-        if (isPanelOpen == false)
-        {
-            Open();
-        }
-        else
-        {
-            Close();
-        }
-    }
+
     public void Close()
     {
         isPanelOpen = false;
@@ -80,12 +65,11 @@ public class CraftingPanelButtonUI : MonoBehaviour
     }
     public void Open()
     {
-        isPanelOpen = true;
         backpackUI.SetMode(BackpackMode.None);
         advancedMaterialButtonUI.Close();
         equipmentButtonUI.Close();
         avatarButtonUI.Close();
-
+        isPanelOpen = true;
         CraftingPanel.SetActive(true);
         ToggleEquipmentCraftingButtonPanel();
     }

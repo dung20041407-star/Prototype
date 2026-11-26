@@ -8,6 +8,8 @@ public class TouchController : MonoBehaviour
 {
     [SerializeField] private Movement movement;
 
+    [SerializeField] private WorldInteractionInput worldInteractionInput;
+
     private int movementTouchId = -1;
 
     [SerializeField] private bool isMoving;
@@ -74,6 +76,9 @@ public class TouchController : MonoBehaviour
         if (!isMoving)
         {
             if (IsTouchBlocked(position))
+                return;
+
+            if (worldInteractionInput.TryInteract(position))
                 return;
 
             movementTouchId = touchId;

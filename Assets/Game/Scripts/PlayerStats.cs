@@ -13,6 +13,7 @@ public class PlayerStats : MonoBehaviour
     int baseDefense = 10;
     float baseAttackSpeed = 1;
     float baseMoveSpeed = 1;
+    int summonCapacity = 0;
 
     int maxHp;
     int hpDamage;
@@ -36,7 +37,7 @@ public class PlayerStats : MonoBehaviour
     public int Defense => defense;
     public float AttackSpeed => attackSpeed;
     public float MoveSpeed => moveSpeed;
-
+    public int SummonCapacity => summonCapacity;
     public int CurrentHp => currentHp;
     public float CurrentHpRatio =>
     maxHp > 0 ? (float)currentHp / maxHp : 0f;
@@ -135,6 +136,11 @@ public class PlayerStats : MonoBehaviour
         baseHpDamage += amount;
         baseStabilityDamage += amount;
     }
+    public void IncreaseSummonCapacity(int amount)
+    {
+        if(amount <= 0) return;
+        summonCapacity += amount;
+    }
     public void TakeDamage(int amount)
     {
         if(amount <= 0) return;
@@ -164,6 +170,7 @@ public class PlayerStats : MonoBehaviour
         baseDefense = data.baseDefense;
         baseAttackSpeed = data.baseAttackSpeed;
         baseMoveSpeed = data.baseMoveSpeed;
+        summonCapacity = data.summonCapacity;
     }
 
     public void RestoreHpRatio(float hpRatio)

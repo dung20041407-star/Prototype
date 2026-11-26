@@ -25,7 +25,7 @@ public class SceneLoader : MonoBehaviour
         {
             LoadHomeScene();
         }
-        if (Keyboard.current.digit1Key.wasPressedThisFrame)
+        if (Keyboard.current.digit9Key.wasPressedThisFrame)
         {
             LoadMap1();
         }
