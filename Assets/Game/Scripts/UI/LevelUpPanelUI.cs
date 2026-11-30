@@ -44,8 +44,9 @@ public class LevelUpPanelUI : MonoBehaviour
         isPanelOpen = false;
         levelUpPanel.SetActive(false);
         levelSystem.CancelPendingUpgrades();
-    }
 
+        PersistentCanvas.Instance.RestPanelUI.CheckRestState();
+    }
     public void Open()
     {
         avatarButtonUI.Close();

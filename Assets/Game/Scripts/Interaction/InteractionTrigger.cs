@@ -6,7 +6,8 @@ public enum InteractionType
     EquipmentInventory,
     AdvancedMaterialInventory,
     PotionCrafting,
-    LevelUp
+    LevelUp,
+    Rest
 }
 
 public class InteractionTrigger : MonoBehaviour
@@ -44,7 +45,6 @@ public class InteractionTrigger : MonoBehaviour
             case InteractionType.Crafting:
                 interactionBubble.Show();
                 break;
-
             case InteractionType.EquipmentInventory:
                 interactionBubble.Show();
                 break;
@@ -57,6 +57,9 @@ public class InteractionTrigger : MonoBehaviour
                 interactionBubble.Show();
                 break;
             case InteractionType.LevelUp:
+                interactionBubble.Show();
+                break;
+            case InteractionType.Rest:
                 interactionBubble.Show();
                 break;
         }
@@ -90,6 +93,9 @@ public class InteractionTrigger : MonoBehaviour
 
             case InteractionType.LevelUp:
                 PersistentCanvas.Instance.LevelUpPanelUI.Close();
+                break;
+            case InteractionType.Rest:
+                PersistentCanvas.Instance.RestPanelUI.Close();
                 break;
         }
 

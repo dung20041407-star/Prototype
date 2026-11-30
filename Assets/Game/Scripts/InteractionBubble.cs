@@ -107,6 +107,9 @@ public class InteractionBubble : MonoBehaviour
             case InteractionType.LevelUp:
                 PersistentCanvas.Instance.LevelUpPanelUI.Open();
                 break;
+            case InteractionType.Rest:
+                PersistentCanvas.Instance.RestPanelUI.Open();
+                break;
         }
     }
 }

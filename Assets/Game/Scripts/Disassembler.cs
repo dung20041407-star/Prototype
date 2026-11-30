@@ -9,7 +9,6 @@ public class Disassembler : MonoBehaviour
 
     [SerializeField] private BackpackInventory backpackInventory;
     [SerializeField] private BasicMaterialInventory basicMaterialInventory;
-    [SerializeField] private SaveSystem saveSystem;
 
     public bool SetItem(int slotIndex)
     {
@@ -23,7 +22,7 @@ public class Disassembler : MonoBehaviour
 
         currentItem = item;
         OnCurrentItemChanged?.Invoke();
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveDisassembler();
         return true;
     }
     public void  TakeOutItem()
@@ -34,7 +33,7 @@ public class Disassembler : MonoBehaviour
         backpackInventory.Add(currentItem);
         currentItem = null;
         OnCurrentItemChanged?.Invoke();
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveDisassembler();
     }
     public void DisassembleItem()
     {
@@ -76,16 +75,11 @@ public class Disassembler : MonoBehaviour
         basicMaterialInventory.AddMaterial(BasicMaterialType.ProteinFiber, proteinFiber);
         basicMaterialInventory.AddMaterial(BasicMaterialType.Hemolymph, hemolymph);
 
-        Debug.Log(
-            $"+ Chitin Fragment: {chitin}\n" +
-            $"+ Soft Tissue: {softTissue}\n" +
-            $"+ Protein Fiber: {proteinFiber}\n" +
-            $"+ Hemolymph: {hemolymph}"
-        );
+        Debug.Log($"+ Chitin Fragment: {chitin}\n" +$"+ Soft Tissue: {softTissue}\n" +$"+ Protein Fiber: {proteinFiber}\n" +$"+ Hemolymph: {hemolymph}");
 
         currentItem = null;
         OnCurrentItemChanged?.Invoke();
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveBasicMaterial();
     }
     public void NotifyCurrentItemChanged()
     {

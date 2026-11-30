@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 public class IdleState : IState
 {
     private readonly Movement movement;
@@ -25,7 +26,6 @@ public class IdleState : IState
 
             return;
         }
-
         if (movement.damageZone.HasEnemy)
         {
             switch (movement.EquipmentManager.currentWeaponState)

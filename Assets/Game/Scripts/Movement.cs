@@ -5,6 +5,13 @@ public class Movement : MonoBehaviour
     [SerializeField] private TouchController touchController;
     [SerializeField] private StateManager stateManager;
     [SerializeField] private EquipmentManager equipmentManager;
+    [SerializeField] private RestPanelUI restPanelUI;
+    [SerializeField] private LevelUpPanelUI levelUpPanelUI;
+    [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private Animator animator;
+    private float movementThreshold = 15f;
+    public RestPanelUI RestPanelUI => restPanelUI;
+    public LevelUpPanelUI LevelUpPanelUI => levelUpPanelUI;
     public EquipmentManager EquipmentManager => equipmentManager;
     public DamageZone damageZone;
 
@@ -17,12 +24,16 @@ public class Movement : MonoBehaviour
     private AttackState3 attackState3;
     private AttackState4 attackState4;
     private AttackState5 attackState5;
+    private RestState restState;
+    private RestToIdleState restToIdleState;
 
     public DashState DashState => dashState;
 
     public void ToIdle() => stateManager.ChangeState(idleState);
     public void ToWalk() => stateManager.ChangeState(walkState);
     public void ToRun() => stateManager.ChangeState(runState);
+    public void ToRest() => stateManager.ChangeState(restState);
+    public void ToRestToIdle() => stateManager.ChangeState(restToIdleState);
     public void ToDash() => stateManager.ChangeState(dashState);
     public void ToAttack() => stateManager.ChangeState(attackState);
     public void ToAttack2() => stateManager.ChangeState(attackState2);
@@ -54,6 +65,10 @@ public class Movement : MonoBehaviour
     public bool IsAttacking => IsAttacking1 || IsAttacking5 || IsAttacking2 || IsAttacking3 || IsAttacking4;
 
     public bool IsDashing => stateManager.CurrentState == dashState;
+    public bool IsResting => stateManager.CurrentState == restState;
+
+    public bool IsRestToIdle => stateManager.CurrentState == restToIdleState;
+    public bool IsRestToIdleAnimationFinished { get; private set; }
     public bool IsFacingRight => isFacingRight;
 
     public bool IsAttackAnimationFinished { get; private set; }
@@ -76,6 +91,8 @@ public class Movement : MonoBehaviour
         idleState = new IdleState(this);
         walkState = new WalkState(this);
         runState = new RunState(this);
+        restState = new RestState(this);
+        restToIdleState = new RestToIdleState(this);
         dashState = new DashState(this);
         attackState = new AttackState(this);
         attackState5 = new AttackState5(this);
@@ -91,6 +108,8 @@ public class Movement : MonoBehaviour
         UpdateMovementState();
         UpdateFacingDirection();
         FlipPlayer();
+        UpdateRestState();
+        UpdateAnimationSpeed();
     }
 
     public void RequestDash()
@@ -105,7 +124,7 @@ public class Movement : MonoBehaviour
 
     private void UpdateFacingDirection()
     {
-        if (IsAttacking)
+        if (IsAttacking || IsResting || IsRestToIdle)
             return;
 
         Vector2 movementVector;
@@ -126,10 +145,7 @@ public class Movement : MonoBehaviour
         if (!touchController.IsMoving)
             return Vector2.zero;
 
-        return (
-            touchController.CurrentTouchPosition -
-            touchController.MovementStartPosition
-        ).normalized;
+        return (touchController.CurrentTouchPosition - touchController.MovementStartPosition).normalized;
     }
 
     public float CalculateMovementSpeed()
@@ -137,10 +153,10 @@ public class Movement : MonoBehaviour
         if (!touchController.IsMoving)
             return 0f;
 
-        float vectorMagnitude = (
-            touchController.CurrentTouchPosition -
-            touchController.MovementStartPosition
-        ).magnitude;
+        float vectorMagnitude = (touchController.CurrentTouchPosition - touchController.MovementStartPosition).magnitude;
+
+        if (vectorMagnitude < movementThreshold)
+            return 0f;
 
         if (vectorMagnitude > vectorMagnitudeClamp)
             vectorMagnitude = vectorMagnitudeClamp;
@@ -178,8 +194,7 @@ public class Movement : MonoBehaviour
             return;
         }
 
-        rb.linearVelocity =
-            direction * movementSpeed * (speed / 60f);
+        rb.linearVelocity = direction * movementSpeed * (speed / 60f) * playerStats.MoveSpeed;
     }
     public void StopMovement()
     {
@@ -187,6 +202,8 @@ public class Movement : MonoBehaviour
     }
     private void FlipPlayer()
     {
+        if (IsResting || IsRestToIdle)
+            return;
         float direction = isFacingRight ? 1f : -1f;
 
         transform.localScale = new Vector3(direction, 1f, 1f);
@@ -213,5 +230,36 @@ public class Movement : MonoBehaviour
     public void ResetDamageScale()
     {
         CurrentDamageScale = 1f;
+    }
+    public void SetRestToIdleAnimationFinished(bool value)
+    {
+        IsRestToIdleAnimationFinished = value;
+    }
+    private void UpdateRestState()
+    {
+        bool shouldRest = restPanelUI.IsPanelOpen || levelUpPanelUI.IsPanelOpen;
+
+        if (shouldRest && !IsResting)
+            ToRest();
+        else if (!shouldRest && IsResting)
+            ToRestToIdle();
+    }
+    private void UpdateAnimationSpeed()
+    {
+        if (stateManager.CurrentState == runState)
+        {
+            animator.speed = playerStats.MoveSpeed;
+        }else if (stateManager.CurrentState == attackState
+            || stateManager.CurrentState == attackState2
+            || stateManager.CurrentState == attackState3
+            || stateManager.CurrentState == attackState4
+            || stateManager.CurrentState == attackState5)
+        {
+            animator.speed = playerStats.AttackSpeed;
+        }
+        else
+        {
+            animator.speed = 1f;
+        }
     }
 }

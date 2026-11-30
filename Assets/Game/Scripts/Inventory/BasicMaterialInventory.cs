@@ -5,8 +5,6 @@ using UnityEngine.InputSystem;
 
 public class BasicMaterialInventory : MonoBehaviour
 {
-    [SerializeField] SaveSystem saveSystem;
-
     [SerializeField] private int addAmount = 1;
 
     public event Action OnInventoryChanged;
@@ -26,7 +24,6 @@ public class BasicMaterialInventory : MonoBehaviour
     {
         materials[materialType] += amount;
         OnInventoryChanged?.Invoke();
-        saveSystem.SaveHome();
     }
 
     public bool SpendMaterial(BasicMaterialType materialType, int amount)
@@ -52,17 +49,21 @@ public class BasicMaterialInventory : MonoBehaviour
     public void AddChitinFragment()
     {
         AddMaterial(BasicMaterialType.ChitinFragment, addAmount);
+        SaveSystem.Instance.SaveBasicMaterial();
     }
     public void AddProteinFiber()
     {
         AddMaterial(BasicMaterialType.ProteinFiber, addAmount);
+        SaveSystem.Instance.SaveBasicMaterial();
     }
     public void AddSoftTissue()
     {
         AddMaterial(BasicMaterialType.SoftTissue, addAmount);
+        SaveSystem.Instance.SaveBasicMaterial();
     }
     public void AddHemoLymph()
     {
         AddMaterial(BasicMaterialType.Hemolymph, addAmount);
+        SaveSystem.Instance.SaveBasicMaterial();
     }
 }

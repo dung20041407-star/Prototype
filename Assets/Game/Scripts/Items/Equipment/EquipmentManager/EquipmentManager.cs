@@ -11,7 +11,6 @@ public class EquipmentManager : MonoBehaviour
 {
     [SerializeField]private List<EquipmentSlot> slots;
     [SerializeField] private BackpackInventory backpackInventory;
-    [SerializeField] private SaveSystem saveSystem;
     public WeaponHandState currentWeaponState;
 
     public event Action OnEquipmentChanged;
@@ -77,7 +76,7 @@ public class EquipmentManager : MonoBehaviour
         item.isEquipped = true;
         OnEquipmentChanged?.Invoke();
         Debug.Log($"Equipped {item.data.name}");
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveEquipmentManager();
     }
     public void UnequipItem(int equipmentSlotIndex)
     {
@@ -100,7 +99,7 @@ public class EquipmentManager : MonoBehaviour
 
         slot.equippedItem = null;
         OnEquipmentChanged?.Invoke();
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveEquipmentManager();
     }
 
     public List<EquipmentItem> GetEquippedItems()
@@ -131,6 +130,6 @@ public class EquipmentManager : MonoBehaviour
         Debug.Log($"Weapon state changed to: {currentWeaponState}");
 
         OnEquipmentChanged?.Invoke();
-        saveSystem.SaveHome();
+
     }
 }

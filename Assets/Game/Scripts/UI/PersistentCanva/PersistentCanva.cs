@@ -13,6 +13,8 @@ public class PersistentCanvas : MonoBehaviour
 
     public LevelUpPanelUI LevelUpPanelUI { get; private set; }
 
+    public RestPanelUI RestPanelUI { get; private set; }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -32,6 +34,8 @@ public class PersistentCanvas : MonoBehaviour
         PotionPanelUI = GetComponentInChildren<PotionPanelUI>(true);
 
         LevelUpPanelUI = GetComponentInChildren<LevelUpPanelUI>(true);
+
+        RestPanelUI = GetComponentInChildren<RestPanelUI>(true);
 
         DontDestroyOnLoad(gameObject);
     }

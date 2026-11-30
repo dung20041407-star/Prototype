@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 public class LevelSystem : MonoBehaviour
 {
     [SerializeField] private PlayerStats playerStats;
-    [SerializeField] private SaveSystem saveSystem;
 
     [Header("Level")]
     [SerializeField] private int level = 1;
@@ -47,34 +46,6 @@ public class LevelSystem : MonoBehaviour
         {
             ReceiveExp(receivedExpAmount);
         }
-        if (Keyboard.current.digit1Key.wasPressedThisFrame)
-        {
-            AddPendingHp();
-        }
-        if (Keyboard.current.digit2Key.wasPressedThisFrame)
-        {
-            RemovePendingHp();
-        }
-        if (Keyboard.current.digit3Key.wasPressedThisFrame)
-        {
-            AddPendingDamage();
-        }
-        if (Keyboard.current.digit4Key.wasPressedThisFrame)
-        {
-            RemovePendingDamage();
-        }
-        if (Keyboard.current.digit5Key.wasPressedThisFrame)
-        {
-            AddPendingSummonCapacity();
-        }
-        if (Keyboard.current.digit6Key.wasPressedThisFrame)
-        {
-            RemovePendingSummonCapacity();
-        }
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            ApplyPendingUpgrades();
-        }
     }
     private int GetPendingSummonCapacityCost()
     {
@@ -92,11 +63,8 @@ public class LevelSystem : MonoBehaviour
     public void LevelUp()
     {
         if (currentExp < expToNextLevel)
-        {
-            Debug.Log("Not enough experience");
             return;
-        }
-
+        
         currentExp -= expToNextLevel;
 
         level++;
@@ -107,7 +75,7 @@ public class LevelSystem : MonoBehaviour
 
         Debug.Log($"Level up! Current level: {level}");
 
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveLevelUp();
     }
 
     public void LoadFromSave(PlayerSaveData data)
@@ -125,7 +93,7 @@ public class LevelSystem : MonoBehaviour
     public void ReceiveExp(int exp)
     {
         currentExp += exp;
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveExperience();
     }
     public void AddPendingHp()
     {
@@ -211,7 +179,7 @@ public class LevelSystem : MonoBehaviour
 
         CancelPendingUpgrades();
 
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SavePendingUpgrades();
     }
 
     public void CancelPendingUpgrades()

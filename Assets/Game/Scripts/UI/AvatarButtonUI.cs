@@ -26,6 +26,8 @@ public class AvatarButtonUI : MonoBehaviour
 
     [SerializeField] private LevelUpPanelUI levelUpPanelUI;
 
+    [SerializeField] private RestPanelUI restPanelUI;
+
     public void Toggle()
     {
         if (isPanelOpen)
@@ -48,11 +50,12 @@ public class AvatarButtonUI : MonoBehaviour
         advancedMaterialButtonUI.Close();
         potionPanelUI.Close();
         levelUpPanelUI.Close();
+        restPanelUI.Close();
         basicMaterialPanelUI.Open();
     }
     public void Open()
     {
-        if (craftingPanelButtonUI.IsPanelOpen || equipmentButtonUI.IsPanelOpen || advancedMaterialButtonUI.IsPanelOpen || potionPanelUI.IsPanelOpen || levelUpPanelUI.IsPanelOpen)
+        if (craftingPanelButtonUI.IsPanelOpen || equipmentButtonUI.IsPanelOpen || advancedMaterialButtonUI.IsPanelOpen || potionPanelUI.IsPanelOpen || levelUpPanelUI.IsPanelOpen || restPanelUI.IsPanelOpen)
         {
             Close();
             return;

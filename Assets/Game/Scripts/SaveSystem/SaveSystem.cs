@@ -34,10 +34,7 @@ public class SaveSystem : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        homeSavePath = Path.Combine(
-            Application.persistentDataPath,
-            "home_save.json"
-        );
+        homeSavePath = Path.Combine(Application.persistentDataPath, "home_save.json");
     }
 
     private void Start()
@@ -46,35 +43,35 @@ public class SaveSystem : MonoBehaviour
         isLoaded = true;
     }
 
-    public void SaveHome()
+    private void WriteSaveFile(HomeSaveData data)
+    {
+        string json = JsonUtility.ToJson(data, true);
+        File.WriteAllText(homeSavePath, json);
+    }
+    public void SaveBasicMaterial()
     {
         if (!isLoaded) return;
-        HomeSaveData data = new HomeSaveData();
 
-        data.playerSaveData = new PlayerSaveData();
-        data.basicMaterialSaveData = new BasicMaterialSaveData();
-        data.backpackSaveData = SaveBackpack();
-        data.equipmentManagerSaveData = SaveEquipmentManager();
-        data.advancedMaterialInventorySaveData = SaveAdvancedMaterialInventory();
-        data.equipmentInventorySaveData = SaveEquipmentInventory();
-        data.repairStorageSaveData = SaveRepairStorage();
-        data.healingPotionStorageSaveData = SaveHealingPotionStorage();
-        data.disassemblerSaveData = SaveDisassembler();
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
 
-        // =========================
-        // LevelSystem
-        // =========================
+        data.basicMaterialSaveData.chitinFragment = basicMaterialInventory.GetMaterialAmount(BasicMaterialType.ChitinFragment);
 
-        data.playerSaveData.level = levelSystem.Level;
-        data.playerSaveData.currentExp = levelSystem.CurrentExp;
-        data.playerSaveData.expToNextLevel = levelSystem.ExpToNextLevel;
-        data.playerSaveData.potentialPoint = levelSystem.PotentialPoint;
-        data.playerSaveData.summonCapacityCost = levelSystem.SummonCapacityCost;
+        data.basicMaterialSaveData.softTissue = basicMaterialInventory.GetMaterialAmount(BasicMaterialType.SoftTissue);
 
+        data.basicMaterialSaveData.proteinFiber =basicMaterialInventory.GetMaterialAmount(BasicMaterialType.ProteinFiber);
 
-        // =========================
-        // PlayerStats
-        // =========================
+        data.basicMaterialSaveData.hemolymph =basicMaterialInventory.GetMaterialAmount(BasicMaterialType.Hemolymph);
+
+        WriteSaveFile(data);
+        Debug.Log("Save Basic Material");
+    }
+    public void SavePlayerStats()
+    {
+        if (!isLoaded) return;
+
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
 
         data.playerSaveData.baseHp = playerStats.BaseHp;
         data.playerSaveData.baseHpDamage = playerStats.BaseHpDamage;
@@ -85,42 +82,146 @@ public class SaveSystem : MonoBehaviour
         data.playerSaveData.summonCapacity = playerStats.SummonCapacity;
         data.playerSaveData.currentHpRatio = playerStats.CurrentHpRatio;
 
-
-        // =========================
-        // BasicMaterialInventory
-        // =========================
-
-        data.basicMaterialSaveData.chitinFragment =
-            basicMaterialInventory.GetMaterialAmount(
-                BasicMaterialType.ChitinFragment
-            );
-
-        data.basicMaterialSaveData.softTissue =
-            basicMaterialInventory.GetMaterialAmount(
-                BasicMaterialType.SoftTissue
-            );
-
-        data.basicMaterialSaveData.proteinFiber =
-            basicMaterialInventory.GetMaterialAmount(
-                BasicMaterialType.ProteinFiber
-            );
-
-        data.basicMaterialSaveData.hemolymph =
-            basicMaterialInventory.GetMaterialAmount(
-                BasicMaterialType.Hemolymph
-            );
-
-
-        // =========================
-        // Convert to JSON
-        // =========================
-
-        string json = JsonUtility.ToJson(data, true);
-
-        File.WriteAllText(homeSavePath, json);
-        Debug.Log("SAVE!!!");
+        WriteSaveFile(data);
+        Debug.Log("Save Player Stats");
     }
+    public void SaveLevelUp()
+    {
+        if (!isLoaded) return;
 
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
+
+        data.playerSaveData.level = levelSystem.Level;
+        data.playerSaveData.currentExp = levelSystem.CurrentExp;
+        data.playerSaveData.expToNextLevel = levelSystem.ExpToNextLevel;
+        data.playerSaveData.potentialPoint = levelSystem.PotentialPoint;
+        data.playerSaveData.summonCapacityCost = levelSystem.SummonCapacityCost;
+
+        WriteSaveFile(data);
+        Debug.Log("Save Level Up");
+    }
+    public void SavePendingUpgrades()
+    {
+        if (!isLoaded) return;
+
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
+
+        data.playerSaveData.potentialPoint = levelSystem.PotentialPoint;
+        data.playerSaveData.summonCapacityCost = levelSystem.SummonCapacityCost;
+
+        data.playerSaveData.baseHp = playerStats.BaseHp;
+        data.playerSaveData.baseHpDamage = playerStats.BaseHpDamage;
+        data.playerSaveData.baseStabilityDamage = playerStats.BaseStabilityDamage;
+        data.playerSaveData.summonCapacity = playerStats.SummonCapacity;
+
+        WriteSaveFile(data);
+        Debug.Log("Save Apply Upgrade");
+    }
+    public void SaveExperience()
+    {
+        if (!isLoaded) return;
+
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
+
+        data.playerSaveData.currentExp = levelSystem.CurrentExp;
+
+        WriteSaveFile(data);
+        Debug.Log("Save Experience");
+    }
+    public void SaveBackpack()
+    {
+        if (!isLoaded) return;
+
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
+
+        data.backpackSaveData = SaveBackpackData();
+
+        WriteSaveFile(data);
+
+        Debug.Log("Save Backpack");
+    }
+    public void SaveEquipmentManager()
+    {
+        if (!isLoaded) return;
+
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
+
+        data.equipmentManagerSaveData = SaveEquipmentManagerData();
+
+        WriteSaveFile(data);
+
+        Debug.Log("Save Equipment Manager");
+    }
+    public void SaveAdvancedMaterialInventory()
+    {
+        if (!isLoaded) return;
+
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
+
+        data.advancedMaterialInventorySaveData = SaveAdvancedMaterialInventoryData();
+
+        WriteSaveFile(data);
+
+        Debug.Log("Save Advanced Material Inventory");
+    }
+    public void SaveEquipmentInventory()
+    {
+        if (!isLoaded) return;
+
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
+
+        data.equipmentInventorySaveData = SaveEquipmentInventoryData();
+
+        WriteSaveFile(data);
+
+        Debug.Log("Save Equipment Inventory");
+    }
+    public void SaveHealingPotionStorage()
+    {
+        if (!isLoaded) return;
+
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
+
+        data.healingPotionStorageSaveData = SaveHealingPotionStorageData();
+
+        WriteSaveFile(data);
+
+        Debug.Log("Save Healing Potion Storage");
+    }
+    public void SaveRepairStorage()
+    {
+        if (!isLoaded) return;
+
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
+
+        data.repairStorageSaveData = SaveRepairStorageData();
+
+        WriteSaveFile(data);
+
+        Debug.Log("Save Repair Storage");
+    }
+    public void SaveDisassembler()
+    {
+        if (!isLoaded) return;
+
+        string json = File.ReadAllText(homeSavePath);
+        HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
+
+        data.disassemblerSaveData = SaveDisassemblerData();
+
+        WriteSaveFile(data);
+
+        Debug.Log("Save Disassembler");
+    }
     public void LoadHome()
     {
         if (!File.Exists(homeSavePath))
@@ -175,7 +276,7 @@ public class SaveSystem : MonoBehaviour
         LoadDisassembler(data.disassemblerSaveData);
         Debug.Log("LOAD!!!");
     }
-    public BackpackSaveData SaveBackpack()
+    private BackpackSaveData SaveBackpackData()
     {
         BackpackSaveData data = new BackpackSaveData();
         data.items = new List<BackpackItemSaveData>();
@@ -209,7 +310,7 @@ public class SaveSystem : MonoBehaviour
         return data;
     }
 
-    private AdvancedMaterialInventorySaveData SaveAdvancedMaterialInventory()
+    private AdvancedMaterialInventorySaveData SaveAdvancedMaterialInventoryData()
     {
         AdvancedMaterialInventorySaveData data =
             new AdvancedMaterialInventorySaveData();
@@ -236,7 +337,7 @@ public class SaveSystem : MonoBehaviour
         return data;
     }
 
-    private EquipmentInventorySaveData SaveEquipmentInventory()
+    private EquipmentInventorySaveData SaveEquipmentInventoryData()
     {
         EquipmentInventorySaveData data =
             new EquipmentInventorySaveData();
@@ -262,7 +363,7 @@ public class SaveSystem : MonoBehaviour
 
         return data;
     }
-    private RepairStorageSaveData SaveRepairStorage()
+    private RepairStorageSaveData SaveRepairStorageData()
     {
         RepairStorageSaveData data = new RepairStorageSaveData();
 
@@ -280,7 +381,7 @@ public class SaveSystem : MonoBehaviour
 
         return data;
     }
-    private HealingPotionStorageSaveData SaveHealingPotionStorage()
+    private HealingPotionStorageSaveData SaveHealingPotionStorageData()
     {
         HealingPotionStorageSaveData data = new HealingPotionStorageSaveData();
 
@@ -288,7 +389,7 @@ public class SaveSystem : MonoBehaviour
 
         return data;
     }
-    private DisassemblerSaveData SaveDisassembler()
+    private DisassemblerSaveData SaveDisassemblerData()
     {
         DisassemblerSaveData data = new DisassemblerSaveData();
 
@@ -444,7 +545,7 @@ public class SaveSystem : MonoBehaviour
         }
     }
 
-    private EquipmentManagerSaveData SaveEquipmentManager()
+    private EquipmentManagerSaveData SaveEquipmentManagerData()
     {
         EquipmentManagerSaveData data = new EquipmentManagerSaveData();
 

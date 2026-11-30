@@ -11,6 +11,8 @@ public class AnimationManager : MonoBehaviour
     private static readonly int IsWalking = Animator.StringToHash("isWalking");
     private static readonly int IsRunning = Animator.StringToHash("isRunning");
     private static readonly int IsDashing = Animator.StringToHash("isDashing");
+    private static readonly int IsResting = Animator.StringToHash("isResting");
+    private static readonly int IsRestToIdle = Animator.StringToHash("isRestToIdle");
     private static readonly int IsAttacking1 = Animator.StringToHash("isAttacking1");
     private static readonly int IsAttacking2 = Animator.StringToHash("isAttacking2");
     private static readonly int IsAttacking3 = Animator.StringToHash("isAttacking3");
@@ -42,7 +44,18 @@ public class AnimationManager : MonoBehaviour
             SetMovementAnimation(dashing: true);
             return;
         }
-
+        if (movement.IsRestToIdle)
+        {
+            SetMovementAnimation();
+            animator.SetBool(IsRestToIdle, true);
+            return;
+        }
+        animator.SetBool(IsRestToIdle, false);
+        if (movement.IsResting)
+        {
+            SetMovementAnimation(resting: true);
+            return;
+        }
         if (!movement.IsMoving)
         {
             SetMovementAnimation(idle: true);
@@ -67,16 +80,13 @@ public class AnimationManager : MonoBehaviour
         animator.SetBool(IsAttacking5, movement.IsAttacking5);
     }
 
-    private void SetMovementAnimation(
-        bool idle = false,
-        bool walking = false,
-        bool running = false,
-        bool dashing = false)
+    private void SetMovementAnimation(bool idle = false, bool walking = false, bool running = false, bool dashing = false, bool resting = false)
     {
         animator.SetBool(IsIdle, idle);
         animator.SetBool(IsWalking, walking);
         animator.SetBool(IsRunning, running);
         animator.SetBool(IsDashing, dashing);
+        animator.SetBool(IsResting, resting);
     }
     public void OnAttackAnimationFinished()
     {
@@ -90,9 +100,12 @@ public class AnimationManager : MonoBehaviour
     {
         attackHitbox.StartAttack(Mathf.RoundToInt(playerStats.HpDamage * movement.CurrentDamageScale), Mathf.RoundToInt(playerStats.StabilityDamage * movement.CurrentDamageScale));
     }
-
     public void DisableAttackHitbox()
     {
         attackHitbox.EndAttack();
+    }
+    public void OnRestToIdleAnimationFinished()
+    {
+        movement.SetRestToIdleAnimationFinished(true);
     }
 }

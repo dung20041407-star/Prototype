@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: pond_03
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 1619985195056031267, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: -1993859601, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: 992816757, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: -63702738, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: -1909018792, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: 583298260, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: 1785512641, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: 632057462, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: 1998939968, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: -140874658, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: 2051533469, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: -894620288, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: -144685262, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: -1418414197, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: 1360662155, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  - {fileID: 101925574, guid: c31b5ffe48fe12a4188efb3750ff51bd, type: 3}
+  m_MinSpeed: 10
+  m_MaxSpeed: 10
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

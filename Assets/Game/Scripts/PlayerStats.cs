@@ -51,7 +51,7 @@ public class PlayerStats : MonoBehaviour
         RefreshStats(equipmentManager.GetEquippedItems());
         currentHp = maxHp;
     }
-    // Update is called once per frame
+
     void Update()
     {
         RefreshStats(equipmentManager.GetEquippedItems());
@@ -149,7 +149,7 @@ public class PlayerStats : MonoBehaviour
 
         OnHPChanged?.Invoke();
 
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SavePlayerStats();
     }
     public void Heal(int amount)
     {
@@ -159,7 +159,7 @@ public class PlayerStats : MonoBehaviour
 
         OnHPChanged?.Invoke();
 
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SavePlayerStats();
     }
 
     public void LoadFromSave(PlayerSaveData data)
@@ -181,7 +181,6 @@ public class PlayerStats : MonoBehaviour
         currentHp = Mathf.Clamp(currentHp, 0, maxHp);
 
         OnHPChanged?.Invoke();
-        saveSystem.SaveHome();
     }
     void ApplyWeaponStateBonus()
     {

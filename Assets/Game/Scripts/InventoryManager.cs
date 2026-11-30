@@ -7,7 +7,6 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] private EquipmentInventory equipmentInventory;
     [SerializeField] private AdvancedMaterialInventory advancedMaterialInventory;
     [SerializeField] private HealingPotionStorage healingPotionStorage;
-    [SerializeField] private SaveSystem saveSystem;
     public void TransferEquipmentFromBackpackInventoryToEquipmentInventory(BackpackInventory from, EquipmentInventory to, int slotIndex)
     {
         if (to.IsFull())
@@ -33,7 +32,7 @@ public class InventoryManager : MonoBehaviour
             return;
 
         to.Add(equipment);
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveEquipmentInventory();
 
     }
     public void TransferEquipmentFromEquipmentInventoryToBackpackInventory(EquipmentInventory from,BackpackInventory to,int slotIndex)
@@ -48,7 +47,7 @@ public class InventoryManager : MonoBehaviour
         if (item == null)
             return;
         to.Add(item);
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveEquipmentInventory();
     }
     public void TransferAdvancedMaterialFromBackpackInventoryToAdvancedMaterialInventory(BackpackInventory from, AdvancedMaterialInventory to, int slotIndex)
     {
@@ -73,12 +72,12 @@ public class InventoryManager : MonoBehaviour
             from.Add(advancedMaterial);
             Debug.Log("Transfer failed. Returned material to backpack.");
         }
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveAdvancedMaterialInventory();
     }
     public void TransferAdvancedMaterialFromAdvancedMaterialInventoryToBackpackInventory(AdvancedMaterialInventory from, BackpackInventory to, int slotIndex)
     {
         AdvancedMaterialItem item = from.RemoveItem(slotIndex);
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveAdvancedMaterialInventory();
 
         if (item == null)
             return;
@@ -99,7 +98,8 @@ public class InventoryManager : MonoBehaviour
         {
             healingPotionStorage.AddPotion(1);
         }
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveHealingPotionStorage();
+        SaveSystem.Instance.SaveBackpack();
     }
     public void TransferHealingPotionFromBackpackInventoryToHealingPotionStorage(BackpackInventory from,HealingPotionStorage to,int slotIndex)
     {
@@ -112,7 +112,7 @@ public class InventoryManager : MonoBehaviour
         if (from.RemovePotion(slotIndex))
         {
             to.AddPotion(1);
-            saveSystem.SaveHome();
+            SaveSystem.Instance.SaveHealingPotionStorage();
         }
         else
         {

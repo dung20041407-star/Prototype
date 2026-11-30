@@ -9,7 +9,6 @@ public class CraftingSystem : MonoBehaviour
     [SerializeField] private HealingPotionSO healingPotionSO;
     [SerializeField] private EquipmentSO currentRecipe;
     [SerializeField] private RepairStorage repairStorage;
-    [SerializeField] private SaveSystem saveSystem;
 
     void CraftEquipment(EquipmentSO data)
     {
@@ -29,7 +28,8 @@ public class CraftingSystem : MonoBehaviour
         basicMaterialInventory.SpendMaterial(BasicMaterialType.Hemolymph, data._cost.hemolymphCost);
         Debug.Log($"Enough materials. Create 1 {data._itemName}.");
         backpackInventory.CreateEquipment(data);
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveBasicMaterial();
+        SaveSystem.Instance.SaveBackpack();
     }
     bool HasEnoughMaterials(MaterialCost cost)
     {
@@ -93,6 +93,7 @@ public class CraftingSystem : MonoBehaviour
         repairStorage.NotifyCurrentItemChanged();
 
         Debug.Log($"{equipmentItem.data._itemName} repaired.");
+        SaveSystem.Instance.SaveRepairStorage();
     }
 
     void CraftHealingPotion(HealingPotionSO data)
@@ -113,7 +114,7 @@ public class CraftingSystem : MonoBehaviour
         basicMaterialInventory.SpendMaterial(BasicMaterialType.Hemolymph, data._cost.hemolymphCost);
         healingPotionStorage.AddPotion(1);
         Debug.Log($"Enough materials. Create 1 {data._itemName}. Current in storage: {healingPotionStorage.healingPotionItem.amount}");
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveHealingPotionStorage();
     }
     public void CraftHealingPotionButton()
     {

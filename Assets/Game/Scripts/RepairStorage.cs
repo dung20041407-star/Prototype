@@ -44,7 +44,7 @@ public class RepairStorage : MonoBehaviour
         OnCurrentItemChanged?.Invoke();
 
         Debug.Log($"Moved {equipmentItem.data._itemName} to Repair Storage.");
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveRepairStorage();
 
         return true;
     }
@@ -58,7 +58,7 @@ public class RepairStorage : MonoBehaviour
             return;
 
         currentItem = null;
-        saveSystem.SaveHome();
+        SaveSystem.Instance.SaveRepairStorage();
         OnCurrentItemChanged?.Invoke();
     }
 
