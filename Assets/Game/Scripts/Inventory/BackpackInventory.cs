@@ -261,4 +261,36 @@ public class BackpackInventory : MonoBehaviour
         items.Clear();
         OnInventoryChanged?.Invoke();
     }
+    public bool UsePotion()
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (items[i] is HealingPotionItem potion)
+            {
+                potion.amount--;
+
+                if (potion.amount <= 0)
+                    items.RemoveAt(i);
+
+                OnInventoryChanged?.Invoke();
+                SaveSystem.Instance.SaveBackpack();
+
+                Debug.Log("Used 1 Healing Potion.");
+                return true;
+            }
+        }
+
+        Debug.Log("No Healing Potion available.");
+        return false;
+    }
+    public bool HasPotion()
+    {
+        foreach (InventoryItem item in items)
+        {
+            if (item is HealingPotionItem potion && potion.amount > 0)
+                return true;
+        }
+
+        return false;
+    }
 }

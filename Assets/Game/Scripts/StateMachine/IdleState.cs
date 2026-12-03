@@ -41,6 +41,11 @@ public class IdleState : IState
 
             return;
         }
+        if (movement.HealRequested)
+        {
+            movement.Heal();
+            return;
+        }
     }
 
     public void FixedExecute() { }

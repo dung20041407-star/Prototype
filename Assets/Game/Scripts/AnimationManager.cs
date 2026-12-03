@@ -12,6 +12,7 @@ public class AnimationManager : MonoBehaviour
     private static readonly int IsRunning = Animator.StringToHash("isRunning");
     private static readonly int IsDashing = Animator.StringToHash("isDashing");
     private static readonly int IsResting = Animator.StringToHash("isResting");
+    private static readonly int IsHealing = Animator.StringToHash("isHealing");
     private static readonly int IsRestToIdle = Animator.StringToHash("isRestToIdle");
     private static readonly int IsAttacking1 = Animator.StringToHash("isAttacking1");
     private static readonly int IsAttacking2 = Animator.StringToHash("isAttacking2");
@@ -44,6 +45,14 @@ public class AnimationManager : MonoBehaviour
             SetMovementAnimation(dashing: true);
             return;
         }
+        if (movement.IsHealing)
+        {
+            SetMovementAnimation();
+            animator.SetBool(IsHealing, true);
+            return;
+        }
+
+        animator.SetBool(IsHealing, false);
         if (movement.IsRestToIdle)
         {
             SetMovementAnimation();
@@ -107,5 +116,13 @@ public class AnimationManager : MonoBehaviour
     public void OnRestToIdleAnimationFinished()
     {
         movement.SetRestToIdleAnimationFinished(true);
+    }
+    public void OnHealAnimationFinished()
+    {
+        movement.SetHealAnimationFinished(true);
+    }
+    public void ApplyHeal()
+    {
+        movement.ApplyHeal();
     }
 }

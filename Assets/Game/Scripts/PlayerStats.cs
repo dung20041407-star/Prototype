@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class PlayerStats : MonoBehaviour
 {
@@ -62,7 +63,7 @@ public class PlayerStats : MonoBehaviour
         }
         if (Keyboard.current.periodKey.wasPressedThisFrame)
         {
-            Heal(damage);
+            Heal();
         }
     }
     void RefreshStats(List<EquipmentItem> equipments)
@@ -151,13 +152,45 @@ public class PlayerStats : MonoBehaviour
 
         SaveSystem.Instance.SavePlayerStats();
     }
-    public void Heal(int amount)
+    public void Heal()
     {
-        if(amount <= 0) return;
-        currentHp += amount;
-        currentHp = Mathf.Min(currentHp, maxHp);
+        int instantHeal = Mathf.RoundToInt(baseHp * 0.4f);
 
+        currentHp = Mathf.Min(currentHp + instantHeal, maxHp);
         OnHPChanged?.Invoke();
+
+        SaveSystem.Instance.SavePlayerStats();
+
+        StartCoroutine(HealOverTime());
+    }
+
+    private IEnumerator HealOverTime()
+    {
+        float duration = 20f;
+        float totalHeal = baseHp * 0.4f;
+        float elapsedTime = 0f;
+        float healedAmount = 0f;
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+
+            float targetHeal = totalHeal * Mathf.Clamp01(elapsedTime / duration);
+            int healAmount = Mathf.RoundToInt(targetHeal - healedAmount);
+
+            if (healAmount > 0)
+            {
+                int previousHp = currentHp;
+
+                currentHp = Mathf.Min(currentHp + healAmount, maxHp);
+                healedAmount = targetHeal;
+
+                if (currentHp != previousHp)
+                    OnHPChanged?.Invoke();
+            }
+
+            yield return null;
+        }
 
         SaveSystem.Instance.SavePlayerStats();
     }

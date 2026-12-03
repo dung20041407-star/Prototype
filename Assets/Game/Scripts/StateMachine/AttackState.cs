@@ -12,7 +12,7 @@ public class AttackState : IState
     public void Enter()
     {
         StartAttackCycle();
-        movement.SetDamageScale(0.4f);
+        movement.SetDamageScale(0.3f);
     }
 
     public void Execute()

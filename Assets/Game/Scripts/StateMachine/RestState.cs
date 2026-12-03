@@ -19,6 +19,8 @@ public class RestState : IState
         {
             movement.RestPanelUI.Close();
             movement.LevelUpPanelUI.Close();
+            movement.EquipmentButtonUI.Close();
+            movement.AdvancedMaterialButtonUI.Close();
         }
     }
 

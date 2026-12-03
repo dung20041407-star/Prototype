@@ -26,7 +26,7 @@ AnimationClip:
       value: {fileID: 7826884604113995780, guid: d6967f124d6f03e488d5408e9116168d, type: 3}
     - time: 0.33333334
       value: {fileID: -229748867212810593, guid: d6967f124d6f03e488d5408e9116168d, type: 3}
-    - time: 0.51666665
+    - time: 0.5
       value: {fileID: 1817178688954833960, guid: d6967f124d6f03e488d5408e9116168d, type: 3}
     - time: 0.6666667
       value: {fileID: -3543387738350736315, guid: d6967f124d6f03e488d5408e9116168d, type: 3}
@@ -90,4 +90,11 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 1.1666666
+    functionName: OnAnimationFinished
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Movement : MonoBehaviour
 {
@@ -7,12 +8,18 @@ public class Movement : MonoBehaviour
     [SerializeField] private EquipmentManager equipmentManager;
     [SerializeField] private RestPanelUI restPanelUI;
     [SerializeField] private LevelUpPanelUI levelUpPanelUI;
+    [SerializeField] private EquipmentButtonUI equipmentButtonUI;
+    [SerializeField] private AdvancedMaterialButtonUI advancedMaterialButtonUI;
     [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private BackpackInventory backpackInventory;
     [SerializeField] private Animator animator;
     private float movementThreshold = 15f;
     public RestPanelUI RestPanelUI => restPanelUI;
     public LevelUpPanelUI LevelUpPanelUI => levelUpPanelUI;
+    public EquipmentButtonUI EquipmentButtonUI => equipmentButtonUI;
+    public AdvancedMaterialButtonUI AdvancedMaterialButtonUI => advancedMaterialButtonUI;
     public EquipmentManager EquipmentManager => equipmentManager;
+    public PlayerStats PlayerStats => playerStats;
     public DamageZone damageZone;
 
     private IdleState idleState;
@@ -26,6 +33,7 @@ public class Movement : MonoBehaviour
     private AttackState5 attackState5;
     private RestState restState;
     private RestToIdleState restToIdleState;
+    private HealState healState;
 
     public DashState DashState => dashState;
 
@@ -35,6 +43,8 @@ public class Movement : MonoBehaviour
     public void ToRest() => stateManager.ChangeState(restState);
     public void ToRestToIdle() => stateManager.ChangeState(restToIdleState);
     public void ToDash() => stateManager.ChangeState(dashState);
+
+    public void ToHeal() => stateManager.ChangeState(healState);
     public void ToAttack() => stateManager.ChangeState(attackState);
     public void ToAttack2() => stateManager.ChangeState(attackState2);
     public void ToAttack3() => stateManager.ChangeState(attackState3);
@@ -68,6 +78,12 @@ public class Movement : MonoBehaviour
     public bool IsResting => stateManager.CurrentState == restState;
 
     public bool IsRestToIdle => stateManager.CurrentState == restToIdleState;
+
+    public bool IsHealing => stateManager.CurrentState == healState;
+    public bool IsHealAnimationFinished { get; private set; }
+    public bool HealRequested { get; private set; }
+
+    public bool IsHealApplied { get; private set; }
     public bool IsRestToIdleAnimationFinished { get; private set; }
     public bool IsFacingRight => isFacingRight;
 
@@ -94,6 +110,7 @@ public class Movement : MonoBehaviour
         restState = new RestState(this);
         restToIdleState = new RestToIdleState(this);
         dashState = new DashState(this);
+        healState = new HealState(this);
         attackState = new AttackState(this);
         attackState5 = new AttackState5(this);
         attackState4 = new AttackState4(this);
@@ -124,7 +141,7 @@ public class Movement : MonoBehaviour
 
     private void UpdateFacingDirection()
     {
-        if (IsAttacking || IsResting || IsRestToIdle)
+        if (IsAttacking || IsResting || IsRestToIdle || IsHealing)
             return;
 
         Vector2 movementVector;
@@ -202,7 +219,7 @@ public class Movement : MonoBehaviour
     }
     private void FlipPlayer()
     {
-        if (IsResting || IsRestToIdle)
+        if (IsResting || IsRestToIdle || IsHealing)
             return;
         float direction = isFacingRight ? 1f : -1f;
 
@@ -211,6 +228,12 @@ public class Movement : MonoBehaviour
 
     private void UpdateMovementState()
     {
+        if (IsHealing)
+        {
+            isMoving = false;
+            isMovingFast = false;
+            return;
+        }
         isMoving = CalculateMovementSpeed() > 0f;
         isMovingFast = CalculateNormalizedMovementSpeed() >= number;
     }
@@ -237,7 +260,7 @@ public class Movement : MonoBehaviour
     }
     private void UpdateRestState()
     {
-        bool shouldRest = restPanelUI.IsPanelOpen || levelUpPanelUI.IsPanelOpen;
+        bool shouldRest = restPanelUI.IsPanelOpen || levelUpPanelUI.IsPanelOpen || equipmentButtonUI.IsPanelOpen || advancedMaterialButtonUI.IsPanelOpen;
 
         if (shouldRest && !IsResting)
             ToRest();
@@ -261,5 +284,49 @@ public class Movement : MonoBehaviour
         {
             animator.speed = 1f;
         }
+    }
+    public void SetHealAnimationFinished(bool value)
+    {
+        IsHealAnimationFinished = value;
+    }
+    public void RequestHeal()
+    {
+        HealRequested = true;
+    }
+
+    public void ClearHealRequest()
+    {
+        HealRequested = false;
+    }
+    public void SetHealApplied(bool value)
+    {
+        IsHealApplied = value;
+    }
+    public void ApplyHeal()
+    {
+        if (IsHealApplied)
+            return;
+
+        if (!backpackInventory.UsePotion())
+            return;
+
+        playerStats.Heal();
+        SetHealApplied(true);
+    }
+    public bool CanHeal()
+    {
+        return backpackInventory.HasPotion();
+    }
+    public void Heal()
+    {
+        if (!HealRequested)
+            return;
+
+        ClearHealRequest();
+
+        if (!CanHeal())
+            return;
+
+        ToHeal();
     }
 }

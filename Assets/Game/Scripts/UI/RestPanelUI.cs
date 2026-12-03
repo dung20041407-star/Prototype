@@ -6,6 +6,8 @@ public class RestPanelUI : MonoBehaviour
     [SerializeField] private GameObject restPanel;
     [SerializeField] private Movement movement;
     [SerializeField] private LevelUpPanelUI levelUpPanelUI;
+    [SerializeField] private EquipmentButtonUI equipmentButtonUI;
+    [SerializeField] private AdvancedMaterialButtonUI advancedMaterialButtonUI;
 
     public bool IsPanelOpen => isPanelOpen;
 
@@ -14,6 +16,10 @@ public class RestPanelUI : MonoBehaviour
         if (isPanelOpen) return;
         if (levelUpPanelUI.IsPanelOpen)
             levelUpPanelUI.Close();
+        if(equipmentButtonUI.IsPanelOpen)
+            equipmentButtonUI.Close();
+        if(advancedMaterialButtonUI.IsPanelOpen)
+            advancedMaterialButtonUI.Close();
         isPanelOpen = true;
         restPanel.SetActive(true);
 
@@ -29,6 +35,16 @@ public class RestPanelUI : MonoBehaviour
     public void OpenLevelUpPanel()
     {
         PersistentCanvas.Instance.LevelUpPanelUI.Open();
+        Close();
+    }
+    public void OpenEquipmentPanel()
+    {
+        PersistentCanvas.Instance.EquipmentButtonUI.Open();
+        Close();
+    }
+    public void OpenAdvancedMaterialPanel()
+    {
+        PersistentCanvas.Instance.AdvancedMaterialButtonUI.Open();
         Close();
     }
     public void CheckRestState()

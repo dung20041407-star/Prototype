@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: water_12
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: -5494257323748573223, guid: 6164d0d5efbce914db49f41d0eff6563, type: 3}
+  - {fileID: -844195261, guid: 6164d0d5efbce914db49f41d0eff6563, type: 3}
+  - {fileID: -1847447167, guid: 6164d0d5efbce914db49f41d0eff6563, type: 3}
+  - {fileID: -42765800, guid: 6164d0d5efbce914db49f41d0eff6563, type: 3}
+  - {fileID: 1695227245, guid: 6164d0d5efbce914db49f41d0eff6563, type: 3}
+  - {fileID: -1503685245, guid: 6164d0d5efbce914db49f41d0eff6563, type: 3}
+  - {fileID: -1147931161, guid: 6164d0d5efbce914db49f41d0eff6563, type: 3}
+  - {fileID: 1943590641, guid: 6164d0d5efbce914db49f41d0eff6563, type: 3}
+  m_MinSpeed: 10
+  m_MaxSpeed: 10
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0
