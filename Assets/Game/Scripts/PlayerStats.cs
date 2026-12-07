@@ -1,10 +1,10 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 
-public class PlayerStats : MonoBehaviour
+public class PlayerStats : MonoBehaviour, ICreatureDamageable
 {
     [SerializeField] EquipmentManager equipmentManager;
     [SerializeField] SaveSystem saveSystem;
@@ -47,10 +47,28 @@ public class PlayerStats : MonoBehaviour
 
     [Header("Testing Apply Damage(< or > to apply)")]
     [SerializeField] private int damage;
+    [Header("Damage Flash")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Color damageColor = new Color(1f, 0.5f, 0.5f, 1f);
+    [SerializeField] private float flashDuration = 0.2f;
+
+    private Color originalColor;
+    private Coroutine flashCoroutine;
     private void Awake()
     {
         RefreshStats(equipmentManager.GetEquippedItems());
         currentHp = maxHp;
+
+        if (spriteRenderer == null)
+        {
+            CreatureIdentity identity = GetComponentInParent<CreatureIdentity>();
+
+            if (identity != null)
+                spriteRenderer = identity.GetComponentInChildren<SpriteRenderer>(true);
+        }
+
+        if (spriteRenderer != null)
+            originalColor = spriteRenderer.color;
     }
 
     void Update()
@@ -59,12 +77,9 @@ public class PlayerStats : MonoBehaviour
 
         if (Keyboard.current.commaKey.wasPressedThisFrame)
         {
-            TakeDamage(damage);
+            TakeDamage(damage, 0, null);
         }
-        if (Keyboard.current.periodKey.wasPressedThisFrame)
-        {
-            Heal();
-        }
+
     }
     void RefreshStats(List<EquipmentItem> equipments)
     {
@@ -142,15 +157,58 @@ public class PlayerStats : MonoBehaviour
         if(amount <= 0) return;
         summonCapacity += amount;
     }
-    public void TakeDamage(int amount)
+    public void TakeDamage(int damage, int stabilityDamage, CreatureIdentity attacker)
     {
-        if(amount <= 0) return;
-        currentHp -= amount;
-        currentHp = Mathf.Max(currentHp, 0);
+        if (damage <= 0 || currentHp <= 0)
+            return;
+
+        FlashDamage();
+
+        currentHp = Mathf.Max(0, currentHp - damage);
 
         OnHPChanged?.Invoke();
 
         SaveSystem.Instance.SavePlayerStats();
+
+        if (currentHp <= 0)
+        {
+            Debug.Log("Player died!");
+        }
+    }
+    private void FlashDamage()
+    {
+        if (spriteRenderer == null)
+            return;
+
+        if (flashCoroutine != null)
+            StopCoroutine(flashCoroutine);
+
+        flashCoroutine = StartCoroutine(FlashDamageCoroutine());
+    }
+
+    private IEnumerator FlashDamageCoroutine()
+    {
+        float timer = 0f;
+
+        spriteRenderer.color = damageColor;
+
+        while (timer < flashDuration)
+        {
+            timer += Time.deltaTime;
+
+            float t = Mathf.Clamp01(timer / flashDuration);
+
+            spriteRenderer.color = Color.Lerp(
+                damageColor,
+                originalColor,
+                t
+            );
+
+            yield return null;
+        }
+
+        spriteRenderer.color = originalColor;
+        flashCoroutine = null;
     }
     public void Heal()
     {

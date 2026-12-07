@@ -14,29 +14,47 @@ public class SlimeWalkRepeatState : IState
     {
         Debug.Log("Enter Slime Walk Repeat State");
 
+        movement.StopMovement();
         movement.SetAnimationFinished(false);
+
         moveDirection = Random.insideUnitCircle.normalized;
     }
 
     public void Execute()
     {
-        if (movement.IsAnimationFinished)
+        if (!movement.IsAnimationFinished)
+            return;
+
+        CreatureIdentity target = movement.CurrentTarget;
+
+        if (target != null)
         {
-            if (Random.value < 0.5f)
-                movement.ToIdle();
-            else
-                movement.ToWalk();
+            movement.ToChase();
+            return;
         }
+
+        if (Random.value < 0.5f)
+            movement.ToIdle();
+        else
+            movement.ToWalk();
     }
 
     public void FixedExecute()
     {
+        if (!movement.IsAnimationMovementActive ||
+            movement.IsAnimationFinished)
+        {
+            movement.StopMovement();
+            return;
+        }
+
         movement.Move(moveDirection);
     }
 
     public void Exit()
     {
         movement.StopMovement();
+
         Debug.Log("Exit Slime Walk Repeat State");
     }
 }

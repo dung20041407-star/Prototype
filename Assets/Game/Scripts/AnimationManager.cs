@@ -107,7 +107,7 @@ public class AnimationManager : MonoBehaviour
     }
     public void EnableAttackHitbox()
     {
-        attackHitbox.StartAttack(Mathf.RoundToInt(playerStats.HpDamage * movement.CurrentDamageScale), Mathf.RoundToInt(playerStats.StabilityDamage * movement.CurrentDamageScale));
+        attackHitbox.StartAttack(Mathf.RoundToInt(playerStats.HpDamage * movement.CurrentDamageScale),Mathf.RoundToInt(playerStats.StabilityDamage * movement.CurrentDamageScale),movement.EquipmentManager.currentWeaponState);
     }
     public void DisableAttackHitbox()
     {

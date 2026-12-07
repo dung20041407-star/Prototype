@@ -12,6 +12,14 @@ public class SlimeIdleState : IState
     public void Enter()
     {
         Debug.Log("Enter Slime Idle State");
+        if (!movement.IsAnimationFinished)
+            return;
+
+        if (movement.CurrentTarget != null)
+        {
+            movement.ToChase();
+            return;
+        }
         movement.StopMovement();
         movement.SetAnimationFinished(false);
     }

@@ -14,6 +14,7 @@ public class SlimeWalkState : IState
     {
         Debug.Log("Enter Slime Walk State");
 
+        movement.StopMovement();
         movement.SetAnimationFinished(false);
 
         moveDirection = Random.insideUnitCircle.normalized;
@@ -21,17 +22,32 @@ public class SlimeWalkState : IState
 
     public void Execute()
     {
-        if (movement.IsAnimationFinished)
+        if (!movement.IsAnimationFinished)
+            return;
+
+        CreatureIdentity target = movement.CurrentTarget;
+
+        if (target != null)
         {
-            if (Random.value < 0.5f)
-                movement.ToIdle();
-            else
-                movement.ToWalkRepeat();
+            movement.ToChase();
+            return;
         }
+
+        if (Random.value < 0.5f)
+            movement.ToIdle();
+        else
+            movement.ToWalkRepeat();
     }
 
     public void FixedExecute()
     {
+        if (!movement.IsAnimationMovementActive ||
+            movement.IsAnimationFinished)
+        {
+            movement.StopMovement();
+            return;
+        }
+
         movement.Move(moveDirection);
     }
 

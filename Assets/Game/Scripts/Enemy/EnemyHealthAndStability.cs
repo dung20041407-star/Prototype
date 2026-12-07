@@ -1,8 +1,9 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class EnemyHealthAndStability : MonoBehaviour
+public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
 {
+    [SerializeField] private EnemyColliderManager enemyColliderManager;
     [Header("Health")]
     [SerializeField] private int maxHp = 100;
     [SerializeField] private int currentHp;
@@ -14,7 +15,9 @@ public class EnemyHealthAndStability : MonoBehaviour
     [Header("Damage Flash")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Color damageColor = new Color(1f, 0.5f, 0.5f, 1f);
-    [SerializeField] private float flashDuration = 0.1f;
+    [SerializeField] private float flashDuration = 0.2f;
+
+    [SerializeField] private EnemyTargeting enemyTargeting;
 
     private Color originalColor;
     private Coroutine flashCoroutine;
@@ -26,10 +29,17 @@ public class EnemyHealthAndStability : MonoBehaviour
     public bool IsDead { get; private set; }
     public bool IsKnockedDown { get; private set; }
 
+    private IEnemyDeath enemyDeath;
+    private IEnemyKnockdown enemyKnockdown;
     private void Awake()
     {
+        enemyDeath = GetComponentInChildren<IEnemyDeath>();
+        enemyKnockdown = GetComponentInChildren<IEnemyKnockdown>();
+
         currentHp = maxHp;
         currentStability = maxStability;
+        if (enemyTargeting == null)
+            enemyTargeting = GetComponent<EnemyTargeting>();
 
         if (spriteRenderer == null)
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -38,24 +48,48 @@ public class EnemyHealthAndStability : MonoBehaviour
             originalColor = spriteRenderer.color;
     }
 
-    private void Update()
-    {
-    }
-
-    public void TakeDamage(int damage, int stabilityDamage)
+    public void TakeDamage(
+    int damage,
+    int stabilityDamage,
+    CreatureIdentity attacker)
     {
         if (IsDead)
             return;
+
+        // Tính lượng HP Damage thực tế.
+        int actualHpDamage = Mathf.Min(
+            Mathf.Max(0, damage),
+            currentHp
+        );
+
+        // Không tiếp tục trừ Stability khi đã Knockdown.
+        int actualStabilityDamage = IsKnockedDown
+            ? 0
+            : Mathf.Min(
+                Mathf.Max(0, stabilityDamage),
+                currentStability
+            );
+
+        if (actualHpDamage <= 0 && actualStabilityDamage <= 0)
+            return;
+
         FlashDamage();
 
-        currentHp = Mathf.Max(0, currentHp - damage);
-        currentStability = Mathf.Max(0, currentStability - stabilityDamage);
+        currentHp -= actualHpDamage;
+        currentStability -= actualStabilityDamage;
+
+        // Threat chỉ tính HP Damage thực tế.
+        if (attacker != null)
+            enemyTargeting?.RegisterThreat(attacker, actualHpDamage);
+
+        // Nhận sát thương hợp lệ thì Neutral trở nên Aggressive.
+        enemyTargeting?.BecomeAggressive();
 
         if (currentHp <= 0)
         {
             Die();
         }
-        else if (currentStability <= 0)
+        else if (currentStability <= 0 && !IsKnockedDown)
         {
             KnockDown();
         }
@@ -64,21 +98,29 @@ public class EnemyHealthAndStability : MonoBehaviour
     private void Die()
     {
         IsDead = true;
-
+        enemyColliderManager.DisableDetection();
         Debug.Log($"{gameObject.name} died.");
 
-        DestroySelf();
+        if (enemyDeath == null)
+        {
+            Debug.LogError($"{gameObject.name}: IEnemyDeath not found!");
+            return;
+        }
+        enemyDeath.Die();
     }
 
     private void KnockDown()
     {
         IsKnockedDown = true;
+        enemyColliderManager.DisableDetection();
         Debug.Log($"{gameObject.name} was knocked down.");
-    }
 
-    private void DestroySelf()
-    {
-        Destroy(gameObject);
+        if (enemyKnockdown == null)
+        {
+            Debug.LogError($"{gameObject.name}: IEnemyKnockdown not found!");
+            return;
+        }
+        enemyKnockdown.KnockDown();
     }
     private void FlashDamage()
     {
@@ -111,7 +153,6 @@ public class EnemyHealthAndStability : MonoBehaviour
 
             yield return null;
         }
-
         spriteRenderer.color = originalColor;
         flashCoroutine = null;
     }
