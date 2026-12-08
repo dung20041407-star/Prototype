@@ -54,6 +54,10 @@ public class EnemyPerception : MonoBehaviour
         if (ownerIdentity == null || !detectionCollider.enabled)
             return;
 
+        // Bỏ qua hai Radius của PackAnchor.
+        if (other.GetComponentInParent<PackRadiusTrigger>() != null)
+            return;
+
         CreatureIdentity target =
             other.GetComponentInParent<CreatureIdentity>();
 

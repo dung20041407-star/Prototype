@@ -44,7 +44,10 @@ public class AttackState : IState
         movement.SetAttackAnimationFinished(false);
     }
 
-    public void FixedExecute() { }
+    public void FixedExecute()
+    {
+        movement.StopMovement();
+    }
 
     public void Exit()
     {

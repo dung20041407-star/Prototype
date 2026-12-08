@@ -18,10 +18,13 @@ public class EnemyTargeting : MonoBehaviour
     [SerializeField] private CreatureIdentity ownerIdentity;
     [SerializeField] private EnemyPerception perception;
 
-    // Lưu điểm đe dọa của từng cá thể.
+    [Header("Threat")]
+    [SerializeField] private float threatResetInterval = 5f;
+
+    private float nextThreatResetTime;
+
     private readonly Dictionary<CreatureIdentity, int> threatTable = new();
 
-    // Các cá thể còn nằm trong Lose Target Radius.
     private readonly HashSet<CreatureIdentity> targetsWithinLoseRadius = new();
 
     public AggressionType Type => aggressionType;
@@ -40,12 +43,42 @@ public class EnemyTargeting : MonoBehaviour
         if (perception == null)
             perception = GetComponentInChildren<EnemyPerception>(true);
 
-        // Neutral bắt đầu false.
-        // Aggressive và Deadly bắt đầu true.
         isAggressive = aggressionType != AggressionType.Neutral;
+
+        nextThreatResetTime = Time.time + threatResetInterval;
     }
 
-    // Neutral chuyển sang trạng thái sẵn sàng chiến đấu.
+    private void Update()
+    {
+        if (threatResetInterval <= 0f)
+            return;
+
+        if (Time.time < nextThreatResetTime)
+            return;
+
+        nextThreatResetTime = Time.time + threatResetInterval;
+
+        ResetThreatScores();
+    }
+
+    private void ResetThreatScores()
+    {
+        List<CreatureIdentity> targets = new List<CreatureIdentity>(threatTable.Keys);
+
+        foreach (CreatureIdentity target in targets)
+        {
+            if (target == null)
+            {
+                threatTable.Remove(target);
+                continue;
+            }
+
+            threatTable[target] = 0;
+        }
+
+        SelectTarget(false);
+    }
+
     public void BecomeAggressive()
     {
         if (isAggressive)
@@ -58,8 +91,9 @@ public class EnemyTargeting : MonoBehaviour
         SelectTarget();
     }
 
-    // Cộng HP Damage thực tế vào Threat của Attacker.
-    public void RegisterThreat(CreatureIdentity attacker, int actualHpDamage)
+    public void RegisterThreat(
+        CreatureIdentity attacker,
+        int actualHpDamage)
     {
         if (attacker == null || attacker == ownerIdentity)
             return;
@@ -78,13 +112,11 @@ public class EnemyTargeting : MonoBehaviour
         SelectTarget();
     }
 
-    // Được EnemyPerception gọi khi danh sách Detection thay đổi.
     public void OnDetectedTargetsChanged()
     {
         SelectTarget();
     }
 
-    // Được EnemyLoseTargetRange gọi khi mục tiêu đi vào vòng ngoài.
     public void OnTargetEnteredLoseRadius(CreatureIdentity target)
     {
         if (target == null)
@@ -93,7 +125,6 @@ public class EnemyTargeting : MonoBehaviour
         targetsWithinLoseRadius.Add(target);
     }
 
-    // Được EnemyLoseTargetRange gọi khi mục tiêu rời vòng ngoài.
     public void OnTargetExitedLoseRadius(CreatureIdentity target)
     {
         if (target == null)
@@ -105,14 +136,11 @@ public class EnemyTargeting : MonoBehaviour
         if (CurrentTarget == target)
             CurrentTarget = null;
 
-        Debug.Log(
-            $"[{gameObject.name}] Forgot Target: {target.name}"
-        );
+        Debug.Log($"[{gameObject.name}] Forgot Target: {target.name}");
 
         SelectTarget();
     }
 
-    // Xóa dữ liệu khi Lose Target Collider bị tắt.
     public void ClearLoseTargetRange()
     {
         targetsWithinLoseRadius.Clear();
@@ -121,7 +149,7 @@ public class EnemyTargeting : MonoBehaviour
         SetCurrentTarget(null);
     }
 
-    public void SelectTarget()
+    public void SelectTarget(bool keepCurrentTarget = true)
     {
         if (!isAggressive || ownerIdentity == null || perception == null)
         {
@@ -131,7 +159,6 @@ public class EnemyTargeting : MonoBehaviour
 
         HashSet<CreatureIdentity> candidates = new();
 
-        // 1. Các mục tiêu hiện đang nằm trong Detection Radius.
         foreach (CreatureIdentity target in perception.DetectedTargets)
         {
             if (target == null || !IsAlive(target))
@@ -146,28 +173,23 @@ public class EnemyTargeting : MonoBehaviour
             candidates.Add(target);
         }
 
-        // 2. Các mục tiêu đã từng gây sát thương,
-        // nhưng vẫn còn nằm trong Lose Target Radius.
         foreach (var pair in threatTable)
         {
             CreatureIdentity attacker = pair.Key;
 
-            if (attacker == null || !targetsWithinLoseRadius.Contains(attacker))
+            if (attacker == null ||
+                !targetsWithinLoseRadius.Contains(attacker))
                 continue;
 
             if (!IsAlive(attacker))
                 continue;
 
-            // Cho phép phản công cả Deadly cùng loài,
-            // nếu đối tượng đó thực sự có thể gây sát thương cho mình.
             if (!CanStillDamageOwner(attacker))
                 continue;
 
             candidates.Add(attacker);
         }
 
-        // 3. Giữ CurrentTarget nếu nó đã rời Detection Radius
-        // nhưng vẫn nằm trong Lose Target Radius.
         if (CurrentTarget != null &&
             targetsWithinLoseRadius.Contains(CurrentTarget) &&
             IsAlive(CurrentTarget))
@@ -188,8 +210,8 @@ public class EnemyTargeting : MonoBehaviour
             return;
         }
 
-        // 4. Tìm Threat Score cao nhất.
         int highestThreat = -1;
+
         HashSet<CreatureIdentity> highestThreatTargets = new();
 
         foreach (CreatureIdentity candidate in candidates)
@@ -208,16 +230,15 @@ public class EnemyTargeting : MonoBehaviour
             }
         }
 
-        // Nếu CurrentTarget vẫn đồng điểm cao nhất,
-        // giữ nguyên để tránh đổi mục tiêu liên tục.
-        if (CurrentTarget != null &&
+        if (keepCurrentTarget &&
+            CurrentTarget != null &&
             highestThreatTargets.Contains(CurrentTarget))
         {
             return;
         }
 
-        // Nếu bằng điểm, chọn mục tiêu gần nhất.
         CreatureIdentity bestTarget = null;
+
         float shortestDistance = float.MaxValue;
 
         foreach (CreatureIdentity candidate in highestThreatTargets)
@@ -244,17 +265,18 @@ public class EnemyTargeting : MonoBehaviour
         EnemyHealthAndStability health =
             target.GetComponent<EnemyHealthAndStability>();
 
-        return health == null || (!health.IsDead && !health.IsKnockedDown);
+        return health == null ||
+               (!health.IsDead && !health.IsKnockedDown);
     }
 
-    // Kiểm tra Attacker còn có quyền gây sát thương lên Owner không.
     private bool CanStillDamageOwner(CreatureIdentity attacker)
     {
         EnemyTargeting attackerTargeting =
             attacker.GetComponent<EnemyTargeting>();
 
         bool attackerIsDeadly =
-            attackerTargeting != null && attackerTargeting.IsDeadly;
+            attackerTargeting != null &&
+            attackerTargeting.IsDeadly;
 
         return CreatureCombatRules.CanDamage(
             attacker,
@@ -268,9 +290,11 @@ public class EnemyTargeting : MonoBehaviour
         if (CurrentTarget == target)
             return;
 
-        string previousTarget = CurrentTarget != null ? CurrentTarget.name : "None";
+        string previousTarget =
+            CurrentTarget != null ? CurrentTarget.name : "None";
 
-        string newTarget = target != null ? target.name : "None";
+        string newTarget =
+            target != null ? target.name : "None";
 
         CurrentTarget = target;
 
@@ -279,6 +303,7 @@ public class EnemyTargeting : MonoBehaviour
             $"{previousTarget} -> {newTarget}"
         );
     }
+
     public void OnTargetDestroyed(CreatureIdentity target)
     {
         if (ReferenceEquals(target, null))

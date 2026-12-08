@@ -27,19 +27,36 @@ public class SlimeReadyToAttackState : IState
             return;
         }
 
-        if (movement.IsTargetInAttack2Range(target))
+        // Attack1 sẵn sàng: ưu tiên Attack1.
+        if (movement.IsAttack1CooldownReady)
         {
-            movement.ToAttack2();
+            if (movement.IsTargetInAttack1Range(target))
+            {
+                movement.ToAttack();
+                return;
+            }
+
+            movement.ToChase();
             return;
         }
 
-        if (movement.IsAttack1CooldownReady && movement.IsTargetInAttack1Range(target))
+        // Attack1 đang cooldown.
+        // Trước tiên phải đủ gần để sử dụng Attack2.
+        if (!movement.IsTargetInAttack2Range(target))
         {
-            movement.ToAttack();
+            movement.ToChase();
             return;
         }
 
-        movement.ToChase();
+        // Nếu lệch trục Y quá nhiều, cần Reposition.
+        if (movement.IsTargetYMisalignedForAttack2(target))
+        {
+            movement.ToReposition();
+            return;
+        }
+
+        // Đã đủ thẳng hàng: sử dụng Attack2.
+        movement.ToAttack2();
     }
 
     public void FixedExecute()

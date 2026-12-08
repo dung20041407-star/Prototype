@@ -14,8 +14,8 @@ TagManager:
   - UI
   - InteractionBubble
   - CombatTarget
-  - 
-  - 
+  - EnemyPerception
+  - PackRadius
   - 
   - 
   - 

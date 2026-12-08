@@ -1,3 +1,4 @@
+﻿
 using UnityEngine;
 
 public class SlimeIdleState : IState
@@ -12,24 +13,31 @@ public class SlimeIdleState : IState
     public void Enter()
     {
         Debug.Log("Enter Slime Idle State");
-        if (!movement.IsAnimationFinished)
-            return;
 
-        if (movement.CurrentTarget != null)
-        {
-            movement.ToChase();
-            return;
-        }
         movement.StopMovement();
         movement.SetAnimationFinished(false);
     }
 
     public void Execute()
     {
-        if (movement.IsAnimationFinished)
+        if (!movement.IsAnimationFinished)
+            return;
+
+        CreatureIdentity target = movement.CurrentTarget;
+
+        if (target != null)
         {
-            movement.ToWalk();
+            movement.ToChase();
+            return;
         }
+
+        if (movement.NeedsToReturn)
+        {
+            movement.ToReturn();
+            return;
+        }
+
+        movement.ToWalk();
     }
 
     public void FixedExecute()

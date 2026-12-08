@@ -52,7 +52,10 @@ public class AttackState4 : IState
         movement.SetAttackPhaseFinished(false);
     }
 
-    public void FixedExecute() { }
+    public void FixedExecute() 
+    {
+        movement.StopMovement();
+    }
 
     public void Exit()
     {

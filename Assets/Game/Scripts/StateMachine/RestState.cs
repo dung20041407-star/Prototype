@@ -31,6 +31,6 @@ public class RestState : IState
 
     public void FixedExecute()
     {
-        
+        movement.StopMovement();
     }
 }

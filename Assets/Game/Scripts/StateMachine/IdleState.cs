@@ -48,7 +48,10 @@ public class IdleState : IState
         }
     }
 
-    public void FixedExecute() { }
+    public void FixedExecute()
+    {
+        movement.StopMovement();
+    }
 
     public void Exit()
     {

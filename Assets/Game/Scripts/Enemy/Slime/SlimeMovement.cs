@@ -19,8 +19,25 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     [Header("Attack Range")]
     [SerializeField] private float attack2Range = 0.5f;
     public float CurrentAttackRange => IsAttack1CooldownReady ? attackRange : attack2Range;
+    [Header("Reposition")]
+    [SerializeField] private float repositionSpeed = 1f;
+    [SerializeField] private float repositionHorizontalOffset = 0.35f;
+    [SerializeField] private float repositionYThreshold = 0.2f;
+    [SerializeField] private float repositionArrivalDistance = 0.05f;
     [SerializeField] private SlimeAttackHitbox slimeAttackHitbox;
     [SerializeField] private SlimeAttackHitbox slimeAttack2Hitbox;
+    [Header("Pack Return")]
+    [SerializeField] private PackMember packMember;
+    [SerializeField] private float returnSpeed = 1.2f;
+
+    private SlimeReturnState returnState;
+    private SlimeReturnAgainState returnAgainState;
+
+    public bool IsReturning => stateManager.CurrentState == returnState;
+
+    public bool IsReturningAgain => stateManager.CurrentState == returnAgainState;
+
+    public bool NeedsToReturn => packMember != null && packMember.NeedsToReturn;
     private Vector3 attack2HitboxRootLocalPosition;
     private float nextAttack1Time;
     public bool IsAttack1CooldownReady => Time.time >= nextAttack1Time;
@@ -40,6 +57,7 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     private SlimeAttackState attackState;
     private SlimeAttack2State attack2State;
     private SlimeReadyToAttackState readyToAttackState;
+    private SlimeRepositionState repositionState;
 
     public bool IsIdle => stateManager.CurrentState == idleState;
     public bool IsWalking => stateManager.CurrentState == walkState;
@@ -50,6 +68,7 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     public bool IsReadyToAttack => stateManager.CurrentState == readyToAttackState;
     public bool IsAttacking1 => stateManager.CurrentState == attackState;
     public bool IsAttacking2 => stateManager.CurrentState == attack2State;
+    public bool IsRepositioning => stateManager.CurrentState == repositionState;
     public bool IsAnimationFinished { get; private set; }
     public CreatureIdentity CurrentTarget => enemyTargeting != null ? enemyTargeting.CurrentTarget : null;
 
@@ -72,6 +91,8 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
                     slimeAttack2Hitbox.transform.position
                 );
         }
+        if (packMember == null)
+            packMember = GetComponentInParent<PackMember>();
         idleState = new SlimeIdleState(this);
         walkState = new SlimeWalkState(this);
         walkRepeatState = new SlimeWalkRepeatState(this);
@@ -82,6 +103,9 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
         attackState = new SlimeAttackState(this);
         attack2State = new SlimeAttack2State(this);
         readyToAttackState = new SlimeReadyToAttackState(this);
+        repositionState = new SlimeRepositionState(this);
+        returnState = new SlimeReturnState(this);
+        returnAgainState = new SlimeReturnAgainState(this);
 
         if (rb == null)
             rb = GetComponent<Rigidbody2D>();
@@ -142,6 +166,19 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     public void ToReadyToAttack()
     {
         ChangeState(readyToAttackState);
+    }
+    public void ToReposition()
+    {
+        ChangeState(repositionState);
+    }
+    public void ToReturn()
+    {
+        ChangeState(returnState);
+    }
+
+    public void ToReturnAgain()
+    {
+        ChangeState(returnAgainState);
     }
     public void PlayDeadAnimation()
     {
@@ -317,6 +354,55 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
         isAnimationMovementActive = false;
         StopMovement();
     }
+    public void BeginRepositionMovement()
+    {
+        if (stateManager.CurrentState != repositionState)
+            return;
+
+        isAnimationMovementActive = true;
+    }
+
+    public void EndRepositionMovement()
+    {
+        if (stateManager.CurrentState != repositionState)
+            return;
+
+        isAnimationMovementActive = false;
+        StopMovement();
+    }
+    public void BeginReturnMovement()
+    {
+        if (stateManager.CurrentState != returnState)
+            return;
+
+        isAnimationMovementActive = true;
+    }
+
+    public void EndReturnMovement()
+    {
+        if (stateManager.CurrentState != returnState)
+            return;
+
+        isAnimationMovementActive = false;
+        StopMovement();
+    }
+
+    public void BeginReturnAgainMovement()
+    {
+        if (stateManager.CurrentState != returnAgainState)
+            return;
+
+        isAnimationMovementActive = true;
+    }
+
+    public void EndReturnAgainMovement()
+    {
+        if (stateManager.CurrentState != returnAgainState)
+            return;
+
+        isAnimationMovementActive = false;
+        StopMovement();
+    }
     public void MoveTowardsAttackPosition(Vector2 destination)
     {
         Vector2 direction = destination - rb.position;
@@ -410,5 +496,98 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
             target.transform.position.x - rb.position.x;
 
         SetFacingDirection(directionX);
+    }
+    public bool IsTargetYMisalignedForAttack2(CreatureIdentity target)
+    {
+        if (target == null)
+            return false;
+
+        float yDifference = Mathf.Abs(
+            target.transform.position.y - rb.position.y
+        );
+
+        return yDifference > repositionYThreshold;
+    }
+    public Vector2 GetRepositionDestination(CreatureIdentity target)
+    {
+        Vector2 targetPosition = target.transform.position;
+
+        float deltaX = targetPosition.x - rb.position.x;
+        float side;
+
+        if (Mathf.Abs(deltaX) > 0.01f)
+        {
+            // Slime đang bên trái Player: giữ vị trí bên trái.
+            // Slime đang bên phải Player: giữ vị trí bên phải.
+            side = deltaX > 0 ? -1f : 1f;
+        }
+        else
+        {
+            // Nếu đang gần như trùng trục X, chọn phía theo hướng quay hiện tại.
+            side = spriteRenderer != null && spriteRenderer.flipX
+                ? 1f
+                : -1f;
+        }
+
+        return new Vector2(
+            targetPosition.x + side * repositionHorizontalOffset,
+            targetPosition.y
+        );
+    }
+    public void MoveTowardsRepositionPosition(Vector2 destination)
+    {
+        Vector2 direction = destination - rb.position;
+
+        float distance = direction.magnitude;
+
+        if (distance <= repositionArrivalDistance)
+        {
+            StopMovement();
+            return;
+        }
+
+        float speed = Mathf.Min(
+            repositionSpeed,
+            distance / Time.fixedDeltaTime
+        );
+
+        direction.Normalize();
+
+        rb.linearVelocity = direction * speed;
+
+        SetFacingDirection(direction.x);
+    }
+    public void MoveTowardsPackAnchor()
+    {
+        if (packMember == null ||
+            packMember.AssignedPack == null)
+        {
+            StopMovement();
+            return;
+        }
+
+        Vector2 destination =
+            packMember.AssignedPack.transform.position;
+
+        Vector2 direction = destination - rb.position;
+
+        float distance = direction.magnitude;
+
+        if (distance <= 0.001f)
+        {
+            StopMovement();
+            return;
+        }
+
+        float speed = Mathf.Min(
+            returnSpeed,
+            distance / Time.fixedDeltaTime
+        );
+
+        direction.Normalize();
+
+        rb.linearVelocity = direction * speed;
+
+        SetFacingDirection(direction.x);
     }
 }

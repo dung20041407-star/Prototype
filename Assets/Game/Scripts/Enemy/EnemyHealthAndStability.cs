@@ -19,6 +19,8 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
 
     [SerializeField] private EnemyTargeting enemyTargeting;
 
+    [SerializeField] private EnemyLootDropper lootDropper;
+
     private Color originalColor;
     private Coroutine flashCoroutine;
     public int CurrentHp => currentHp;
@@ -35,6 +37,9 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
     {
         enemyDeath = GetComponentInChildren<IEnemyDeath>();
         enemyKnockdown = GetComponentInChildren<IEnemyKnockdown>();
+        
+        if (lootDropper == null)
+            lootDropper = GetComponent<EnemyLootDropper>();
 
         currentHp = maxHp;
         currentStability = maxStability;
@@ -97,8 +102,16 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
 
     private void Die()
     {
+        if (IsDead)
+            return;
+
         IsDead = true;
+        currentHp = 0;
+
         enemyColliderManager.DisableDetection();
+
+        lootDropper?.DropLoot();
+
         Debug.Log($"{gameObject.name} died.");
 
         if (enemyDeath == null)
@@ -106,9 +119,16 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
             Debug.LogError($"{gameObject.name}: IEnemyDeath not found!");
             return;
         }
+
         enemyDeath.Die();
     }
+    public void Kill()
+    {
+        if (IsDead)
+            return;
 
+        Die();
+    }
     private void KnockDown()
     {
         IsKnockedDown = true;

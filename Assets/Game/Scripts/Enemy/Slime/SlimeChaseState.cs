@@ -1,5 +1,4 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 
 public class SlimeChaseState : IState
 {
@@ -53,8 +52,7 @@ public class SlimeChaseState : IState
 
         CreatureIdentity target = movement.CurrentTarget;
 
-        if (target == null ||
-            movement.IsTargetInAttackRange(target))
+        if (target == null || movement.IsTargetInAttackRange(target))
         {
             movement.StopMovement();
             return;

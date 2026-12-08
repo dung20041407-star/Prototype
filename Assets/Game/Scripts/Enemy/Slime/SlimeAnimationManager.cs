@@ -15,6 +15,9 @@ public class SlimeAnimationManager : MonoBehaviour
     private static readonly int IsReadyToAttack = Animator.StringToHash("isReadyToAttack");
     private static readonly int IsAttacking1 = Animator.StringToHash("isAttacking1");
     private static readonly int IsAttacking2 = Animator.StringToHash("isAttacking2");
+    private static readonly int IsRepositioning = Animator.StringToHash("isRepositioning");
+    private static readonly int IsReturning = Animator.StringToHash("isReturning");
+    private static readonly int IsReturningAgain = Animator.StringToHash("isReturningAgain");
 
     private void Awake()
     {
@@ -37,7 +40,10 @@ public class SlimeAnimationManager : MonoBehaviour
             chasingAgain: movement.IsChasingAgain,
             readyToAttack: movement.IsReadyToAttack,
             attacking1: movement.IsAttacking1,
-            attacking2: movement.IsAttacking2
+            attacking2: movement.IsAttacking2,
+            repositioning: movement.IsRepositioning,
+            returning: movement.IsReturning,
+            returningAgain: movement.IsReturningAgain
         );
     }
 
@@ -49,7 +55,10 @@ public class SlimeAnimationManager : MonoBehaviour
     bool chasingAgain = false,
     bool readyToAttack = false,
     bool attacking1 = false,
-    bool attacking2 = false)
+    bool attacking2 = false,
+    bool repositioning = false,
+    bool returning = false,
+    bool returningAgain = false)
     {
         animator.SetBool(IsIdle, idle);
         animator.SetBool(IsWalking, walking);
@@ -61,6 +70,9 @@ public class SlimeAnimationManager : MonoBehaviour
         animator.SetBool(IsReadyToAttack, readyToAttack);
         animator.SetBool(IsAttacking1, attacking1);
         animator.SetBool(IsAttacking2, attacking2);
+        animator.SetBool(IsRepositioning, repositioning);
+        animator.SetBool(IsReturning, returning);
+        animator.SetBool(IsReturningAgain, returningAgain);
     }
     public void OnAnimationFinished()
     {
@@ -136,5 +148,33 @@ public class SlimeAnimationManager : MonoBehaviour
     public void EndAttack2Hitbox()
     {
         movement.EndAttack2Hitbox();
+    }
+    public void OnRepositionMovementStart()
+    {
+        movement.BeginRepositionMovement();
+    }
+
+    public void OnRepositionMovementEnd()
+    {
+        movement.EndRepositionMovement();
+    }
+    public void OnReturnMovementStart()
+    {
+        movement.BeginReturnMovement();
+    }
+
+    public void OnReturnMovementEnd()
+    {
+        movement.EndReturnMovement();
+    }
+
+    public void OnReturnAgainMovementStart()
+    {
+        movement.BeginReturnAgainMovement();
+    }
+
+    public void OnReturnAgainMovementEnd()
+    {
+        movement.EndReturnAgainMovement();
     }
 }

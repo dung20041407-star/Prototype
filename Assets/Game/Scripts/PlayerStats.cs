@@ -47,10 +47,6 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
 
     [Header("Testing Apply Damage(< or > to apply)")]
     [SerializeField] private int damage;
-    [Header("Damage Flash")]
-    [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private Color damageColor = new Color(1f, 0.5f, 0.5f, 1f);
-    [SerializeField] private float flashDuration = 0.2f;
 
     private Color originalColor;
     private Coroutine flashCoroutine;
@@ -58,17 +54,6 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
     {
         RefreshStats(equipmentManager.GetEquippedItems());
         currentHp = maxHp;
-
-        if (spriteRenderer == null)
-        {
-            CreatureIdentity identity = GetComponentInParent<CreatureIdentity>();
-
-            if (identity != null)
-                spriteRenderer = identity.GetComponentInChildren<SpriteRenderer>(true);
-        }
-
-        if (spriteRenderer != null)
-            originalColor = spriteRenderer.color;
     }
 
     void Update()
@@ -162,9 +147,10 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
         if (damage <= 0 || currentHp <= 0)
             return;
 
-        FlashDamage();
+        // Áp dụng Defense để tính sát thương cuối.
+        int finalDamage = Mathf.Max(1, damage - defense);
 
-        currentHp = Mathf.Max(0, currentHp - damage);
+        currentHp = Mathf.Max(0, currentHp - finalDamage);
 
         OnHPChanged?.Invoke();
 
@@ -175,41 +161,7 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
             Debug.Log("Player died!");
         }
     }
-    private void FlashDamage()
-    {
-        if (spriteRenderer == null)
-            return;
 
-        if (flashCoroutine != null)
-            StopCoroutine(flashCoroutine);
-
-        flashCoroutine = StartCoroutine(FlashDamageCoroutine());
-    }
-
-    private IEnumerator FlashDamageCoroutine()
-    {
-        float timer = 0f;
-
-        spriteRenderer.color = damageColor;
-
-        while (timer < flashDuration)
-        {
-            timer += Time.deltaTime;
-
-            float t = Mathf.Clamp01(timer / flashDuration);
-
-            spriteRenderer.color = Color.Lerp(
-                damageColor,
-                originalColor,
-                t
-            );
-
-            yield return null;
-        }
-
-        spriteRenderer.color = originalColor;
-        flashCoroutine = null;
-    }
     public void Heal()
     {
         int instantHeal = Mathf.RoundToInt(baseHp * 0.4f);
