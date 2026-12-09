@@ -16,8 +16,8 @@ TagManager:
   - CombatTarget
   - EnemyPerception
   - PackRadius
-  - 
-  - 
+  - FactionAnchor
+  - Combat Range
   - 
   - 
   - 

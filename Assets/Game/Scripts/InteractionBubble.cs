@@ -67,11 +67,7 @@ public class InteractionBubble : MonoBehaviour
 
             float progress = elapsedTime / animationDuration;
 
-            transform.localScale = Vector3.Lerp(
-                startScale,
-                targetScale,
-                progress
-            );
+            transform.localScale = Vector3.Lerp(startScale, targetScale, progress);
 
             yield return null;
         }

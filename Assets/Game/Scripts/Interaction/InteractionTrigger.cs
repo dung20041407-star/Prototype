@@ -7,7 +7,9 @@ public enum InteractionType
     AdvancedMaterialInventory,
     PotionCrafting,
     LevelUp,
-    Rest
+    Rest,
+    Capture,
+    Kill
 }
 
 public class InteractionTrigger : MonoBehaviour

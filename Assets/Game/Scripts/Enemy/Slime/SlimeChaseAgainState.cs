@@ -52,8 +52,7 @@ public class SlimeChaseAgainState : IState
 
         CreatureIdentity target = movement.CurrentTarget;
 
-        if (target == null ||
-            movement.IsTargetInAttackRange(target))
+        if (target == null)
         {
             movement.StopMovement();
             return;

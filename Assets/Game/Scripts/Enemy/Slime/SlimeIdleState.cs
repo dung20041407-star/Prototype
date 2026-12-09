@@ -42,6 +42,7 @@ public class SlimeIdleState : IState
 
     public void FixedExecute()
     {
+        movement.StopMovement();
     }
 
     public void Exit()

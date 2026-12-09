@@ -33,6 +33,12 @@ public class SlimeWalkRepeatState : IState
             return;
         }
 
+        if (movement.NeedsToReturn)
+        {
+            movement.ToReturn();
+            return;
+        }
+
         if (Random.value < 0.5f)
             movement.ToIdle();
         else

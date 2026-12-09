@@ -33,6 +33,7 @@ public class SlimeDeathState : IState
 
     public void FixedExecute()
     {
+        movement.StopMovement();
     }
 
     public void Exit()

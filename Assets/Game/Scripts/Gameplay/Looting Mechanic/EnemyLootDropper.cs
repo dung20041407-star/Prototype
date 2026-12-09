@@ -39,6 +39,9 @@ public class EnemyLootDropper : MonoBehaviour
     [SerializeField] private Transform dropPoint;
     [SerializeField] private float dropScatterRadius = 0.35f;
 
+    [Header("Drop Animation")]
+    [SerializeField] private float dropDuration = 0.2f;
+
     private bool hasDropped;
 
     public void DropLoot()
@@ -57,6 +60,10 @@ public class EnemyLootDropper : MonoBehaviour
         if (basicPickupPrefab == null)
             return;
 
+        Vector3 dropOrigin = dropPoint != null
+            ? dropPoint.position
+            : transform.position;
+
         foreach (BasicMaterialDropEntry entry in basicDrops)
         {
             if (entry == null)
@@ -67,13 +74,20 @@ public class EnemyLootDropper : MonoBehaviour
                 entry.maxAmount
             );
 
+            Vector3 targetPosition = GetDropPosition(dropOrigin);
+
             BasicMaterialPickup pickup = Instantiate(
                 basicPickupPrefab,
-                GetDropPosition(),
+                dropOrigin,
                 Quaternion.identity
             );
 
-            pickup.Initialize(entry.materialType,amount);
+            pickup.Initialize(
+                entry.materialType,
+                amount,
+                targetPosition,
+                dropDuration
+            );
         }
     }
 
@@ -81,6 +95,10 @@ public class EnemyLootDropper : MonoBehaviour
     {
         if (advancedPickupPrefab == null)
             return;
+
+        Vector3 dropOrigin = dropPoint != null
+            ? dropPoint.position
+            : transform.position;
 
         foreach (AdvancedMaterialDropEntry entry in advancedDrops)
         {
@@ -98,13 +116,20 @@ public class EnemyLootDropper : MonoBehaviour
                 entry.maxAmount
             );
 
+            Vector3 targetPosition = GetDropPosition(dropOrigin);
+
             AdvancedMaterialPickup pickup = Instantiate(
                 advancedPickupPrefab,
-                GetDropPosition(),
+                dropOrigin,
                 Quaternion.identity
             );
 
-            pickup.Initialize(entry.materialData,amount);
+            pickup.Initialize(
+                entry.materialData,
+                amount,
+                targetPosition,
+                dropDuration
+            );
         }
     }
 
@@ -116,13 +141,10 @@ public class EnemyLootDropper : MonoBehaviour
         return UnityEngine.Random.Range(min, max + 1);
     }
 
-    private Vector3 GetDropPosition()
+    private Vector3 GetDropPosition(Vector3 origin)
     {
-        Vector3 origin = dropPoint != null
-            ? dropPoint.position
-            : transform.position;
-
-        Vector2 offset = UnityEngine.Random.insideUnitCircle * dropScatterRadius;
+        Vector2 offset =
+            UnityEngine.Random.insideUnitCircle * dropScatterRadius;
 
         return origin + new Vector3(offset.x, offset.y, 0f);
     }

@@ -29,6 +29,8 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     [Header("Pack Return")]
     [SerializeField] private PackMember packMember;
     [SerializeField] private float returnSpeed = 1.2f;
+    [Header("Knockdown Interaction")]
+    [SerializeField] private EnemyKnockDownInteraction knockdownInteraction;
 
     private SlimeReturnState returnState;
     private SlimeReturnAgainState returnAgainState;
@@ -589,5 +591,15 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
         rb.linearVelocity = direction * speed;
 
         SetFacingDirection(direction.x);
+    }
+    public void ShowKnockdownInteraction()
+    {
+        if (knockdownInteraction == null)
+        {
+            Debug.LogWarning("Knockdown Interaction is not assigned.");
+            return;
+        }
+
+        knockdownInteraction.Show();
     }
 }
