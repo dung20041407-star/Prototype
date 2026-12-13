@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class EnemyKnockDownInteraction : MonoBehaviour
 {
+    [SerializeField] private CreatureIdentity creatureIdentity;
     [Header("Bubble References")]
     [SerializeField] private Transform captureBubble;
     [SerializeField] private Transform killBubble;
@@ -27,6 +28,8 @@ public class EnemyKnockDownInteraction : MonoBehaviour
 
     private void Awake()
     {
+        if (creatureIdentity == null)
+            creatureIdentity = GetComponentInParent<CreatureIdentity>();
         // Automatically find child objects if references are not assigned.
         if (captureBubble == null)
             captureBubble = transform.Find("Capture");
@@ -189,13 +192,58 @@ public class EnemyKnockDownInteraction : MonoBehaviour
         if (hasSelected)
             return;
 
+        if (enemyHealth == null || creatureIdentity == null)
+        {
+            Debug.LogError("Missing EnemyHealth or CreatureIdentity!");
+            return;
+        }
+
+        if (enemyHealth.IsDead || !enemyHealth.IsKnockedDown)
+            return;
+
+        if (SaveSystem.Instance == null)
+        {
+            Debug.LogError("SaveSystem.Instance is null!");
+            return;
+        }
+
+        // 1. Identify the creature species.
+        CreatureSpecies species = creatureIdentity.Species;
+
+        // 2. Find the corresponding CreatureSO.
+        CreatureSO creatureData = SaveSystem.Instance.GetCreatureSO(species);
+
+        if (creatureData == null)
+            return;
+
+        // 3. Get current HP at the moment of capture.
+        int currentHp = enemyHealth.CurrentHp;
+
+        // 4. Add creature to Backpack.
+        bool added = SaveSystem.Instance.AddCreatureToBackpack(
+            creatureData,
+            currentHp
+        );
+
+        if (!added)
+        {
+            Debug.LogWarning("Capture failed. Backpack is full.");
+            return;
+        }
+
+        // 5. Capture succeeded.
         hasSelected = true;
 
-        Debug.Log("Player selected Capture.");
+        Debug.Log(
+            $"Captured {species}. " +
+            $"HP: {currentHp}. " +
+            $"Creature ID: {creatureData._ID}"
+        );
 
         Hide();
 
-        // Capture logic will be implemented later.
+        // 6. Remove the enemy from the world.
+        enemyHealth.Capture();
     }
 
     private void SelectKill()

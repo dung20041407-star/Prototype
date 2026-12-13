@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1083983567c4584ca149e1e92b67231, type: 3}
+  m_Name: Slime
+  m_EditorClassIdentifier: 
+  _ID: 10000
+  species: 1
+  playerPrefab: {fileID: 3505621812812999365, guid: a68cec35b68dbed45907a1c10afd06ec, type: 3}
+  _icon: {fileID: -5918264391643433202, guid: d6967f124d6f03e488d5408e9116168d, type: 3}

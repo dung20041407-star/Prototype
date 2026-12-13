@@ -405,26 +405,18 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
         isAnimationMovementActive = false;
         StopMovement();
     }
-    public void MoveTowardsAttackPosition(Vector2 destination)
+    public void MoveInAttackDirection(Vector2 direction)
     {
-        Vector2 direction = destination - rb.position;
-
-        if (direction.sqrMagnitude <= 0.0025f)
+        if (direction.sqrMagnitude <= 0.0001f)
         {
             StopMovement();
             return;
         }
 
-        float distance = direction.magnitude;
-
-        float speed = Mathf.Min(
-            attack1JumpSpeed,
-            distance / Time.fixedDeltaTime
-        );
-
         direction.Normalize();
 
-        rb.linearVelocity = direction * speed;
+        rb.linearVelocity = direction * attack1JumpSpeed;
+
         SetFacingDirection(direction.x);
     }
     public void BeginAttack1Hitbox()

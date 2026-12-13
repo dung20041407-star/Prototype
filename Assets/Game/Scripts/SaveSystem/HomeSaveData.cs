@@ -57,12 +57,15 @@ public class BackpackItemSaveData
 
     public int durability;
     public int amount;
+
+    public int currentHp;
 }
 public enum BackpackItemType
 {
     Equipment,
     AdvancedMaterial,
-    HealingPotion
+    HealingPotion,
+    Creature
 }
 [Serializable]
 public class EquipmentManagerSaveData

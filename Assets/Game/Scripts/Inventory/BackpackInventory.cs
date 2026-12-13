@@ -8,15 +8,18 @@ public class BackpackInventory : MonoBehaviour
     private List<InventoryItem> items = new();
 
     [Header("Test")]
+    [SerializeField] private CreatureSO testCreature;
     [SerializeField] private AdvancedMaterialSO testMaterial;
     [SerializeField] private int slotIndex;
+
     [SerializeField] public int maxSlot = 10;
+
     public event Action OnInventoryChanged;
 
     private void Update()
     {
-        if (Keyboard.current.aKey.wasPressedThisFrame)
-            CreateAdvancedMaterial(testMaterial);
+        if (Keyboard.current == null)
+            return;
 
         if (Keyboard.current.backspaceKey.wasPressedThisFrame)
         {
@@ -26,16 +29,22 @@ public class BackpackInventory : MonoBehaviour
 
     public void CreateEquipment(EquipmentSO data)
     {
-        if (data == null) return;
+        if (data == null)
+            return;
+
         EquipmentItem newItem = new EquipmentItem(data);
+
         items.Add(newItem);
+
         Debug.Log($"Added {newItem.data.name} to slot {items.Count - 1}");
+
         OnInventoryChanged?.Invoke();
     }
 
     public void CreateAdvancedMaterial(AdvancedMaterialSO material)
     {
-        if (material == null) return;
+        if (material == null)
+            return;
 
         foreach (InventoryItem inventoryItem in items)
         {
@@ -44,25 +53,34 @@ public class BackpackInventory : MonoBehaviour
                 if (item.data == material)
                 {
                     item.amount++;
+
                     Debug.Log($"Increased {material.name} to {item.amount}");
+
                     OnInventoryChanged?.Invoke();
                     SaveSystem.Instance.SaveBackpack();
+
                     return;
                 }
             }
         }
 
         AdvancedMaterialItem newItem = new AdvancedMaterialItem();
+
         newItem.data = material;
         newItem.amount = 1;
+
         if (IsFull())
         {
             Debug.Log("Backpack is full.");
             return;
         }
+
         items.Add(newItem);
+
         SaveSystem.Instance.SaveBackpack();
+
         Debug.Log($"Added {material.name} to slot {items.Count - 1}");
+
         OnInventoryChanged?.Invoke();
     }
 
@@ -87,6 +105,7 @@ public class BackpackInventory : MonoBehaviour
 
                     OnInventoryChanged?.Invoke();
                     SaveSystem.Instance.SaveBackpack();
+
                     return true;
                 }
             }
@@ -102,8 +121,10 @@ public class BackpackInventory : MonoBehaviour
 
         OnInventoryChanged?.Invoke();
         SaveSystem.Instance.SaveBackpack();
+
         return true;
     }
+
     public bool AddPotion(HealingPotionItem newPotion)
     {
         if (newPotion == null)
@@ -123,24 +144,33 @@ public class BackpackInventory : MonoBehaviour
 
                 potion.amount += canAdd;
 
-                Debug.Log($"Added {canAdd} Healing Potion. Current: {potion.amount}");
+                Debug.Log(
+                    $"Added {canAdd} Healing Potion. Current: {potion.amount}"
+                );
+
                 OnInventoryChanged?.Invoke();
                 SaveSystem.Instance.SaveBackpack();
+
                 return true;
             }
         }
 
         if (newPotion.amount > 5)
             newPotion.amount = 5;
+
         if (IsFull())
         {
             Debug.Log("Backpack is full.");
             return false;
         }
+
         items.Add(newPotion);
 
         Debug.Log($"Created Healing Potion stack x{newPotion.amount}");
+
         OnInventoryChanged?.Invoke();
+        SaveSystem.Instance.SaveBackpack();
+
         return true;
     }
 
@@ -154,7 +184,6 @@ public class BackpackInventory : MonoBehaviour
 
         InventoryItem item = items[slotIndex];
 
-
         if (item is EquipmentItem equipment)
         {
             if (equipment.isEquipped)
@@ -162,40 +191,99 @@ public class BackpackInventory : MonoBehaviour
                 Debug.Log("Cannot remove equipped equipment.");
                 return null;
             }
+
             items.RemoveAt(slotIndex);
+
             OnInventoryChanged?.Invoke();
 
             Debug.Log($"Removed equipment: {equipment.data.name}");
+
             SaveSystem.Instance.SaveBackpack();
+            SaveSystem.Instance.SaveEquipmentManager();
+
             return equipment;
         }
-
 
         if (item is AdvancedMaterialItem material)
         {
             material.amount--;
 
-            AdvancedMaterialItem removedItem = new AdvancedMaterialItem();
-            removedItem.data = material.data;
-            removedItem.amount = 1;
+            AdvancedMaterialItem removedItem = new AdvancedMaterialItem
+            {
+                data = material.data,
+                amount = 1
+            };
 
+            bool itemRemoved = false;
 
-            if (material.amount == 0)
+            if (material.amount <= 0)
             {
                 items.RemoveAt(slotIndex);
+                itemRemoved = true;
+
                 Debug.Log($"Removed last {material.data.name}");
             }
             else
             {
-                Debug.Log($"Removed 1 {material.data.name}. Remaining: {material.amount}");
+                Debug.Log(
+                    $"Removed 1 {material.data.name}. Remaining: {material.amount}"
+                );
             }
+
             OnInventoryChanged?.Invoke();
+
             SaveSystem.Instance.SaveBackpack();
+
+            if (itemRemoved)
+                SaveSystem.Instance.SaveEquipmentManager();
+
             return removedItem;
         }
+
         Debug.Log("Remove failed: Unsupported item type.");
         return null;
     }
+
+    // Remove the exact CreatureItem instance from Backpack.
+    public bool RemoveCreature(CreatureItem creature)
+    {
+        if (creature == null)
+            return false;
+
+        int index = items.IndexOf(creature);
+
+        if (index < 0)
+        {
+            Debug.LogWarning(
+                "Remove Creature failed: CreatureItem was not found in Backpack."
+            );
+
+            return false;
+        }
+
+        string creatureName = creature.data != null
+            ? creature.data.name
+            : "Unknown Creature";
+
+        items.RemoveAt(index);
+
+        creature.isSummoned = false;
+
+        Debug.Log(
+            $"Removed Creature: {creatureName} " +
+            $"from Backpack slot {index}."
+        );
+
+        OnInventoryChanged?.Invoke();
+
+        SaveSystem.Instance.SaveBackpack();
+
+        // Equipment indices may have shifted after removing the Creature.
+        SaveSystem.Instance.SaveEquipmentManager();
+
+        return true;
+    }
+
     public bool RemovePotion(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= items.Count)
@@ -205,12 +293,24 @@ public class BackpackInventory : MonoBehaviour
         {
             potion.amount--;
 
-            if (potion.amount == 0)
+            bool itemRemoved = false;
+
+            if (potion.amount <= 0)
+            {
                 items.RemoveAt(slotIndex);
+                itemRemoved = true;
+            }
+
             OnInventoryChanged?.Invoke();
+
             SaveSystem.Instance.SaveBackpack();
+
+            if (itemRemoved)
+                SaveSystem.Instance.SaveEquipmentManager();
+
             return true;
         }
+
         return false;
     }
 
@@ -225,19 +325,22 @@ public class BackpackInventory : MonoBehaviour
 
             if (equipment.durability < 0)
                 equipment.durability = 0;
+
             OnInventoryChanged?.Invoke();
+
             Debug.Log(
-                $"Decreased {equipment.data.name} durability. Current: {equipment.durability}"
+                $"Decreased {equipment.data.name} durability. " +
+                $"Current: {equipment.durability}"
             );
         }
+
         SaveSystem.Instance.SaveBackpack();
     }
+
     public InventoryItem GetItem(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= items.Count)
-        {
             return null;
-        }
 
         return items[slotIndex];
     }
@@ -256,11 +359,13 @@ public class BackpackInventory : MonoBehaviour
     {
         OnInventoryChanged?.Invoke();
     }
+
     public void ClearItems()
     {
         items.Clear();
         OnInventoryChanged?.Invoke();
     }
+
     public bool UsePotion()
     {
         for (int i = 0; i < items.Count; i++)
@@ -269,20 +374,32 @@ public class BackpackInventory : MonoBehaviour
             {
                 potion.amount--;
 
+                bool itemRemoved = false;
+
                 if (potion.amount <= 0)
+                {
                     items.RemoveAt(i);
+                    itemRemoved = true;
+                }
 
                 OnInventoryChanged?.Invoke();
+
                 SaveSystem.Instance.SaveBackpack();
 
+                if (itemRemoved)
+                    SaveSystem.Instance.SaveEquipmentManager();
+
                 Debug.Log("Used 1 Healing Potion.");
+
                 return true;
             }
         }
 
         Debug.Log("No Healing Potion available.");
+
         return false;
     }
+
     public bool HasPotion()
     {
         foreach (InventoryItem item in items)

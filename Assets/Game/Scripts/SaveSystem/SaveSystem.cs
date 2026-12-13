@@ -21,6 +21,7 @@ public class SaveSystem : MonoBehaviour
     [SerializeField] private List<EquipmentSO> equipmentSOs;
     [SerializeField] private List<AdvancedMaterialSO> advancedMaterialSOs;
     [SerializeField] private List<HealingPotionSO> healingPotionSOs;
+    [SerializeField] private List<CreatureSO> creatureSOs;
     private bool isLoaded;
 
     private void Awake()
@@ -283,6 +284,9 @@ public class SaveSystem : MonoBehaviour
 
         foreach (InventoryItem item in backpackInventory.GetItems())
         {
+            if (item == null)
+                continue;
+
             BackpackItemSaveData itemData = new BackpackItemSaveData();
 
             if (item is EquipmentItem equipment)
@@ -302,6 +306,19 @@ public class SaveSystem : MonoBehaviour
                 itemData.itemType = BackpackItemType.HealingPotion;
                 itemData.id = potion.data._ID;
                 itemData.amount = potion.amount;
+            }
+            else if (item is CreatureItem creature)
+            {
+                if (creature.data == null)
+                    continue;
+
+                itemData.itemType = BackpackItemType.Creature;
+                itemData.id = creature.data._ID;
+                itemData.currentHp = creature.currentHp;
+            }
+            else
+            {
+                continue;
             }
 
             data.items.Add(itemData);
@@ -448,6 +465,47 @@ public class SaveSystem : MonoBehaviour
 
         return null;
     }
+    private CreatureSO FindCreatureSO(int id)
+    {
+        foreach (CreatureSO data in creatureSOs)
+        {
+            if (data._ID == id)
+                return data;
+        }
+
+        return null;
+    }
+    public CreatureSO GetCreatureSO(CreatureSpecies species)
+    {
+        foreach (CreatureSO data in creatureSOs)
+        {
+            if (data == null || data.playerPrefab == null)
+                continue;
+
+            CreatureIdentity identity =
+                data.playerPrefab.GetComponent<CreatureIdentity>();
+
+            if (identity != null && identity.Species == species)
+                return data;
+        }
+
+        Debug.LogWarning($"CreatureSO not found for Species: {species}");
+
+        return null;
+    }
+
+    public bool AddCreatureToBackpack(CreatureSO creatureData, int currentHp)
+    {
+        if (creatureData == null || backpackInventory == null)
+            return false;
+
+        CreatureItem creatureItem = new CreatureItem(
+            creatureData,
+            currentHp
+        );
+
+        return backpackInventory.Add(creatureItem);
+    }
     public void LoadBackpack(BackpackSaveData data)
     {
         if (data == null)
@@ -536,6 +594,33 @@ public class SaveSystem : MonoBehaviour
                         {
                             Debug.LogWarning(
                                 $"Failed to add Healing Potion ID {itemData.id} to backpack."
+                            );
+                        }
+
+                        break;
+                    }
+                case BackpackItemType.Creature:
+                    {
+                        CreatureSO creatureSO = FindCreatureSO(itemData.id);
+
+                        if (creatureSO == null)
+                        {
+                            Debug.LogWarning(
+                                $"Could not find CreatureSO with ID {itemData.id}"
+                            );
+
+                            continue;
+                        }
+
+                        CreatureItem creatureItem = new CreatureItem(
+                            creatureSO,
+                            itemData.currentHp
+                        );
+
+                        if (!backpackInventory.Add(creatureItem))
+                        {
+                            Debug.LogWarning(
+                                $"Failed to add Creature ID {itemData.id} to backpack."
                             );
                         }
 

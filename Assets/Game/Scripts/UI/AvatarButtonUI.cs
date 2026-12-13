@@ -28,6 +28,8 @@ public class AvatarButtonUI : MonoBehaviour
 
     [SerializeField] private RestPanelUI restPanelUI;
 
+    public bool IsBackpackOpen => backpackPanel != null && backpackPanel.activeInHierarchy;
+
     public void Toggle()
     {
         if (isPanelOpen)

@@ -1,4 +1,5 @@
 using UnityEngine;
+
 public enum BackpackMode
 {
     Equipment,
@@ -9,13 +10,17 @@ public enum BackpackMode
     TransferToRepair,
     None
 }
+
 public class BackpackUI : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] private BackpackInventory backpackInventory;
     [SerializeField] private EquipmentManager equipmentManager;
     [SerializeField] private InventorySlotUI[] slots;
     [SerializeField] private InventorySlotUI slotPrefab;
     [SerializeField] private Transform slotParent;
+
+    [Header("Inventory Systems")]
     [SerializeField] private InventoryManager inventoryManager;
     [SerializeField] private EquipmentInventory equipmentInventory;
     [SerializeField] private AdvancedMaterialInventory advancedMaterialInventory;
@@ -23,12 +28,16 @@ public class BackpackUI : MonoBehaviour
     [SerializeField] private Disassembler disassembler;
     [SerializeField] private RepairStorage repairStorage;
 
+    [Header("Creature")]
+    [SerializeField] private SummonedCreatureManager summonedCreatureManager;
+
     private BackpackMode currentMode;
+
     public void SetMode(BackpackMode mode)
     {
         currentMode = mode;
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     private void Awake()
     {
         CreateSlots();
@@ -38,11 +47,24 @@ public class BackpackUI : MonoBehaviour
     {
         backpackInventory.OnInventoryChanged += Refresh;
         equipmentManager.OnEquipmentChanged += Refresh;
+
         Refresh();
+    }
+
+    private void OnDestroy()
+    {
+        if (backpackInventory != null)
+            backpackInventory.OnInventoryChanged -= Refresh;
+
+        if (equipmentManager != null)
+            equipmentManager.OnEquipmentChanged -= Refresh;
     }
 
     public void Refresh()
     {
+        if (slots == null || backpackInventory == null)
+            return;
+
         for (int i = 0; i < slots.Length; i++)
         {
             InventoryItem item = backpackInventory.GetItem(i);
@@ -53,8 +75,15 @@ public class BackpackUI : MonoBehaviour
                 slots[i].SetItem(item);
         }
     }
+
     private void CreateSlots()
     {
+        if (backpackInventory == null || slotPrefab == null || slotParent == null)
+        {
+            Debug.LogError("[BackpackUI] Missing required references.");
+            return;
+        }
+
         int slotCount = backpackInventory.maxSlot;
         slots = new InventorySlotUI[slotCount];
 
@@ -62,10 +91,10 @@ public class BackpackUI : MonoBehaviour
         {
             slots[i] = Instantiate(slotPrefab, slotParent);
             slots[i].SetSlotIndex(i);
-
             slots[i].OnSlotClicked += OnSlotClicked;
         }
     }
+
     public void OnSlotClicked(int slotIndex)
     {
         InventoryItem item = backpackInventory.GetItem(slotIndex);
@@ -81,12 +110,34 @@ public class BackpackUI : MonoBehaviour
                 {
                     equipmentManager.EquipItem(equipment);
                 }
+                else if (item is CreatureItem creature)
+                {
+                    if (summonedCreatureManager == null)
+                    {
+                        Debug.LogError(
+                            "[BackpackUI] SummonedCreatureManager is missing."
+                        );
+
+                        return;
+                    }
+
+                    if (creature.isSummoned)
+                    {
+                        Debug.LogWarning(
+                            "[BackpackUI] This creature is already summoned."
+                        );
+
+                        return;
+                    }
+
+                    summonedCreatureManager.Summon(slotIndex);
+                }
                 else
                 {
-                    Debug.Log("item is not equipment!");
+                    Debug.Log("Item cannot be equipped or summoned.");
                 }
 
-                    break;
+                break;
 
             case BackpackMode.TransferToEquipment:
 
@@ -124,6 +175,7 @@ public class BackpackUI : MonoBehaviour
                 break;
 
             case BackpackMode.TransferToRepair:
+
                 repairStorage.SetItem(slotIndex);
                 break;
 

@@ -22,16 +22,33 @@ public class PackMember : MonoBehaviour
         if (packCollider == null)
             packCollider = GetComponent<Collider2D>();
 
+        if (packAnchor != null)
+            packAnchor.RegisterMember(this);
+    }
+
+    private void Start()
+    {
         if (packAnchor == null)
         {
             Debug.LogWarning(
                 $"{name}: No PackAnchor assigned!",
                 this
             );
-            return;
         }
+    }
 
-        packAnchor.RegisterMember(this);
+    public void AssignPackAnchor(PackAnchor newPackAnchor)
+    {
+        if (packAnchor == newPackAnchor)
+            return;
+
+        if (packAnchor != null)
+            packAnchor.UnregisterMember(this);
+
+        packAnchor = newPackAnchor;
+
+        if (packAnchor != null)
+            packAnchor.RegisterMember(this);
     }
 
     public void SetOutside(bool value)

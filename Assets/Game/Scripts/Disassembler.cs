@@ -80,6 +80,7 @@ public class Disassembler : MonoBehaviour
         currentItem = null;
         OnCurrentItemChanged?.Invoke();
         SaveSystem.Instance.SaveBasicMaterial();
+        SaveSystem.Instance.SaveDisassembler();
     }
     public void NotifyCurrentItemChanged()
     {

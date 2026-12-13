@@ -4,7 +4,7 @@ public class SlimeAttackState : IState
 {
     private readonly SlimeMovement movement;
 
-    private Vector2 attackDestination;
+    private Vector2 attackDirection;
 
     public SlimeAttackState(SlimeMovement movement)
     {
@@ -27,11 +27,16 @@ public class SlimeAttackState : IState
             return;
         }
 
-        attackDestination = target.transform.position;
+        // Capture attack direction at the beginning.
+        attackDirection = (
+            (Vector2)target.transform.position -
+            (Vector2)movement.transform.position
+        ).normalized;
+
         movement.StartAttack1Cooldown();
 
         Debug.Log(
-            $"[Slime Attack1] Destination Captured: {attackDestination}"
+            $"[Slime Attack1] Direction Captured: {attackDirection}"
         );
     }
 
@@ -68,13 +73,14 @@ public class SlimeAttackState : IState
             return;
         }
 
-        movement.MoveTowardsAttackPosition(attackDestination);
+        movement.MoveInAttackDirection(attackDirection);
     }
 
     public void Exit()
     {
         movement.StopMovement();
         movement.DisableAllAttackHitboxes();
+
         Debug.Log("Exit Slime Attack 1 State");
     }
 }

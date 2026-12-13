@@ -18,12 +18,20 @@ public class InventorySlotUI : MonoBehaviour
     {
         slotIndex = index;
     }
+
     public int GetSlotIndex()
     {
         return slotIndex;
     }
+
     public void SetItem(InventoryItem item)
     {
+        if (item == null)
+        {
+            Clear();
+            return;
+        }
+
         icon.enabled = true;
 
         if (item is EquipmentItem equipment)
@@ -47,16 +55,26 @@ public class InventorySlotUI : MonoBehaviour
             amountText.text = potion.amount.ToString();
             durabilityText.text = "";
         }
+        else if (item is CreatureItem creature)
+        {
+            equipIcon.SetActive(false);
+            icon.sprite = creature.data._icon;
+            amountText.text = "";
+            durabilityText.text = "";
+        }
     }
 
     public void Clear()
     {
         icon.sprite = null;
         icon.enabled = false;
-        equipIcon.SetActive(false );
+
+        equipIcon.SetActive(false);
+
         amountText.text = "";
         durabilityText.text = "";
     }
+
     public void OnClick()
     {
         OnSlotClicked?.Invoke(slotIndex);
