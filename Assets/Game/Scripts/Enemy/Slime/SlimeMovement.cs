@@ -24,8 +24,8 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     [SerializeField] private float repositionHorizontalOffset = 0.35f;
     [SerializeField] private float repositionYThreshold = 0.2f;
     [SerializeField] private float repositionArrivalDistance = 0.05f;
-    [SerializeField] private SlimeAttackHitbox slimeAttackHitbox;
-    [SerializeField] private SlimeAttackHitbox slimeAttack2Hitbox;
+    [SerializeField] private CreatureAttackHitbox slimeAttackHitbox;
+    [SerializeField] private CreatureAttackHitbox slimeAttack2Hitbox;
     [Header("Pack Return")]
     [SerializeField] private PackMember packMember;
     [SerializeField] private float returnSpeed = 1.2f;
@@ -80,7 +80,7 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
             enemyTargeting = GetComponentInParent<EnemyTargeting>();
         if (slimeAttackHitbox == null && enemyRoot != null)
         {
-            slimeAttackHitbox = enemyRoot.GetComponentInChildren<SlimeAttackHitbox>(true);
+            slimeAttackHitbox = enemyRoot.GetComponentInChildren<CreatureAttackHitbox>(true);
         }
         Transform rootTransform = enemyRoot != null
             ? enemyRoot.transform
@@ -222,7 +222,7 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
 
         float distance = Vector2.Distance(
             rb.position,
-            target.transform.position
+            target.TargetPosition
         );
 
         return distance <= CurrentAttackRange;
@@ -234,7 +234,7 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
 
         float distance = Vector2.Distance(
             rb.position,
-            target.transform.position
+            target.TargetPosition
         );
 
         return distance <= attackRange;
@@ -247,7 +247,7 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
 
         float distance = Vector2.Distance(
             rb.position,
-            target.transform.position
+            target.TargetPosition
         );
 
         return distance <= attack2Range;
@@ -261,8 +261,7 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
             return;
         }
 
-        Vector2 direction = (Vector2)target.transform.position - rb.position;
-
+        Vector2 direction = target.TargetPosition - rb.position;
         rb.linearVelocity = direction.normalized * chaseSpeed;
 
         SetFacingDirection(direction.x);
@@ -486,8 +485,7 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
         if (target == null)
             return;
 
-        float directionX =
-            target.transform.position.x - rb.position.x;
+        float directionX = target.TargetPosition.x - rb.position.x;
 
         SetFacingDirection(directionX);
     }
@@ -497,14 +495,14 @@ public class SlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
             return false;
 
         float yDifference = Mathf.Abs(
-            target.transform.position.y - rb.position.y
+            target.TargetPosition.y - rb.position.y
         );
 
         return yDifference > repositionYThreshold;
     }
     public Vector2 GetRepositionDestination(CreatureIdentity target)
     {
-        Vector2 targetPosition = target.transform.position;
+        Vector2 targetPosition = target.TargetPosition;
 
         float deltaX = targetPosition.x - rb.position.x;
         float side;

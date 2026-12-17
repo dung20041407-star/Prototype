@@ -28,10 +28,7 @@ public class SlimeAttackState : IState
         }
 
         // Capture attack direction at the beginning.
-        attackDirection = (
-            (Vector2)target.transform.position -
-            (Vector2)movement.transform.position
-        ).normalized;
+        attackDirection = ((Vector2)target.TargetPosition - (Vector2)movement.transform.position).normalized;
 
         movement.StartAttack1Cooldown();
 

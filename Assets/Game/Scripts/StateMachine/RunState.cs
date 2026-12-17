@@ -9,7 +9,6 @@ public class RunState : IState
     }
     public void Enter()
     {
-        Debug.Log("Enter Run State");
     }
 
     public void Execute()
@@ -38,7 +37,6 @@ public class RunState : IState
 
     public void Exit()
     {
-        Debug.Log("Exit Run State");
     }
 
     public void FixedExecute()

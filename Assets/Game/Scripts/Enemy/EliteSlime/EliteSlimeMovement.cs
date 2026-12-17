@@ -1,0 +1,362 @@
+using UnityEngine;
+
+public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
+{
+    [Header("References")]
+    [SerializeField] private StateManager stateManager;
+    [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private EliteSlimeAnimationManager animationManager;
+    [SerializeField] private EnemyTargeting enemyTargeting;
+    [SerializeField] private GameObject enemyRoot;
+    [SerializeField] private CreatureIdentity identity;
+
+    [Header("Knockdown Interaction")]
+    [SerializeField] private EnemyKnockDownInteraction knockdownInteraction;
+
+    [Header("Movement")]
+    [SerializeField] private float moveSpeed = 0.6f;
+
+    [Header("Chase")]
+    [SerializeField] private float chaseSpeed = 1f;
+    [SerializeField] private float attackRange = 0.8f;
+
+    [Header("Attack 1")]
+    [SerializeField] private float attack1JumpSpeed = 1.2f;
+    [SerializeField] private float attack1Cooldown = 5f;
+    [SerializeField] private CreatureAttackHitbox attack1Hitbox;
+
+    private float nextAttack1Time;
+    public bool IsAttack1CooldownReady => Time.time >= nextAttack1Time;
+
+    private EliteSlimeIdleState idleState;
+    private EliteSlimeWalkState walkState;
+    private EliteSlimeWalkRepeatState walkRepeatState;
+    private EliteSlimeDeathState deathState;
+    private EliteSlimeKnockdownState knockdownState;
+    private EliteSlimeChaseState chaseState;
+    private EliteSlimeChaseAgainState chaseAgainState;
+    private EliteSlimeReadyToAttackState readyToAttackState;
+    private EliteSlimeAttack1State attack1State;
+
+    public bool IsAnimationFinished { get; private set; }
+    public bool IsAnimationMovementActive { get; private set; }
+
+    public GameObject EnemyRoot => enemyRoot != null ? enemyRoot : gameObject;
+
+    public CreatureIdentity CurrentTarget => enemyTargeting != null ? enemyTargeting.CurrentTarget : null;
+    public Vector2 OwnerPosition =>identity != null ? identity.OwnerPosition : (Vector2)transform.position;
+    
+
+    public bool IsIdle => stateManager != null && stateManager.CurrentState == idleState;
+
+    public bool IsWalking => stateManager != null && stateManager.CurrentState == walkState;
+
+    public bool IsWalkingRepeat => stateManager != null && stateManager.CurrentState == walkRepeatState;
+
+    public bool IsChasing => stateManager != null && stateManager.CurrentState == chaseState;
+    public bool IsChasingAgain => stateManager != null && stateManager.CurrentState == chaseAgainState;
+    public bool IsReadyToAttack => stateManager != null && stateManager.CurrentState == readyToAttackState;
+    public bool IsAttacking1 => stateManager != null && stateManager.CurrentState == attack1State;
+
+    private void Awake()
+    {
+        if (stateManager == null)
+            stateManager = GetComponent<StateManager>();
+
+        if (rb == null)
+            rb = GetComponent<Rigidbody2D>();
+
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        if (animationManager == null)
+            animationManager = GetComponent<EliteSlimeAnimationManager>();
+
+        if (enemyTargeting == null)
+            enemyTargeting = GetComponentInParent<EnemyTargeting>();
+
+        if (enemyRoot == null)
+            enemyRoot = transform.root.gameObject;
+
+        if (knockdownInteraction == null)
+        {
+            knockdownInteraction =
+                GetComponentInChildren<EnemyKnockDownInteraction>(true);
+        }
+
+        idleState = new EliteSlimeIdleState(this);
+        walkState = new EliteSlimeWalkState(this);
+        walkRepeatState = new EliteSlimeWalkRepeatState(this);
+        deathState = new EliteSlimeDeathState(this);
+        knockdownState = new EliteSlimeKnockdownState(this);
+        chaseState = new EliteSlimeChaseState(this);
+        chaseAgainState = new EliteSlimeChaseAgainState(this);
+        readyToAttackState = new EliteSlimeReadyToAttackState(this);
+        attack1State = new EliteSlimeAttack1State(this);
+    }
+
+    private void Start()
+    {
+        stateManager.ChangeState(idleState);
+    }
+
+    // =========================
+    // MOVEMENT
+    // =========================
+
+    public void Move(Vector2 direction)
+    {
+        if (rb == null)
+            return;
+
+        rb.linearVelocity = direction.normalized * moveSpeed;
+
+        SetFacingDirection(direction.x);
+    }
+
+    public void Chase(CreatureIdentity target)
+    {
+        if (rb == null || target == null)
+        {
+            StopMovement();
+            return;
+        }
+
+        Vector2 direction = target.TargetPosition - OwnerPosition;
+
+        rb.linearVelocity = direction.normalized * chaseSpeed;
+
+        SetFacingDirection(direction.x);
+    }
+
+    public void StopMovement()
+    {
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
+    }
+
+    private void SetFacingDirection(float directionX)
+    {
+        if (Mathf.Approximately(directionX, 0f))
+            return;
+
+        if (spriteRenderer != null)
+            spriteRenderer.flipX = directionX < 0;
+    }
+
+    // =========================
+    // TARGET CHECK
+    // =========================
+
+    public bool IsTargetInAttackRange(CreatureIdentity target)
+    {
+        if (target == null)
+            return false;
+
+        float distance = Vector2.Distance(OwnerPosition,target.TargetPosition);
+
+        return distance <= attackRange;
+    }
+
+    // =========================
+    // ANIMATION
+    // =========================
+
+    public void SetAnimationFinished(bool finished)
+    {
+        IsAnimationFinished = finished;
+    }
+
+    public void BeginWalkMovement()
+    {
+        if (!IsWalking && !IsWalkingRepeat)
+            return;
+
+        IsAnimationMovementActive = true;
+    }
+
+    public void EndWalkMovement()
+    {
+        if (!IsWalking && !IsWalkingRepeat)
+            return;
+
+        IsAnimationMovementActive = false;
+        StopMovement();
+    }
+
+    public void BeginChaseMovement()
+    {
+        if (!IsChasing && !IsChasingAgain)
+            return;
+
+        IsAnimationMovementActive = true;
+    }
+
+    public void EndChaseMovement()
+    {
+        if (!IsChasing && !IsChasingAgain)
+            return;
+
+        IsAnimationMovementActive = false;
+        StopMovement();
+    }
+
+    // =========================
+    // STATE TRANSITIONS
+    // =========================
+
+    private void ChangeState(IState newState)
+    {
+        if (stateManager == null || newState == null)
+            return;
+
+        if (stateManager.CurrentState == newState)
+            return;
+
+        IsAnimationMovementActive = false;
+
+        stateManager.ChangeState(newState);
+    }
+
+    public void ToIdle()
+    {
+        ChangeState(idleState);
+    }
+
+    public void ToWalk()
+    {
+        ChangeState(walkState);
+    }
+
+    public void ToWalkRepeat()
+    {
+        ChangeState(walkRepeatState);
+    }
+
+    public void ToChase()
+    {
+        ChangeState(chaseState);
+    }
+
+    public void ToChaseAgain()
+    {
+        ChangeState(chaseAgainState);
+    }
+
+    public void ToReadyToAttack()
+    {
+        ChangeState(readyToAttackState);
+    }
+    public void ToAttack1()
+    {
+        ChangeState(attack1State);
+    }
+    public void ToDeath()
+    {
+        ChangeState(deathState);
+    }
+
+    public void ToKnockdown()
+    {
+        ChangeState(knockdownState);
+    }
+
+    // =========================
+    // DEATH & KNOCKDOWN
+    // =========================
+
+    public void PlayDeadAnimation()
+    {
+        animationManager.PlayDeadAnimation();
+    }
+
+    public void PlayKnockdownAnimation()
+    {
+        animationManager.PlayKnockdownAnimation();
+    }
+
+    public void Die()
+    {
+        ToDeath();
+    }
+
+    public void KnockDown()
+    {
+        ToKnockdown();
+    }
+
+    public void ShowKnockdownInteraction()
+    {
+        if (knockdownInteraction == null)
+        {
+            Debug.LogWarning(
+                "Elite Slime Knockdown Interaction is not assigned."
+            );
+
+            return;
+        }
+
+        knockdownInteraction.Show();
+    }
+    public void StartAttack1Cooldown()
+    {
+        nextAttack1Time = Time.time + attack1Cooldown;
+    }
+
+    public void MoveInAttackDirection(Vector2 direction)
+    {
+        if (rb == null || direction.sqrMagnitude <= 0.0001f)
+        {
+            StopMovement();
+            return;
+        }
+
+        direction.Normalize();
+
+        rb.linearVelocity = direction * attack1JumpSpeed;
+
+        SetFacingDirection(direction.x);
+    }
+
+    public void BeginAttack1Movement()
+    {
+        if (!IsAttacking1)
+            return;
+
+        IsAnimationMovementActive = true;
+    }
+
+    public void EndAttack1Movement()
+    {
+        if (!IsAttacking1)
+            return;
+
+        IsAnimationMovementActive = false;
+        StopMovement();
+    }
+
+    public void BeginAttack1Hitbox()
+    {
+        if (!IsAttacking1)
+            return;
+
+        attack1Hitbox?.EnableHitbox();
+    }
+
+    public void DisableAttack1Hitbox()
+    {
+        attack1Hitbox?.DisableHitbox();
+    }
+    public void EndAttack1Hitbox()
+    {
+        attack1Hitbox?.DisableHitbox();
+    }
+    public void FaceTarget(CreatureIdentity target)
+    {
+        if (target == null) return;
+
+        Vector2 direction = target.TargetPosition - OwnerPosition;
+        SetFacingDirection(direction.x);
+    }
+}

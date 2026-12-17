@@ -11,7 +11,6 @@ public class IdleState : IState
 
     public void Enter()
     {
-        Debug.Log("Enter Idle State");
         movement.StopMovement();
     }
 
@@ -55,6 +54,5 @@ public class IdleState : IState
 
     public void Exit()
     {
-        Debug.Log("Exit Idle State");
     }
 }

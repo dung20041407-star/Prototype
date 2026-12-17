@@ -10,7 +10,6 @@ public class WalkState : IState
     }
     public void Enter()
     {
-        Debug.Log("Enter Walk State");
     }
 
     public void Execute()
@@ -29,7 +28,6 @@ public class WalkState : IState
 
     public void Exit()
     {
-        Debug.Log("Exit Walk State");
     }
 
     public void FixedExecute()

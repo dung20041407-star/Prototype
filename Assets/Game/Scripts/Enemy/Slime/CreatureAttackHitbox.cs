@@ -1,8 +1,7 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class SlimeAttackHitbox : MonoBehaviour
+public class CreatureAttackHitbox : MonoBehaviour
 {
     [Header("Hitbox")]
     [SerializeField] private Collider2D hitboxCollider;

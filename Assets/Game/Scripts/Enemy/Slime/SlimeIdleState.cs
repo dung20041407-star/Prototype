@@ -12,8 +12,6 @@ public class SlimeIdleState : IState
 
     public void Enter()
     {
-        Debug.Log("Enter Slime Idle State");
-
         movement.StopMovement();
         movement.SetAnimationFinished(false);
     }
@@ -47,6 +45,5 @@ public class SlimeIdleState : IState
 
     public void Exit()
     {
-        Debug.Log("Exit Slime Idle State");
     }
 }

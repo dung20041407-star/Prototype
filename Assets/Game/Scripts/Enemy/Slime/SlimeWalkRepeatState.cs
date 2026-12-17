@@ -12,8 +12,6 @@ public class SlimeWalkRepeatState : IState
 
     public void Enter()
     {
-        Debug.Log("Enter Slime Walk Repeat State");
-
         movement.StopMovement();
         movement.SetAnimationFinished(false);
 
@@ -60,7 +58,5 @@ public class SlimeWalkRepeatState : IState
     public void Exit()
     {
         movement.StopMovement();
-
-        Debug.Log("Exit Slime Walk Repeat State");
     }
 }
