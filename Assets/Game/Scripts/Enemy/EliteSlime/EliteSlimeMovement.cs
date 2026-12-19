@@ -10,6 +10,8 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     [SerializeField] private EnemyTargeting enemyTargeting;
     [SerializeField] private GameObject enemyRoot;
     [SerializeField] private CreatureIdentity identity;
+    [SerializeField] private EnemyHealthAndStability health;
+
     public CreatureIdentity Identity => identity;
 
     [Header("Knockdown Interaction")]
@@ -40,6 +42,14 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     [SerializeField] private float attack3MinRange = 3f;
     [SerializeField] private float attack3Cooldown = 5f;
     [SerializeField] private bool isTargetInAttack3Cone;
+
+    [Header("Low Health Attack Cooldowns (<50% HP)")]
+    [SerializeField] private float lowHealthAttack1CooldownMin = 1f;
+    [SerializeField] private float lowHealthAttack1CooldownMax = 2f;
+    [SerializeField] private float lowHealthAttack2CooldownMin = 1f;
+    [SerializeField] private float lowHealthAttack2CooldownMax = 1f;
+    [SerializeField] private float lowHealthAttack3Cooldown = 0f;
+    [SerializeField] private bool isBelowPercentHealth;
 
     [Header("Pack Return")]
     [SerializeField] private PackMember packMember;
@@ -134,6 +144,25 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
         if (identity == null)
             identity = GetComponentInParent<CreatureIdentity>();
 
+        if (health == null)
+        {
+            health = GetComponentInParent<EnemyHealthAndStability>();
+
+            if (health == null && enemyRoot != null)
+            {
+                health = enemyRoot.GetComponentInChildren<EnemyHealthAndStability>(true);
+            }
+        }
+
+        if (health == null)
+        {
+            Debug.LogWarning(
+                $"{name}: EnemyHealthAndStability not found. " +
+                "Low-health cooldown settings will not activate.",
+                this
+            );
+        }
+
         if (packMember == null)
             packMember = GetComponentInParent<PackMember>();
 
@@ -179,7 +208,24 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
 
     private void Update()
     {
+        bool currentlyBelowHalfHealth = IsHealthBelowPercent();
+
+        if (currentlyBelowHalfHealth && !isBelowPercentHealth)
+        {
+            nextAttack3Time = Time.time;
+        }
+
+        isBelowPercentHealth = currentlyBelowHalfHealth;
+
         IsTargetInAttack3Cone(CurrentTarget);
+    }
+
+    private bool IsHealthBelowPercent()
+    {
+        if (health == null || health.MaxHp <= 0)
+            return false;
+
+        return (float)health.CurrentHp / health.MaxHp < 0.35f;
     }
 
     // =========================
@@ -535,12 +581,25 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
 
     public void StartAttack1Cooldown()
     {
+        float cooldownMin = IsHealthBelowPercent()
+            ? lowHealthAttack1CooldownMin
+            : attack1CooldownMin;
+
+        float cooldownMax = IsHealthBelowPercent()
+            ? lowHealthAttack1CooldownMax
+            : attack1CooldownMax;
+
         float randomCooldown = Random.Range(
-            attack1CooldownMin,
-            attack1CooldownMax
+            cooldownMin,
+            cooldownMax
         );
 
         nextAttack1Time = Time.time + randomCooldown;
+
+        Debug.Log(
+            $"[{name}] Attack 1 cooldown: {randomCooldown:F2}s",
+            this
+        );
     }
 
     public void MoveInAttackDirection(Vector2 direction)
@@ -609,12 +668,25 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
 
     public void StartAttack2Cooldown()
     {
+        float cooldownMin = IsHealthBelowPercent()
+            ? lowHealthAttack2CooldownMin
+            : attack2CooldownMin;
+
+        float cooldownMax = IsHealthBelowPercent()
+            ? lowHealthAttack2CooldownMax
+            : attack2CooldownMax;
+
         float randomCooldown = Random.Range(
-            attack2CooldownMin,
-            attack2CooldownMax
+            cooldownMin,
+            cooldownMax
         );
 
         nextAttack2Time = Time.time + randomCooldown;
+
+        Debug.Log(
+            $"[{name}] Attack 2 cooldown: {randomCooldown:F2}s",
+            this
+        );
     }
 
     public void BeginAttack2Hitbox()
@@ -636,11 +708,20 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
 
     public void StartAttack3Cooldown()
     {
-        nextAttack3Time = Time.time + attack3Cooldown;
+        float cooldown = IsHealthBelowPercent()
+            ? lowHealthAttack3Cooldown
+            : attack3Cooldown;
+
+        nextAttack3Time = Time.time + cooldown;
 
         Debug.Log(
-            $"[Elite Slime] Attack 3 cooldown started: {attack3Cooldown}s"
+            $"[{name}] Attack 3 cooldown: {cooldown:F2}s",
+            this
         );
+    }
+    public void ResetAttack1Cooldown()
+    {
+        nextAttack1Time = 0f;
     }
 
     public void DisableAllAttackHitboxes()

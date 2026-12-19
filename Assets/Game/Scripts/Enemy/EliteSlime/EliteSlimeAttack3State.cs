@@ -16,11 +16,9 @@ public class EliteSlimeAttack3State : IState
         movement.StopMovement();
         movement.SetAnimationFinished(false);
         movement.DisableAllAttackHitboxes();
-
         movement.FaceTarget(movement.CurrentTarget);
-
-        // Bắt đầu cooldown Attack 3.
         movement.StartAttack3Cooldown();
+        movement.ResetAttack1Cooldown();
     }
 
     public void Execute()
