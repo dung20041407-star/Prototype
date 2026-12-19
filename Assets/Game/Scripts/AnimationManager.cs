@@ -19,11 +19,18 @@ public class AnimationManager : MonoBehaviour
     private static readonly int IsAttacking3 = Animator.StringToHash("isAttacking3");
     private static readonly int IsAttacking4 = Animator.StringToHash("isAttacking4");
     private static readonly int IsAttacking5 = Animator.StringToHash("isAttacking5");
+    private static readonly int IsKnockbacking = Animator.StringToHash("isKnockbacking");
 
     private void Awake()
     {
         if (animator == null)
             animator = GetComponent<Animator>();
+
+        if (movement == null)
+            movement = GetComponentInParent<Movement>();
+
+        if (playerStats == null)
+            playerStats = GetComponentInParent<PlayerStats>();
     }
 
     private void Update()
@@ -34,6 +41,16 @@ public class AnimationManager : MonoBehaviour
 
     private void UpdateMovementAnimation()
     {
+        animator.SetBool(IsKnockbacking, movement.IsKnockbacking);
+
+        if (movement.IsKnockbacking)
+        {
+            SetMovementAnimation();
+            animator.SetBool(IsHealing, false);
+            animator.SetBool(IsRestToIdle, false);
+            return;
+        }
+
         if (movement.IsAttacking)
         {
             SetMovementAnimation();
@@ -45,6 +62,7 @@ public class AnimationManager : MonoBehaviour
             SetMovementAnimation(dashing: true);
             return;
         }
+
         if (movement.IsHealing)
         {
             SetMovementAnimation();
@@ -53,18 +71,22 @@ public class AnimationManager : MonoBehaviour
         }
 
         animator.SetBool(IsHealing, false);
+
         if (movement.IsRestToIdle)
         {
             SetMovementAnimation();
             animator.SetBool(IsRestToIdle, true);
             return;
         }
+
         animator.SetBool(IsRestToIdle, false);
+
         if (movement.IsResting)
         {
             SetMovementAnimation(resting: true);
             return;
         }
+
         if (!movement.IsMoving)
         {
             SetMovementAnimation(idle: true);
@@ -89,7 +111,12 @@ public class AnimationManager : MonoBehaviour
         animator.SetBool(IsAttacking5, movement.IsAttacking5);
     }
 
-    private void SetMovementAnimation(bool idle = false, bool walking = false, bool running = false, bool dashing = false, bool resting = false)
+    private void SetMovementAnimation(
+        bool idle = false,
+        bool walking = false,
+        bool running = false,
+        bool dashing = false,
+        bool resting = false)
     {
         animator.SetBool(IsIdle, idle);
         animator.SetBool(IsWalking, walking);
@@ -97,32 +124,54 @@ public class AnimationManager : MonoBehaviour
         animator.SetBool(IsDashing, dashing);
         animator.SetBool(IsResting, resting);
     }
+
     public void OnAttackAnimationFinished()
     {
         movement.SetAttackAnimationFinished(true);
     }
+
     public void OnAttackPhaseFinished()
     {
         movement.SetAttackPhaseFinished(true);
     }
+
     public void EnableAttackHitbox()
     {
-        attackHitbox.StartAttack(Mathf.RoundToInt(playerStats.HpDamage * movement.CurrentDamageScale),Mathf.RoundToInt(playerStats.StabilityDamage * movement.CurrentDamageScale),movement.EquipmentManager.currentWeaponState);
+        attackHitbox.StartAttack(
+            Mathf.RoundToInt(playerStats.HpDamage * movement.CurrentDamageScale),
+            Mathf.RoundToInt(playerStats.StabilityDamage * movement.CurrentDamageScale),
+            movement.EquipmentManager.currentWeaponState
+        );
     }
+
     public void DisableAttackHitbox()
     {
         attackHitbox.EndAttack();
     }
+
     public void OnRestToIdleAnimationFinished()
     {
         movement.SetRestToIdleAnimationFinished(true);
     }
+
     public void OnHealAnimationFinished()
     {
         movement.SetHealAnimationFinished(true);
     }
+
     public void ApplyHeal()
     {
         movement.ApplyHeal();
     }
+
+    public void StopKnockbackMovement()
+    {
+        movement.StopKnockbackMovement();
+    }
+
+    public void OnKnockbackAnimationFinished()
+    {
+        movement.SetKnockbackAnimationFinished(true);
+    }
 }
+

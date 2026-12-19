@@ -22,6 +22,7 @@ public class EliteSlimeIdleState : IState
         if (!movement.IsAnimationFinished)
             return;
 
+        // Combat luôn được ưu tiên.
         CreatureIdentity target = movement.CurrentTarget;
 
         if (target != null)
@@ -30,6 +31,14 @@ public class EliteSlimeIdleState : IState
             return;
         }
 
+        // Nếu cần trở về PackAnchor.
+        if (movement.NeedsToReturn)
+        {
+            movement.ToReturn();
+            return;
+        }
+
+        // Không có mục tiêu và không cần Return.
         movement.ToWalk();
     }
 

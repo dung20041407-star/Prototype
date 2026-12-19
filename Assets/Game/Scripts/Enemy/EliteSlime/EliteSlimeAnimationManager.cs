@@ -4,15 +4,18 @@ public class EliteSlimeAnimationManager : MonoBehaviour
 {
     [SerializeField] private Animator animator;
     [SerializeField] private EliteSlimeMovement movement;
+    [SerializeField] private ProjectileSpawner projectileSpawner;
 
     private static readonly int IsIdle = Animator.StringToHash("isIdle");
     private static readonly int IsWalking = Animator.StringToHash("isWalking");
     private static readonly int IsWalkingRepeat = Animator.StringToHash("isWalkingRepeat");
-
     private static readonly int IsChasing = Animator.StringToHash("isChasing");
     private static readonly int IsChasingAgain = Animator.StringToHash("isChasingAgain");
     private static readonly int IsReadyToAttack = Animator.StringToHash("isReadyToAttack");
     private static readonly int IsAttacking1 = Animator.StringToHash("isAttacking1");
+    private static readonly int IsAttacking2 = Animator.StringToHash("isAttacking2");
+    private static readonly int IsAttacking3 = Animator.StringToHash("isAttacking3");
+    private static readonly int IsReturning = Animator.StringToHash("isReturning");
 
     private static readonly int Dead = Animator.StringToHash("Dead");
     private static readonly int Knockdown = Animator.StringToHash("Knockdown");
@@ -42,8 +45,13 @@ public class EliteSlimeAnimationManager : MonoBehaviour
 
         animator.SetBool(IsChasing, movement.IsChasing);
         animator.SetBool(IsChasingAgain, movement.IsChasingAgain);
+
         animator.SetBool(IsReadyToAttack, movement.IsReadyToAttack);
         animator.SetBool(IsAttacking1, movement.IsAttacking1);
+        animator.SetBool(IsAttacking2, movement.IsAttacking2);
+        animator.SetBool(IsAttacking3, movement.IsAttacking3);
+
+        animator.SetBool(IsReturning, movement.IsReturning);
     }
 
     // =========================
@@ -122,6 +130,11 @@ public class EliteSlimeAnimationManager : MonoBehaviour
 
         movement.EndChaseMovement();
     }
+
+    // =========================
+    // ATTACK 1 MOVEMENT EVENTS
+    // =========================
+
     public void OnAttack1MovementStart()
     {
         movement.BeginAttack1Movement();
@@ -132,6 +145,10 @@ public class EliteSlimeAnimationManager : MonoBehaviour
         movement.EndAttack1Movement();
     }
 
+    // =========================
+    // ATTACK HITBOX EVENTS
+    // =========================
+
     public void BeginAttack1Hitbox()
     {
         movement.BeginAttack1Hitbox();
@@ -140,5 +157,43 @@ public class EliteSlimeAnimationManager : MonoBehaviour
     public void EndAttack1Hitbox()
     {
         movement.EndAttack1Hitbox();
+    }
+
+    public void BeginAttack2Hitbox()
+    {
+        movement.BeginAttack2Hitbox();
+    }
+
+    public void EndAttack2Hitbox()
+    {
+        movement.EndAttack2Hitbox();
+    }
+    public void FireProjectile()
+    {
+        if (projectileSpawner == null)
+        {
+            Debug.LogWarning(
+                "ProjectileSpawner not found!",
+                this
+            );
+
+            return;
+        }
+
+        projectileSpawner.FireProjectile();
+    }
+
+    // =========================
+    // RETURN MOVEMENT EVENTS
+    // =========================
+
+    public void OnReturnMovementStart()
+    {
+        movement.BeginReturnMovement();
+    }
+
+    public void OnReturnMovementEnd()
+    {
+        movement.EndReturnMovement();
     }
 }

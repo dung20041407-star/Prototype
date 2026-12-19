@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class EliteSlimeWalkRepeatState : IState
 {
@@ -25,6 +25,7 @@ public class EliteSlimeWalkRepeatState : IState
         if (!movement.IsAnimationFinished)
             return;
 
+        // Combat luôn được ưu tiên.
         CreatureIdentity target = movement.CurrentTarget;
 
         if (target != null)
@@ -33,6 +34,14 @@ public class EliteSlimeWalkRepeatState : IState
             return;
         }
 
+        // Nếu cần trở về PackAnchor.
+        if (movement.NeedsToReturn)
+        {
+            movement.ToReturn();
+            return;
+        }
+
+        // Tiếp tục di chuyển ngẫu nhiên.
         if (Random.value < 0.5f)
             movement.ToIdle();
         else

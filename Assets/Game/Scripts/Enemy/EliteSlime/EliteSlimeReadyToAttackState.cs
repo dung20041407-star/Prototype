@@ -15,6 +15,13 @@ public class EliteSlimeReadyToAttackState : IState
 
         movement.StopMovement();
         movement.SetAnimationFinished(false);
+
+        CreatureIdentity target = movement.CurrentTarget;
+
+        if (target != null)
+        {
+            movement.FaceTarget(target);
+        }
     }
 
     public void Execute()
@@ -27,21 +34,47 @@ public class EliteSlimeReadyToAttackState : IState
             return;
         }
 
-        // Mục tiêu ra khỏi tầm đánh.
-        if (!movement.IsTargetInAttackRange(target))
+        bool inAttack1Range =
+            movement.IsTargetInAttackRange(target);
+
+        bool inAttack2Range =
+            movement.IsTargetInAttack2Range(target);
+
+        bool inAttack3Cone =
+            movement.IsTargetInAttack3Cone(target);
+
+        // Ưu tiên Attack 3:
+        // Cả Attack 1, Attack 2 và Attack 3 đều phải hết cooldown.
+        if (inAttack3Cone &&movement.IsAttack3CooldownReady)
         {
-            movement.ToChase();
+            movement.ToAttack3();
             return;
         }
 
-        // Cooldown đã sẵn sàng: thực hiện Attack 1.
-        if (movement.IsAttack1CooldownReady)
+        // Ưu tiên Attack 1 nếu hết cooldown và mục tiêu trong tầm.
+        if (inAttack1Range && movement.IsAttack1CooldownReady)
         {
             movement.ToAttack1();
             return;
         }
 
-        // Cooldown chưa kết thúc: tiếp tục chờ.
+        // Trong tầm Attack 2.
+        if (inAttack2Range)
+        {
+            if (movement.IsAttack2CooldownReady)
+            {
+                movement.ToAttack2();
+            }
+
+            return;
+        }
+
+        // Ngoài tầm Attack 2:
+        // Chỉ Chase khi cooldown Attack 2 đã kết thúc.
+        if (movement.IsAttack2CooldownReady)
+        {
+            movement.ToChase();
+        }
     }
 
     public void FixedExecute()

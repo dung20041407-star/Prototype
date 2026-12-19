@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Elite Slime
   m_EditorClassIdentifier: 
   _ID: 10001
-  playerPrefab: {fileID: 2517713295034351460, guid: 4d2ee867f6cdcab4ba19950aece8c066, type: 3}
+  playerPrefab: {fileID: 1565867951385800194, guid: 4d2ee867f6cdcab4ba19950aece8c066, type: 3}
   _icon: {fileID: 1223271607831603376, guid: b5467f546aedaa349a771813bfb638d5, type: 3}

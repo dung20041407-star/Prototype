@@ -20,6 +20,7 @@ public class HealState : IState
 
     public void Execute()
     {
+        movement.StopMovement();
         if (movement.IsHealAnimationFinished)
         {
             movement.ToIdle();

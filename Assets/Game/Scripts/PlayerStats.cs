@@ -4,26 +4,27 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 
-public class PlayerStats : MonoBehaviour, ICreatureDamageable
+public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbackable
 {
-    [SerializeField] EquipmentManager equipmentManager;
-    [SerializeField] SaveSystem saveSystem;
-    int baseHp = 1000;
-    int baseHpDamage = 100;
-    int baseStabilityDamage = 100;
-    int baseDefense = 10;
-    float baseAttackSpeed = 1;
-    float baseMoveSpeed = 1;
-    int summonCapacity = 0;
+    [SerializeField] private EquipmentManager equipmentManager;
+    [SerializeField] private SaveSystem saveSystem;
+    [SerializeField] private Movement movement;
 
-    int maxHp;
-    int hpDamage;
-    int stabilityDamage;
-    int defense;
-    float attackSpeed;
-    float moveSpeed;
+    private int baseHp = 1000;
+    private int baseHpDamage = 100;
+    private int baseStabilityDamage = 100;
+    private int baseDefense = 10;
+    private float baseAttackSpeed = 1f;
+    private float baseMoveSpeed = 1f;
+    private int summonCapacity = 0;
 
-    int currentHp;
+    private int maxHp;
+    private int hpDamage;
+    private int stabilityDamage;
+    private int defense;
+    private float attackSpeed;
+    private float moveSpeed;
+    private int currentHp;
 
     public int BaseHp => baseHp;
     public int BaseHpDamage => baseHpDamage;
@@ -40,57 +41,63 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
     public float MoveSpeed => moveSpeed;
     public int SummonCapacity => summonCapacity;
     public int CurrentHp => currentHp;
-    public float CurrentHpRatio =>
-    maxHp > 0 ? (float)currentHp / maxHp : 0f;
+    public float CurrentHpRatio => maxHp > 0 ? (float)currentHp / maxHp : 0f;
 
     public event Action OnHPChanged;
 
-    [Header("Testing Apply Damage(< or > to apply)")]
+    [Header("Testing Apply Damage (< or > to apply)")]
     [SerializeField] private int damage;
 
     private Color originalColor;
     private Coroutine flashCoroutine;
+
     private void Awake()
     {
+        if (movement == null)
+            movement = GetComponent<Movement>();
+
+        if (movement == null)
+            movement = GetComponentInParent<Movement>();
+
+        if (movement == null)
+            movement = GetComponentInChildren<Movement>();
+
         RefreshStats(equipmentManager.GetEquippedItems());
         currentHp = maxHp;
     }
 
-    void Update()
+    private void Update()
     {
         RefreshStats(equipmentManager.GetEquippedItems());
 
-        if (Keyboard.current.commaKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.commaKey.wasPressedThisFrame)
         {
             TakeDamage(damage, 0, null);
         }
-
     }
-    void RefreshStats(List<EquipmentItem> equipments)
+
+    private void RefreshStats(List<EquipmentItem> equipments)
     {
         float hpPercent = 1f;
 
         if (maxHp > 0)
-        {
             hpPercent = (float)currentHp / maxHp;
-        }
 
         RecalculateStats(equipments);
-
         currentHp = Mathf.RoundToInt(maxHp * hpPercent);
     }
 
-    void RecalculateStats(List<EquipmentItem> equipments)
+    private void RecalculateStats(List<EquipmentItem> equipments)
     {
         ResetStatsToBaseStats();
 
         foreach (EquipmentItem item in equipments)
-        {
             ApplyEquipment(item);
-        }
+
         ApplyWeaponStateBonus();
     }
-    void ResetStatsToBaseStats()
+
+    private void ResetStatsToBaseStats()
     {
         maxHp = baseHp;
         hpDamage = baseHpDamage;
@@ -99,10 +106,12 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
         attackSpeed = baseAttackSpeed;
         moveSpeed = baseMoveSpeed;
     }
-    void ApplyEquipment(EquipmentItem item)
+
+    private void ApplyEquipment(EquipmentItem item)
     {
         if (item == null || item.data == null)
             return;
+
         if (item.data.type == EquipmentType.Spear)
         {
             if (equipmentManager.currentWeaponState != WeaponHandState.Sharp)
@@ -114,52 +123,63 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
             if (equipmentManager.currentWeaponState != WeaponHandState.Blunt)
                 return;
         }
+
         maxHp += Mathf.RoundToInt(baseHp * item.data.HpPercent / 100f);
-
         hpDamage += Mathf.RoundToInt(baseHpDamage * item.data.DamagePercent / 100f);
-
         stabilityDamage += Mathf.RoundToInt(baseStabilityDamage * item.data.StabilityDamagePercent / 100f);
-
         defense += Mathf.RoundToInt(baseDefense * item.data.DefensePercent / 100f);
-
         attackSpeed += baseAttackSpeed * item.data.AttackSpeedPercent / 100f;
-
         moveSpeed += baseMoveSpeed * item.data.MoveSpeedPercent / 100f;
     }
+
     public void IncreaseMaxHp(int amount)
     {
         baseHp += amount;
     }
-
 
     public void IncreaseDamage(int amount)
     {
         baseHpDamage += amount;
         baseStabilityDamage += amount;
     }
+
     public void IncreaseSummonCapacity(int amount)
     {
-        if(amount <= 0) return;
+        if (amount <= 0)
+            return;
+
         summonCapacity += amount;
     }
+
     public void TakeDamage(int damage, int stabilityDamage, CreatureIdentity attacker)
     {
+        // The first hit has already been applied before KnockbackState starts.
+        // Further hits are ignored until the knockback animation finishes.
+        if (movement != null && movement.IsKnockbacking)
+            return;
+
         if (damage <= 0 || currentHp <= 0)
             return;
 
-        // Áp dụng Defense để tính sát thương cuối.
         int finalDamage = Mathf.Max(1, damage - defense);
-
         currentHp = Mathf.Max(0, currentHp - finalDamage);
 
         OnHPChanged?.Invoke();
-
         SaveSystem.Instance.SavePlayerStats();
 
         if (currentHp <= 0)
-        {
             Debug.Log("Player died!");
-        }
+    }
+
+    public void ApplyKnockback(Vector2 direction, float speed)
+    {
+        if (currentHp <= 0 || movement == null)
+            return;
+
+        if (movement.IsKnockbacking)
+            return;
+
+        movement.StartKnockback(direction, speed);
     }
 
     public void Heal()
@@ -168,7 +188,6 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
 
         currentHp = Mathf.Min(currentHp + instantHeal, maxHp);
         OnHPChanged?.Invoke();
-
         SaveSystem.Instance.SavePlayerStats();
 
         StartCoroutine(HealOverTime());
@@ -191,7 +210,6 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
             if (healAmount > 0)
             {
                 int previousHp = currentHp;
-
                 currentHp = Mathf.Min(currentHp + healAmount, maxHp);
                 healedAmount = targetHeal;
 
@@ -222,10 +240,10 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
 
         currentHp = Mathf.RoundToInt(maxHp * hpRatio);
         currentHp = Mathf.Clamp(currentHp, 0, maxHp);
-
         OnHPChanged?.Invoke();
     }
-    void ApplyWeaponStateBonus()
+
+    private void ApplyWeaponStateBonus()
     {
         if (equipmentManager.currentWeaponState == WeaponHandState.Blunt)
         {
@@ -237,3 +255,4 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable
         }
     }
 }
+

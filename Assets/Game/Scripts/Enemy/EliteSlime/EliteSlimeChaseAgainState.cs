@@ -4,6 +4,8 @@ public class EliteSlimeChaseAgainState : IState
 {
     private readonly EliteSlimeMovement movement;
 
+    private Vector2 chaseDirection;
+
     public EliteSlimeChaseAgainState(EliteSlimeMovement movement)
     {
         this.movement = movement;
@@ -15,6 +17,19 @@ public class EliteSlimeChaseAgainState : IState
 
         movement.StopMovement();
         movement.SetAnimationFinished(false);
+
+        CreatureIdentity target = movement.CurrentTarget;
+
+        if (target != null)
+        {
+            chaseDirection = (
+                target.TargetPosition - movement.OwnerPosition
+            ).normalized;
+        }
+        else
+        {
+            chaseDirection = Vector2.zero;
+        }
     }
 
     public void Execute()
@@ -50,15 +65,7 @@ public class EliteSlimeChaseAgainState : IState
             return;
         }
 
-        CreatureIdentity target = movement.CurrentTarget;
-
-        if (target == null)
-        {
-            movement.StopMovement();
-            return;
-        }
-
-        movement.Chase(target);
+        movement.Chase(chaseDirection);
     }
 
     public void Exit()

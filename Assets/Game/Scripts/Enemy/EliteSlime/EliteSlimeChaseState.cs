@@ -1,8 +1,10 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class EliteSlimeChaseState : IState
 {
     private readonly EliteSlimeMovement movement;
+
+    private Vector2 chaseDirection;
 
     public EliteSlimeChaseState(EliteSlimeMovement movement)
     {
@@ -15,6 +17,20 @@ public class EliteSlimeChaseState : IState
 
         movement.StopMovement();
         movement.SetAnimationFinished(false);
+
+        // Xác định hướng đến mục tiêu một lần khi vào State.
+        CreatureIdentity target = movement.CurrentTarget;
+
+        if (target != null)
+        {
+            chaseDirection = (
+                target.TargetPosition - movement.OwnerPosition
+            ).normalized;
+        }
+        else
+        {
+            chaseDirection = Vector2.zero;
+        }
     }
 
     public void Execute()
@@ -50,15 +66,7 @@ public class EliteSlimeChaseState : IState
             return;
         }
 
-        CreatureIdentity target = movement.CurrentTarget;
-
-        if (target == null)
-        {
-            movement.StopMovement();
-            return;
-        }
-
-        movement.Chase(target);
+        movement.Chase(chaseDirection);
     }
 
     public void Exit()
