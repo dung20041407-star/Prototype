@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Slime
   m_EditorClassIdentifier: 
   _ID: 10000
-  playerPrefab: {fileID: 7386843694353935119, guid: b5bbf4da5ab32ba45a64f8a950e6c2f9, type: 3}
+  playerPrefab: {fileID: 6977121025772176735, guid: 6cfcff14f3d25754386a616a0a1e1ccb, type: 3}
   _icon: {fileID: -5918264391643433202, guid: d6967f124d6f03e488d5408e9116168d, type: 3}

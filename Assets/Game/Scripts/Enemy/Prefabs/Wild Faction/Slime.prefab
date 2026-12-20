@@ -675,7 +675,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0796902249b79847aed73b7e1148dd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  aggressionType: 1
+  aggressionType: 0
   isAggressive: 0
   ownerIdentity: {fileID: 0}
   perception: {fileID: 0}
