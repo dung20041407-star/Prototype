@@ -1,119 +1,54 @@
 using UnityEngine;
 
-public class EliteSlimeAnimationManager : MonoBehaviour
+public class EliteSlimeAnimationManager : CreatureAnimationManagerBase
 {
-    [SerializeField] private Animator animator;
     [SerializeField] private EliteSlimeMovement movement;
     [SerializeField] private ProjectileSpawner projectileSpawner;
 
-    private static readonly int IsIdle = Animator.StringToHash("isIdle");
-    private static readonly int IsWalking = Animator.StringToHash("isWalking");
-    private static readonly int IsWalkingRepeat = Animator.StringToHash("isWalkingRepeat");
-    private static readonly int IsChasing = Animator.StringToHash("isChasing");
-    private static readonly int IsChasingAgain = Animator.StringToHash("isChasingAgain");
-    private static readonly int IsReadyToAttack = Animator.StringToHash("isReadyToAttack");
+    protected override CreatureMovementBase Movement => movement;
+
     private static readonly int IsAttacking1 = Animator.StringToHash("isAttacking1");
     private static readonly int IsAttacking2 = Animator.StringToHash("isAttacking2");
     private static readonly int IsAttacking3 = Animator.StringToHash("isAttacking3");
-    private static readonly int IsReturning = Animator.StringToHash("isReturning");
 
-    private static readonly int Dead = Animator.StringToHash("Dead");
-    private static readonly int Knockdown = Animator.StringToHash("Knockdown");
-
-    private void Awake()
+    protected override void Awake()
     {
-        if (animator == null)
-            animator = GetComponent<Animator>();
+        base.Awake();
 
         if (movement == null)
             movement = GetComponent<EliteSlimeMovement>();
     }
 
-    private void Update()
+    // Animator Parameters
+
+    protected override void UpdateAttackAnimation()
     {
-        UpdateMovementAnimation();
-    }
-
-    private void UpdateMovementAnimation()
-    {
-        if (animator == null || movement == null)
-            return;
-
-        animator.SetBool(IsIdle, movement.IsIdle);
-        animator.SetBool(IsWalking, movement.IsWalking);
-        animator.SetBool(IsWalkingRepeat, movement.IsWalkingRepeat);
-
-        animator.SetBool(IsChasing, movement.IsChasing);
-        animator.SetBool(IsChasingAgain, movement.IsChasingAgain);
-
-        animator.SetBool(IsReadyToAttack, movement.IsReadyToAttack);
         animator.SetBool(IsAttacking1, movement.IsAttacking1);
         animator.SetBool(IsAttacking2, movement.IsAttacking2);
         animator.SetBool(IsAttacking3, movement.IsAttacking3);
-
-        animator.SetBool(IsReturning, movement.IsReturning);
     }
 
-    // =========================
-    // ANIMATION FINISHED
-    // =========================
+    // Chase Movement Events
 
-    public void OnAnimationFinished()
-    {
-        movement.SetAnimationFinished(true);
-    }
-
-    // =========================
-    // DEATH & KNOCKDOWN
-    // =========================
-
-    public void PlayDeadAnimation()
-    {
-        animator.SetTrigger(Dead);
-    }
-
-    public void PlayKnockdownAnimation()
-    {
-        animator.SetTrigger(Knockdown);
-    }
-
-    // =========================
-    // WALK MOVEMENT EVENTS
-    // =========================
-
-    public void OnWalkMovementStart()
-    {
-        movement.BeginWalkMovement();
-    }
-
-    public void OnWalkMovementEnd()
-    {
-        movement.EndWalkMovement();
-    }
-
-    // =========================
-    // CHASE MOVEMENT EVENTS
-    // =========================
-
-    public void OnChaseMovementStart()
+    // EliteSlime's Movement accepts both Chase and ChaseAgain.
+    // Keep the original state guard on each Animation Event.
+    public override void OnChaseMovementStart()
     {
         if (!movement.IsChasing)
             return;
 
-        movement.BeginChaseMovement();
+        base.OnChaseMovementStart();
     }
 
-    public void OnChaseMovementEnd()
+    public override void OnChaseMovementEnd()
     {
         if (!movement.IsChasing)
             return;
 
-        movement.EndChaseMovement();
+        base.OnChaseMovementEnd();
     }
 
-    // =========================
-    // CHASE AGAIN MOVEMENT EVENTS
-    // =========================
+    // Chase Again Movement Events
 
     public void OnChaseAgainMovementStart()
     {
@@ -131,9 +66,7 @@ public class EliteSlimeAnimationManager : MonoBehaviour
         movement.EndChaseMovement();
     }
 
-    // =========================
-    // ATTACK 1 MOVEMENT EVENTS
-    // =========================
+    // Attack 1 Movement Events
 
     public void OnAttack1MovementStart()
     {
@@ -145,9 +78,7 @@ public class EliteSlimeAnimationManager : MonoBehaviour
         movement.EndAttack1Movement();
     }
 
-    // =========================
-    // ATTACK HITBOX EVENTS
-    // =========================
+    // Attack Hitbox Events
 
     public void BeginAttack1Hitbox()
     {
@@ -168,6 +99,9 @@ public class EliteSlimeAnimationManager : MonoBehaviour
     {
         movement.EndAttack2Hitbox();
     }
+
+    // Projectile Events
+
     public void FireProjectile()
     {
         if (projectileSpawner == null)
@@ -181,19 +115,5 @@ public class EliteSlimeAnimationManager : MonoBehaviour
         }
 
         projectileSpawner.FireProjectile();
-    }
-
-    // =========================
-    // RETURN MOVEMENT EVENTS
-    // =========================
-
-    public void OnReturnMovementStart()
-    {
-        movement.BeginReturnMovement();
-    }
-
-    public void OnReturnMovementEnd()
-    {
-        movement.EndReturnMovement();
     }
 }

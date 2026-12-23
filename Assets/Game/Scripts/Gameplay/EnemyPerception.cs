@@ -11,6 +11,8 @@ public class EnemyPerception : MonoBehaviour
 
     private Collider2D detectionCollider;
 
+    private int combatTargetLayer;
+
     private readonly Dictionary<CreatureIdentity, HashSet<Collider2D>>overlappingColliders = new();
 
     private readonly HashSet<CreatureIdentity> detectedTargets = new();
@@ -22,6 +24,8 @@ public class EnemyPerception : MonoBehaviour
     private void Awake()
     {
         detectionCollider = GetComponent<Collider2D>();
+
+        combatTargetLayer = LayerMask.NameToLayer("CombatTarget");
 
         if (ownerIdentity == null)
             ownerIdentity = GetComponentInParent<CreatureIdentity>();
@@ -54,8 +58,8 @@ public class EnemyPerception : MonoBehaviour
         if (ownerIdentity == null || !detectionCollider.enabled)
             return;
 
-        // Bỏ qua hai Radius của PackAnchor.
-        if (other.GetComponentInParent<PackRadiusTrigger>() != null)
+        // Only detect the target's body collider.
+        if (other.gameObject.layer != combatTargetLayer)
             return;
 
         CreatureIdentity target =

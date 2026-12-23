@@ -1,27 +1,15 @@
 ﻿using UnityEngine;
 
-public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
+public class EliteSlimeMovement : CreatureMovementBase
 {
     [Header("References")]
-    [SerializeField] private StateManager stateManager;
-    [SerializeField] private Rigidbody2D rb;
-    [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private EliteSlimeAnimationManager animationManager;
-    [SerializeField] private EnemyTargeting enemyTargeting;
-    [SerializeField] private GameObject enemyRoot;
     [SerializeField] private CreatureIdentity identity;
     [SerializeField] private EnemyHealthAndStability health;
 
     public CreatureIdentity Identity => identity;
 
-    [Header("Knockdown Interaction")]
-    [SerializeField] private EnemyKnockDownInteraction knockdownInteraction;
-
-    [Header("Movement")]
-    [SerializeField] private float moveSpeed = 0.6f;
-
-    [Header("Chase")]
-    [SerializeField] private float chaseSpeed = 1f;
+    [Header("Attack Range")]
     [SerializeField] private float attackRange = 0.8f;
 
     [Header("Attack 1")]
@@ -51,10 +39,6 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     [SerializeField] private float lowHealthAttack3Cooldown = 0f;
     [SerializeField] private bool isBelowPercentHealth;
 
-    [Header("Pack Return")]
-    [SerializeField] private PackMember packMember;
-    [SerializeField] private float returnSpeed = 1.2f;
-
     private float nextAttack1Time;
     private float nextAttack2Time;
     private float nextAttack3Time;
@@ -63,51 +47,23 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     public bool IsAttack2CooldownReady => Time.time >= nextAttack2Time;
     public bool IsAttack3CooldownReady => Time.time >= nextAttack3Time;
 
-    private EliteSlimeIdleState idleState;
-    private EliteSlimeWalkState walkState;
-    private EliteSlimeWalkRepeatState walkRepeatState;
-    private EliteSlimeDeathState deathState;
-    private EliteSlimeKnockdownState knockdownState;
-    private EliteSlimeChaseState chaseState;
-    private EliteSlimeChaseAgainState chaseAgainState;
-    private EliteSlimeReadyToAttackState readyToAttackState;
     private EliteSlimeAttack1State attack1State;
     private EliteSlimeAttack2State attack2State;
     private EliteSlimeAttack3State attack3State;
-    private EliteSlimeReturnState returnState;
 
-    public bool IsAnimationFinished { get; private set; }
-    public bool IsAnimationMovementActive { get; private set; }
-
-    public GameObject EnemyRoot =>
+    public override GameObject EnemyRoot =>
         enemyRoot != null ? enemyRoot : gameObject;
-
-    public CreatureIdentity CurrentTarget =>
-        enemyTargeting != null ? enemyTargeting.CurrentTarget : null;
 
     public Vector2 OwnerPosition =>
         identity != null ? identity.OwnerPosition : (Vector2)transform.position;
 
-    public bool NeedsToReturn =>
-        packMember != null && packMember.NeedsToReturn;
+    protected override Vector2 MovementOrigin => OwnerPosition;
 
-    public bool IsIdle =>
-        stateManager != null && stateManager.CurrentState == idleState;
+    protected override bool CanUseWalkMovement => IsWalking || IsWalkingRepeat;
+    protected override bool CanUseChaseMovement => IsChasing || IsChasingAgain;
 
-    public bool IsWalking =>
-        stateManager != null && stateManager.CurrentState == walkState;
-
-    public bool IsWalkingRepeat =>
-        stateManager != null && stateManager.CurrentState == walkRepeatState;
-
-    public bool IsChasing =>
-        stateManager != null && stateManager.CurrentState == chaseState;
-
-    public bool IsChasingAgain =>
-        stateManager != null && stateManager.CurrentState == chaseAgainState;
-
-    public bool IsReadyToAttack =>
-        stateManager != null && stateManager.CurrentState == readyToAttackState;
+    protected override string MissingKnockdownInteractionWarning =>
+        "Elite Slime Knockdown Interaction is not assigned.";
 
     public bool IsAttacking1 =>
         stateManager != null && stateManager.CurrentState == attack1State;
@@ -118,25 +74,15 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     public bool IsAttacking3 =>
         stateManager != null && stateManager.CurrentState == attack3State;
 
-    public bool IsReturning =>
-        stateManager != null && stateManager.CurrentState == returnState;
-
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (stateManager == null)
             stateManager = GetComponent<StateManager>();
 
-        if (rb == null)
-            rb = GetComponent<Rigidbody2D>();
-
-        if (spriteRenderer == null)
-            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-
         if (animationManager == null)
             animationManager = GetComponent<EliteSlimeAnimationManager>();
-
-        if (enemyTargeting == null)
-            enemyTargeting = GetComponentInParent<EnemyTargeting>();
 
         if (enemyRoot == null)
             enemyRoot = transform.root.gameObject;
@@ -163,9 +109,6 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
             );
         }
 
-        if (packMember == null)
-            packMember = GetComponentInParent<PackMember>();
-
         if (knockdownInteraction == null)
         {
             knockdownInteraction =
@@ -186,9 +129,9 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
         returnState = new EliteSlimeReturnState(this);
     }
 
-    private void Start()
+    protected override void Start()
     {
-        stateManager.ChangeState(idleState);
+        base.Start();
 
         if (packMember == null)
         {
@@ -229,92 +172,17 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     }
 
     // =========================
-    // MOVEMENT
-    // =========================
-
-    public void Move(Vector2 direction)
-    {
-        if (rb == null)
-            return;
-
-        rb.linearVelocity = direction.normalized * moveSpeed;
-
-        SetFacingDirection(direction.x);
-    }
-
-    public void Chase(CreatureIdentity target)
-    {
-        if (rb == null || target == null)
-        {
-            StopMovement();
-            return;
-        }
-
-        Vector2 direction = target.TargetPosition - OwnerPosition;
-
-        rb.linearVelocity = direction.normalized * chaseSpeed;
-
-        SetFacingDirection(direction.x);
-    }
-
-    public void Chase(Vector2 direction)
-    {
-        if (rb == null || direction.sqrMagnitude <= 0.0001f)
-        {
-            StopMovement();
-            return;
-        }
-
-        direction.Normalize();
-
-        rb.linearVelocity = direction * chaseSpeed;
-
-        SetFacingDirection(direction.x);
-    }
-
-    public void StopMovement()
-    {
-        if (rb != null)
-            rb.linearVelocity = Vector2.zero;
-    }
-
-    private void SetFacingDirection(float directionX)
-    {
-        if (Mathf.Approximately(directionX, 0f))
-            return;
-
-        if (spriteRenderer != null)
-            spriteRenderer.flipX = directionX < 0;
-    }
-
-    // =========================
     // TARGET CHECK
     // =========================
 
-    public bool IsTargetInAttackRange(CreatureIdentity target)
+    public override bool IsTargetInAttackRange(CreatureIdentity target)
     {
-        if (target == null)
-            return false;
-
-        float distance = Vector2.Distance(
-            OwnerPosition,
-            target.TargetPosition
-        );
-
-        return distance <= attackRange;
+        return IsWithinTargetRange(target, attackRange);
     }
 
     public bool IsTargetInAttack2Range(CreatureIdentity target)
     {
-        if (target == null)
-            return false;
-
-        float distance = Vector2.Distance(
-            OwnerPosition,
-            target.TargetPosition
-        );
-
-        return distance <= attack2Range;
+        return IsWithinTargetRange(target, attack2Range);
     }
 
     public bool IsTargetInAttack3Cone(CreatureIdentity target)
@@ -354,158 +222,8 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     }
 
     // =========================
-    // ANIMATION
-    // =========================
-
-    public void SetAnimationFinished(bool finished)
-    {
-        IsAnimationFinished = finished;
-    }
-
-    // =========================
-    // WALK MOVEMENT
-    // =========================
-
-    public void BeginWalkMovement()
-    {
-        if (!IsWalking && !IsWalkingRepeat)
-            return;
-
-        IsAnimationMovementActive = true;
-    }
-
-    public void EndWalkMovement()
-    {
-        if (!IsWalking && !IsWalkingRepeat)
-            return;
-
-        IsAnimationMovementActive = false;
-        StopMovement();
-    }
-
-    // =========================
-    // CHASE MOVEMENT
-    // =========================
-
-    public void BeginChaseMovement()
-    {
-        if (!IsChasing && !IsChasingAgain)
-            return;
-
-        IsAnimationMovementActive = true;
-    }
-
-    public void EndChaseMovement()
-    {
-        if (!IsChasing && !IsChasingAgain)
-            return;
-
-        IsAnimationMovementActive = false;
-        StopMovement();
-    }
-
-    // =========================
-    // RETURN MOVEMENT
-    // =========================
-
-    public void BeginReturnMovement()
-    {
-        if (!IsReturning)
-            return;
-
-        IsAnimationMovementActive = true;
-    }
-
-    public void EndReturnMovement()
-    {
-        if (!IsReturning)
-            return;
-
-        IsAnimationMovementActive = false;
-        StopMovement();
-    }
-
-    public void MoveTowardsPackAnchor()
-    {
-        if (rb == null ||
-            packMember == null ||
-            packMember.AssignedPack == null)
-        {
-            StopMovement();
-            return;
-        }
-
-        Vector2 destination =
-            packMember.AssignedPack.transform.position;
-
-        Vector2 direction = destination - OwnerPosition;
-
-        float distance = direction.magnitude;
-
-        if (distance <= 0.001f)
-        {
-            StopMovement();
-            return;
-        }
-
-        float speed = Mathf.Min(
-            returnSpeed,
-            distance / Time.fixedDeltaTime
-        );
-
-        direction.Normalize();
-
-        rb.linearVelocity = direction * speed;
-
-        SetFacingDirection(direction.x);
-    }
-
-    // =========================
     // STATE TRANSITIONS
     // =========================
-
-    private void ChangeState(IState newState)
-    {
-        if (stateManager == null || newState == null)
-            return;
-
-        if (stateManager.CurrentState == newState)
-            return;
-
-        IsAnimationMovementActive = false;
-
-        stateManager.ChangeState(newState);
-    }
-
-    public void ToIdle()
-    {
-        ChangeState(idleState);
-    }
-
-    public void ToWalk()
-    {
-        ChangeState(walkState);
-    }
-
-    public void ToWalkRepeat()
-    {
-        ChangeState(walkRepeatState);
-    }
-
-    public void ToChase()
-    {
-        ChangeState(chaseState);
-    }
-
-    public void ToChaseAgain()
-    {
-        ChangeState(chaseAgainState);
-    }
-
-    public void ToReadyToAttack()
-    {
-        ChangeState(readyToAttackState);
-    }
 
     public void ToAttack1()
     {
@@ -522,57 +240,18 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
         ChangeState(attack3State);
     }
 
-    public void ToReturn()
-    {
-        ChangeState(returnState);
-    }
-
-    public void ToDeath()
-    {
-        ChangeState(deathState);
-    }
-
-    public void ToKnockdown()
-    {
-        ChangeState(knockdownState);
-    }
-
     // =========================
     // DEATH & KNOCKDOWN
     // =========================
 
-    public void PlayDeadAnimation()
+    public override void PlayDeadAnimation()
     {
         animationManager.PlayDeadAnimation();
     }
 
-    public void PlayKnockdownAnimation()
+    public override void PlayKnockdownAnimation()
     {
         animationManager.PlayKnockdownAnimation();
-    }
-
-    public void Die()
-    {
-        ToDeath();
-    }
-
-    public void KnockDown()
-    {
-        ToKnockdown();
-    }
-
-    public void ShowKnockdownInteraction()
-    {
-        if (knockdownInteraction == null)
-        {
-            Debug.LogWarning(
-                "Elite Slime Knockdown Interaction is not assigned."
-            );
-
-            return;
-        }
-
-        knockdownInteraction.Show();
     }
 
     // =========================
@@ -604,34 +283,17 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
 
     public void MoveInAttackDirection(Vector2 direction)
     {
-        if (rb == null || direction.sqrMagnitude <= 0.0001f)
-        {
-            StopMovement();
-            return;
-        }
-
-        direction.Normalize();
-
-        rb.linearVelocity = direction * attack1JumpSpeed;
-
-        SetFacingDirection(direction.x);
+        MoveInDirection(direction, attack1JumpSpeed);
     }
 
     public void BeginAttack1Movement()
     {
-        if (!IsAttacking1)
-            return;
-
-        IsAnimationMovementActive = true;
+        BeginAnimationMovement(IsAttacking1);
     }
 
     public void EndAttack1Movement()
     {
-        if (!IsAttacking1)
-            return;
-
-        IsAnimationMovementActive = false;
-        StopMovement();
+        EndAnimationMovement(IsAttacking1);
     }
 
     public void BeginAttack1Hitbox()
@@ -650,16 +312,6 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
     public void EndAttack1Hitbox()
     {
         attack1Hitbox?.DisableHitbox();
-    }
-
-    public void FaceTarget(CreatureIdentity target)
-    {
-        if (target == null)
-            return;
-
-        Vector2 direction = target.TargetPosition - OwnerPosition;
-
-        SetFacingDirection(direction.x);
     }
 
     // =========================
@@ -719,6 +371,7 @@ public class EliteSlimeMovement : MonoBehaviour, IEnemyDeath, IEnemyKnockdown
             this
         );
     }
+
     public void ResetAttack1Cooldown()
     {
         nextAttack1Time = 0f;

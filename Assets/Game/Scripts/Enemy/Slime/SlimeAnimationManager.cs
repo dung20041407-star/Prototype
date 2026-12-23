@@ -1,91 +1,33 @@
 using UnityEngine;
 
-public class SlimeAnimationManager : MonoBehaviour
+public class SlimeAnimationManager : CreatureAnimationManagerBase
 {
-    [SerializeField] private Animator animator;
     [SerializeField] private SlimeMovement movement;
 
-    private static readonly int IsIdle = Animator.StringToHash("isIdle");
-    private static readonly int IsWalking = Animator.StringToHash("isWalking");
-    private static readonly int IsWalkingRepeat = Animator.StringToHash("isWalkingRepeat");
-    private static readonly int Dead = Animator.StringToHash("Dead"); 
-    private static readonly int Knockdown = Animator.StringToHash("Knockdown");
-    private static readonly int IsChasing = Animator.StringToHash("isChasing");
-    private static readonly int IsChasingAgain = Animator.StringToHash("isChasingAgain");
-    private static readonly int IsReadyToAttack = Animator.StringToHash("isReadyToAttack");
+    protected override CreatureMovementBase Movement => movement;
+
     private static readonly int IsAttacking1 = Animator.StringToHash("isAttacking1");
     private static readonly int IsAttacking2 = Animator.StringToHash("isAttacking2");
     private static readonly int IsRepositioning = Animator.StringToHash("isRepositioning");
-    private static readonly int IsReturning = Animator.StringToHash("isReturning");
     private static readonly int IsReturningAgain = Animator.StringToHash("isReturningAgain");
 
-    private void Awake()
+    // Animator Parameters
+
+    protected override void UpdateAttackAnimation()
     {
-        if (animator == null)
-            animator = GetComponent<Animator>();
+        animator.SetBool(IsAttacking1, movement.IsAttacking1);
+        animator.SetBool(IsAttacking2, movement.IsAttacking2);
+        animator.SetBool(IsRepositioning, movement.IsRepositioning);
     }
 
-    private void Update()
+    protected override void UpdateReturnAnimation()
     {
-        UpdateMovementAnimation();
+        base.UpdateReturnAnimation();
+        animator.SetBool(IsReturningAgain, movement.IsReturningAgain);
     }
 
-    private void UpdateMovementAnimation()
-    {
-        SetMovementAnimation(
-            idle: movement.IsIdle,
-            walking: movement.IsWalking,
-            walkingRepeat: movement.IsWalkingRepeat,
-            chasing: movement.IsChasing,
-            chasingAgain: movement.IsChasingAgain,
-            readyToAttack: movement.IsReadyToAttack,
-            attacking1: movement.IsAttacking1,
-            attacking2: movement.IsAttacking2,
-            repositioning: movement.IsRepositioning,
-            returning: movement.IsReturning,
-            returningAgain: movement.IsReturningAgain
-        );
-    }
+    // Attack 1 Movement Events
 
-    private void SetMovementAnimation(
-    bool idle = false,
-    bool walking = false,
-    bool walkingRepeat = false,
-    bool chasing = false,
-    bool chasingAgain = false,
-    bool readyToAttack = false,
-    bool attacking1 = false,
-    bool attacking2 = false,
-    bool repositioning = false,
-    bool returning = false,
-    bool returningAgain = false)
-    {
-        animator.SetBool(IsIdle, idle);
-        animator.SetBool(IsWalking, walking);
-        animator.SetBool(IsWalkingRepeat, walkingRepeat);
-
-        animator.SetBool(IsChasing, chasing);
-        animator.SetBool(IsChasingAgain, chasingAgain);
-
-        animator.SetBool(IsReadyToAttack, readyToAttack);
-        animator.SetBool(IsAttacking1, attacking1);
-        animator.SetBool(IsAttacking2, attacking2);
-        animator.SetBool(IsRepositioning, repositioning);
-        animator.SetBool(IsReturning, returning);
-        animator.SetBool(IsReturningAgain, returningAgain);
-    }
-    public void OnAnimationFinished()
-    {
-        movement.SetAnimationFinished(true);
-    }
-    public void PlayDeadAnimation()
-    {
-        animator.SetTrigger(Dead);
-    }
-    public void PlayKnockdownAnimation()
-    {
-        animator.SetTrigger(Knockdown);
-    }
     public void OnAttack1MovementStart()
     {
         movement.BeginAttack1Movement();
@@ -95,15 +37,9 @@ public class SlimeAnimationManager : MonoBehaviour
     {
         movement.EndAttack1Movement();
     }
-    public void OnWalkMovementStart()
-    {
-        movement.BeginWalkMovement();
-    }
 
-    public void OnWalkMovementEnd()
-    {
-        movement.EndWalkMovement();
-    }
+    // Walk Repeat Movement Events
+
     public void OnWalkRepeatMovementStart()
     {
         movement.BeginWalkRepeatMovement();
@@ -113,15 +49,9 @@ public class SlimeAnimationManager : MonoBehaviour
     {
         movement.EndWalkRepeatMovement();
     }
-    public void OnChaseMovementStart()
-    {
-        movement.BeginChaseMovement();
-    }
 
-    public void OnChaseMovementEnd()
-    {
-        movement.EndChaseMovement();
-    }
+    // Chase Again Movement Events
+
     public void OnChaseAgainMovementStart()
     {
         movement.BeginChaseAgainMovement();
@@ -131,6 +61,9 @@ public class SlimeAnimationManager : MonoBehaviour
     {
         movement.EndChaseAgainMovement();
     }
+
+    // Attack Hitbox Events
+
     public void BeginAttack1Hitbox()
     {
         movement.BeginAttack1Hitbox();
@@ -140,6 +73,7 @@ public class SlimeAnimationManager : MonoBehaviour
     {
         movement.EndAttack1Hitbox();
     }
+
     public void BeginAttack2Hitbox()
     {
         movement.BeginAttack2Hitbox();
@@ -149,6 +83,9 @@ public class SlimeAnimationManager : MonoBehaviour
     {
         movement.EndAttack2Hitbox();
     }
+
+    // Reposition Movement Events
+
     public void OnRepositionMovementStart()
     {
         movement.BeginRepositionMovement();
@@ -158,15 +95,8 @@ public class SlimeAnimationManager : MonoBehaviour
     {
         movement.EndRepositionMovement();
     }
-    public void OnReturnMovementStart()
-    {
-        movement.BeginReturnMovement();
-    }
 
-    public void OnReturnMovementEnd()
-    {
-        movement.EndReturnMovement();
-    }
+    // Return Again Movement Events
 
     public void OnReturnAgainMovementStart()
     {

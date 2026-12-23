@@ -9,6 +9,7 @@ public class EnemyLoseTargetRange : MonoBehaviour
     [SerializeField] private EnemyTargeting ownerTargeting;
 
     private Collider2D rangeCollider;
+    private int combatTargetLayer;
 
     // Xử lý trường hợp một Creature có nhiều Collider.
     private readonly Dictionary<CreatureIdentity, HashSet<Collider2D>>
@@ -19,6 +20,7 @@ public class EnemyLoseTargetRange : MonoBehaviour
     private void Awake()
     {
         rangeCollider = GetComponent<Collider2D>();
+        combatTargetLayer = LayerMask.NameToLayer("CombatTarget");
 
         if (ownerIdentity == null)
             ownerIdentity = GetComponentInParent<CreatureIdentity>();
@@ -32,6 +34,8 @@ public class EnemyLoseTargetRange : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (other.gameObject.layer != combatTargetLayer)
+            return;
         if (ownerIdentity == null || ownerTargeting == null)
             return;
 
