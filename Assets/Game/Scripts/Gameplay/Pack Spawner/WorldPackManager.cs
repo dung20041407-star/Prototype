@@ -8,47 +8,107 @@ public class WorldPackManager : MonoBehaviour
     [Serializable]
     private class ActivePack
     {
+        public PackRoot root;
         public PackAnchor anchor;
         public GameObject wildPack;
-        public Vector3 spawnPosition;
     }
+
+    // =========================
+    // PACK PREFABS
+    // =========================
 
     [Header("Pack Prefabs")]
     [SerializeField] private PackAnchor packAnchorPrefab;
     [SerializeField] private GameObject wildPackPrefab;
 
-    private readonly List<SpawnRegion> spawnRegions = new List<SpawnRegion>();
+    // =========================
+    // SPAWN REGIONS
+    // =========================
+
+    private readonly List<SpawnRegion> spawnRegions =
+        new List<SpawnRegion>();
+
+    // =========================
+    // SPAWN INTERVAL
+    // =========================
 
     [Header("Spawn Interval")]
     [SerializeField] private bool spawnImmediatelyOnStart = true;
-    [SerializeField, Min(0f)] private float minSpawnInterval = 10f;
-    [SerializeField, Min(0f)] private float maxSpawnInterval = 25f;
+
+    [SerializeField, Min(0f)]
+    private float minSpawnInterval = 10f;
+
+    [SerializeField, Min(0f)]
+    private float maxSpawnInterval = 25f;
+
+    // =========================
+    // SPAWN DISTANCE
+    // =========================
 
     [Header("Spawn Distance From Player")]
-    [SerializeField, Min(0f)] private float minSpawnDistance = 8f;
-    [SerializeField, Min(0f)] private float maxSpawnDistance = 15f;
-    [SerializeField, Min(1)] private int positionAttempts = 30;
+    [SerializeField, Min(0f)]
+    private float minSpawnDistance = 8f;
+
+    [SerializeField, Min(0f)]
+    private float maxSpawnDistance = 15f;
+
+    [SerializeField, Min(1)]
+    private int positionAttempts = 30;
+
+    // =========================
+    // DESPAWN DISTANCE
+    // =========================
+
+    [Header("Pack Despawn")]
+    [SerializeField, Min(0f)]
+    private float despawnDistance = 30f;
+
+    // =========================
+    // ACTIVE PACK LIMITS
+    // =========================
 
     [Header("Active Pack Limits")]
-    [SerializeField, Min(1)] private int maxActivePacks = 5;
+    [SerializeField, Min(1)]
+    private int maxActivePacks = 5;
+
+    // =========================
+    // SPAWN POSITION VALIDATION
+    // =========================
 
     [Header("Spawn Position Validation")]
-    [SerializeField] private LayerMask blockedSpawnLayers;
-    [SerializeField, Min(0f)] private float spawnClearanceRadius = 0.5f;
+    [SerializeField]
+    private LayerMask blockedSpawnLayers;
 
-    private readonly List<ActivePack> activePacks = new List<ActivePack>();
+    [SerializeField, Min(0f)]
+    private float spawnClearanceRadius = 0.5f;
+
+    // =========================
+    // RUNTIME DATA
+    // =========================
+
+    private readonly List<ActivePack> activePacks =
+        new List<ActivePack>();
+
     private float spawnTimer;
 
     public int ActivePackCount => activePacks.Count;
+
+    // =========================
+    // UNITY LIFECYCLE
+    // =========================
+
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+        SceneManager.sceneUnloaded += OnSceneUnloaded;
     }
 
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneUnloaded -= OnSceneUnloaded;
     }
+
     private void Start()
     {
         FindSpawnRegions();
@@ -69,13 +129,35 @@ public class WorldPackManager : MonoBehaviour
             return;
 
         TrySpawnPack();
+
         ScheduleNextSpawn();
     }
 
+    private void OnDestroy()
+    {
+        for (int i = 0; i < activePacks.Count; i++)
+        {
+            ActivePack pack = activePacks[i];
+
+            if (pack != null && pack.anchor != null)
+            {
+                pack.anchor.OnBecameEmpty -= HandlePackBecameEmpty;
+            }
+        }
+
+        activePacks.Clear();
+    }
+
     // =========================
-    // SPAWN SCHEDULING
+    // SCENE MANAGEMENT
     // =========================
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        FindSpawnRegions();
+    }
+
+    private void OnSceneUnloaded(Scene scene)
     {
         FindSpawnRegions();
     }
@@ -94,6 +176,11 @@ public class WorldPackManager : MonoBehaviour
             $"[WorldPackManager] Found {spawnRegions.Count} SpawnRegions."
         );
     }
+
+    // =========================
+    // SPAWN SCHEDULING
+    // =========================
+
     private void ScheduleNextSpawn()
     {
         float min = Mathf.Max(0f, minSpawnInterval);
@@ -102,10 +189,15 @@ public class WorldPackManager : MonoBehaviour
         spawnTimer = UnityEngine.Random.Range(min, max);
     }
 
+    // =========================
+    // SPAWN PACK
+    // =========================
+
     public void TrySpawnPack()
     {
         CleanupMissingPacks();
 
+        // Do not spawn if active pack limit has been reached.
         if (activePacks.Count >= maxActivePacks)
             return;
 
@@ -114,11 +206,13 @@ public class WorldPackManager : MonoBehaviour
 
         Vector2 playerPosition = transform.position;
 
+        // Find the Region containing the Player.
         SpawnRegion region = GetCurrentRegion(playerPosition);
 
         if (region == null)
             return;
 
+        // Select a Creature entry using its spawn weight.
         PackSpawnEntry entry = region.GetRandomEntry();
 
         if (entry == null)
@@ -127,19 +221,22 @@ public class WorldPackManager : MonoBehaviour
                 $"[WorldPackManager] Region '{region.name}' has no valid creature spawn entries.",
                 region
             );
+
             return;
         }
 
+        // Find a valid spawn position around the Player.
         if (!TryFindSpawnPosition(region, out Vector3 spawnPosition))
         {
             Debug.LogWarning(
                 $"[WorldPackManager] Could not find a valid spawn position in Region '{region.name}'.",
                 region
             );
+
             return;
         }
 
-        SpawnPack(region, entry, spawnPosition);
+        SpawnPack(entry, spawnPosition);
     }
 
     // =========================
@@ -157,8 +254,11 @@ public class WorldPackManager : MonoBehaviour
             if (region == null || !region.ContainsPosition(position))
                 continue;
 
-            if (selectedRegion == null || region.Priority > selectedRegion.Priority)
+            if (selectedRegion == null ||
+                region.Priority > selectedRegion.Priority)
+            {
                 selectedRegion = region;
+            }
         }
 
         return selectedRegion;
@@ -168,17 +268,21 @@ public class WorldPackManager : MonoBehaviour
     // SPAWN POSITION
     // =========================
 
-    private bool TryFindSpawnPosition(SpawnRegion region, out Vector3 result)
+    private bool TryFindSpawnPosition(
+        SpawnRegion region,
+        out Vector3 result
+    )
     {
         result = Vector3.zero;
 
         float minDistance = Mathf.Max(0f, minSpawnDistance);
         float maxDistance = Mathf.Max(minDistance, maxSpawnDistance);
+
         Vector2 center = transform.position;
 
         for (int i = 0; i < positionAttempts; i++)
         {
-            // Square-root distribution gives a more even distribution over the annulus area.
+            // Random distance distributed evenly over the annulus area.
             float distance = Mathf.Sqrt(
                 UnityEngine.Random.Range(
                     minDistance * minDistance,
@@ -186,21 +290,28 @@ public class WorldPackManager : MonoBehaviour
                 )
             );
 
-            Vector2 direction = UnityEngine.Random.insideUnitCircle.normalized;
+            Vector2 direction =
+                UnityEngine.Random.insideUnitCircle.normalized;
 
             if (direction.sqrMagnitude < 0.001f)
                 direction = Vector2.right;
 
             Vector2 candidate = center + direction * distance;
 
-            // Player and candidate must belong to the same selected region.
+            // Candidate must belong to the selected Region.
             if (!region.ContainsPosition(candidate))
                 continue;
 
+            // Candidate must not overlap blocked objects.
             if (IsSpawnPositionBlocked(candidate))
                 continue;
 
-            result = new Vector3(candidate.x, candidate.y, transform.position.z);
+            result = new Vector3(
+                candidate.x,
+                candidate.y,
+                transform.position.z
+            );
+
             return true;
         }
 
@@ -209,8 +320,11 @@ public class WorldPackManager : MonoBehaviour
 
     private bool IsSpawnPositionBlocked(Vector2 position)
     {
-        if (blockedSpawnLayers.value == 0 || spawnClearanceRadius <= 0f)
+        if (blockedSpawnLayers.value == 0 ||
+            spawnClearanceRadius <= 0f)
+        {
             return false;
+        }
 
         Collider2D hit = Physics2D.OverlapCircle(
             position,
@@ -225,61 +339,129 @@ public class WorldPackManager : MonoBehaviour
     // CREATE PACK
     // =========================
 
-    private void SpawnPack(SpawnRegion region, PackSpawnEntry entry, Vector3 spawnPosition)
+    private void SpawnPack(
+        PackSpawnEntry entry,
+        Vector3 spawnPosition
+    )
     {
-        PackAnchor anchor = Instantiate(packAnchorPrefab, spawnPosition, Quaternion.identity);
+        // Create Pack Root at Scene Root.
+        GameObject rootObject = new GameObject("Pack Root");
 
-        GameObject wildPack = Instantiate(wildPackPrefab, spawnPosition, Quaternion.identity);
+        rootObject.transform.position = spawnPosition;
 
-        if (anchor == null || wildPack == null)
+        // Add the PackRoot component.
+        PackRoot root = rootObject.AddComponent<PackRoot>();
+
+        root.Initialize(transform, despawnDistance);
+
+        // Create Pack Anchor as a child of Pack Root.
+        PackAnchor anchor = Instantiate(
+            packAnchorPrefab,
+            spawnPosition,
+            Quaternion.identity,
+            rootObject.transform
+        );
+
+        // Create Wild Pack as a child of Pack Root.
+        GameObject wildPack = Instantiate(
+            wildPackPrefab,
+            spawnPosition,
+            Quaternion.identity,
+            rootObject.transform
+        );
+
+        if (root == null || anchor == null || wildPack == null)
         {
-            Debug.LogError("[WorldPackManager] Failed to create Pack objects.", this);
+            Debug.LogError(
+                "[WorldPackManager] Failed to create Pack objects.",
+                this
+            );
 
-            if (anchor != null)
-                Destroy(anchor.gameObject);
-
-            if (wildPack != null)
-                Destroy(wildPack);
+            if (rootObject != null)
+                Destroy(rootObject);
 
             return;
         }
 
+        // Store Pack references.
         ActivePack activePack = new ActivePack
         {
+            root = root,
             anchor = anchor,
-            wildPack = wildPack,
-            spawnPosition = spawnPosition
+            wildPack = wildPack
         };
 
         activePacks.Add(activePack);
 
+        // Listen for the Pack becoming empty.
         anchor.OnBecameEmpty += HandlePackBecameEmpty;
 
+        // Determine random Creature amount.
         int minAmount = Mathf.Max(1, entry.minEnemyAmount);
-        int maxAmount = Mathf.Max(minAmount, entry.maxEnemyAmount);
-        int requestedAmount = UnityEngine.Random.Range(minAmount, maxAmount + 1);
+
+        int maxAmount = Mathf.Max(
+            minAmount,
+            entry.maxEnemyAmount
+        );
+
+        int requestedAmount = UnityEngine.Random.Range(
+            minAmount,
+            maxAmount + 1
+        );
 
         int spawnedAmount = 0;
 
+        // Spawn Creatures inside Wild Pack.
         for (int i = 0; i < requestedAmount; i++)
         {
-            if (anchor == null || wildPack == null)
+            if (root == null ||
+                anchor == null ||
+                wildPack == null)
+            {
                 break;
+            }
 
-            if (SpawnEnemy(entry, anchor, wildPack.transform, spawnPosition))
+            if (SpawnEnemy(
+                entry,
+                anchor,
+                wildPack.transform,
+                spawnPosition
+            ))
+            {
                 spawnedAmount++;
+            }
         }
 
+        // Remove the Pack if no Creature was successfully spawned.
         if (spawnedAmount == 0)
         {
             RemoveAndDestroyPack(activePack);
-            return;
         }
     }
 
-    private bool SpawnEnemy(PackSpawnEntry entry,PackAnchor anchor, Transform wildPackParent,Vector3 packPosition)
+    // =========================
+    // SPAWN ENEMY
+    // =========================
+
+    private bool SpawnEnemy(
+        PackSpawnEntry entry,
+        PackAnchor anchor,
+        Transform wildPackParent,
+        Vector3 packPosition
+    )
     {
-        Vector2 offset = UnityEngine.Random.insideUnitCircle * entry.enemySpawnRadius;
+        if (entry == null ||
+            entry.enemyPrefab == null ||
+            anchor == null ||
+            wildPackParent == null)
+        {
+            return false;
+        }
+
+        float radius = Mathf.Max(0f, entry.enemySpawnRadius);
+
+        Vector2 offset =
+            UnityEngine.Random.insideUnitCircle * radius;
 
         Vector3 spawnPosition = packPosition +
             new Vector3(offset.x, offset.y, 0f);
@@ -304,10 +486,13 @@ public class WorldPackManager : MonoBehaviour
             );
 
             Destroy(enemy);
+
             return false;
         }
 
+        // Assign the shared Pack Anchor to this Creature.
         member.AssignPackAnchor(anchor);
+
         return true;
     }
 
@@ -324,9 +509,11 @@ public class WorldPackManager : MonoBehaviour
 
         for (int i = 0; i < activePacks.Count; i++)
         {
-            if (activePacks[i] != null && activePacks[i].anchor == emptyAnchor)
+            ActivePack pack = activePacks[i];
+
+            if (pack != null && pack.anchor == emptyAnchor)
             {
-                matchingPack = activePacks[i];
+                matchingPack = pack;
                 break;
             }
         }
@@ -342,14 +529,26 @@ public class WorldPackManager : MonoBehaviour
         if (pack == null)
             return;
 
+        // Stop listening to the Anchor event.
         if (pack.anchor != null)
         {
             pack.anchor.OnBecameEmpty -= HandlePackBecameEmpty;
-            Destroy(pack.anchor.gameObject);
         }
 
-        if (pack.wildPack != null)
-            Destroy(pack.wildPack);
+        // Destroy Pack Root and its entire hierarchy.
+        if (pack.root != null)
+        {
+            Destroy(pack.root.gameObject);
+        }
+        else
+        {
+            // Fallback if Pack Root has already been destroyed.
+            if (pack.anchor != null)
+                Destroy(pack.anchor.gameObject);
+
+            if (pack.wildPack != null)
+                Destroy(pack.wildPack);
+        }
 
         activePacks.Remove(pack);
     }
@@ -366,72 +565,86 @@ public class WorldPackManager : MonoBehaviour
                 continue;
             }
 
-            if (pack.anchor == null || pack.wildPack == null)
+            // A Pack is invalid if any of its main objects is missing.
+            if (pack.root == null ||
+                pack.anchor == null ||
+                pack.wildPack == null)
             {
-                if (pack.anchor != null)
-                    pack.anchor.OnBecameEmpty -= HandlePackBecameEmpty;
-
-                if (pack.anchor != null)
-                    Destroy(pack.anchor.gameObject);
-
-                if (pack.wildPack != null)
-                    Destroy(pack.wildPack);
-
-                activePacks.RemoveAt(i);
+                RemoveAndDestroyPack(pack);
             }
         }
     }
 
     // =========================
-    // VALIDATION / SETUP
+    // VALIDATION
     // =========================
 
     private bool ValidateManagerConfiguration()
     {
         if (packAnchorPrefab == null)
         {
+            Debug.LogError(
+                "[WorldPackManager] PackAnchor Prefab is missing.",
+                this
+            );
+
             return false;
         }
 
         if (wildPackPrefab == null)
         {
+            Debug.LogError(
+                "[WorldPackManager] WildPack Prefab is missing.",
+                this
+            );
+
             return false;
         }
 
-        if (spawnRegions == null || spawnRegions.Count == 0)
+        if (spawnRegions.Count == 0)
         {
-            Debug.Log("[WorldPackManager] No SpawnRegion found in the loaded Scene.", this);
+            Debug.LogWarning(
+                "[WorldPackManager] No SpawnRegion found in the loaded Scene.",
+                this
+            );
+
             return false;
         }
 
         return true;
     }
 
-    private void OnDestroy()
-    {
-        for (int i = 0; i < activePacks.Count; i++)
-        {
-            ActivePack pack = activePacks[i];
-
-            if (pack != null && pack.anchor != null)
-                pack.anchor.OnBecameEmpty -= HandlePackBecameEmpty;
-        }
-
-        activePacks.Clear();
-    }
+    // =========================
+    // EDITOR VALIDATION
+    // =========================
 
 #if UNITY_EDITOR
     private void OnValidate()
     {
         minSpawnInterval = Mathf.Max(0f, minSpawnInterval);
-        maxSpawnInterval = Mathf.Max(minSpawnInterval, maxSpawnInterval);
+
+        maxSpawnInterval = Mathf.Max(
+            minSpawnInterval,
+            maxSpawnInterval
+        );
 
         minSpawnDistance = Mathf.Max(0f, minSpawnDistance);
-        maxSpawnDistance = Mathf.Max(minSpawnDistance, maxSpawnDistance);
+
+        maxSpawnDistance = Mathf.Max(
+            minSpawnDistance,
+            maxSpawnDistance
+        );
 
         positionAttempts = Mathf.Max(1, positionAttempts);
+
+        despawnDistance = Mathf.Max(0f, despawnDistance);
+
         maxActivePacks = Mathf.Max(1, maxActivePacks);
-        spawnClearanceRadius = Mathf.Max(0f, spawnClearanceRadius);
+
+        spawnClearanceRadius = Mathf.Max(
+            0f,
+            spawnClearanceRadius
+        );
     }
 #endif
 }

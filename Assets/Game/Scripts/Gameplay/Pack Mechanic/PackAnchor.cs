@@ -9,11 +9,48 @@ public class PackAnchor : MonoBehaviour
     public IReadOnlyCollection<PackMember> Members => members;
     public int MemberCount => members.Count;
 
-    // Thông báo cho PackSpawner khi Pack không còn thành viên.
     public event Action<PackAnchor> OnBecameEmpty;
 
     private bool hasRegisteredMembers;
     private bool emptyNotificationSent;
+
+    // =========================
+    // PACK AGGRESSION
+    // =========================
+
+    public void NotifyPackAttacked()
+    {
+        Debug.Log(
+            $"[PackAnchor] Pack attacked! " +
+            $"Making {members.Count} members aggressive.",
+            this
+        );
+
+        foreach (PackMember member in members)
+        {
+            if (member == null)
+                continue;
+
+            EnemyTargeting targeting =
+                member.GetComponent<EnemyTargeting>();
+
+            if (targeting == null)
+            {
+                Debug.LogWarning(
+                    $"{member.name}: EnemyTargeting component not found.",
+                    member
+                );
+
+                continue;
+            }
+
+            targeting.BecomeAggressive();
+        }
+    }
+
+    // =========================
+    // MEMBER MANAGEMENT
+    // =========================
 
     public void RegisterMember(PackMember member)
     {
@@ -47,8 +84,6 @@ public class PackAnchor : MonoBehaviour
             this
         );
 
-        // Chỉ thông báo khi đã từng có thành viên
-        // và thành viên cuối cùng vừa bị loại bỏ.
         if (hasRegisteredMembers &&
             members.Count == 0 &&
             !emptyNotificationSent)

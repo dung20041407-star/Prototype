@@ -19,14 +19,18 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
     [SerializeField] private Color damageColor = new Color(1f, 0.5f, 0.5f, 1f);
     [SerializeField] private float flashDuration = 0.2f;
 
+    [Header("References")]
     [SerializeField] private EnemyTargeting enemyTargeting;
     [SerializeField] private EnemyLootDropper lootDropper;
+
+    private PackMember packMember;
 
     private Color originalColor;
     private Coroutine flashCoroutine;
     private Coroutine healingCoroutine;
 
     public event Action<EnemyHealthAndStability> OnHealingCompleted;
+    public event Action<EnemyHealthAndStability> OnDied;
 
     public int CurrentHp => currentHp;
     public int MaxHp => maxHp;
@@ -37,10 +41,12 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
     public bool IsKnockedDown { get; private set; }
     public bool IsCaptured { get; private set; }
 
-    public event Action<EnemyHealthAndStability> OnDied;
-
     private IEnemyDeath enemyDeath;
     private IEnemyKnockdown enemyKnockdown;
+
+    // =========================
+    // UNITY LIFECYCLE
+    // =========================
 
     private void Awake()
     {
@@ -50,18 +56,25 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
         if (lootDropper == null)
             lootDropper = GetComponent<EnemyLootDropper>();
 
-        currentHp = maxHp;
-        currentStability = maxStability;
-
         if (enemyTargeting == null)
             enemyTargeting = GetComponent<EnemyTargeting>();
+
+        if (packMember == null)
+            packMember = GetComponent<PackMember>();
 
         if (spriteRenderer == null)
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
+        currentHp = maxHp;
+        currentStability = maxStability;
+
         if (spriteRenderer != null)
             originalColor = spriteRenderer.color;
     }
+
+    // =========================
+    // HEALTH INITIALIZATION
+    // =========================
 
     public void InitializeCurrentHp(int hp)
     {
@@ -70,6 +83,10 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
 
         currentHp = Mathf.Clamp(hp, 1, maxHp);
     }
+
+    // =========================
+    // DAMAGE
+    // =========================
 
     public void TakeDamage(
         int damage,
@@ -99,11 +116,22 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
         currentHp -= actualHpDamage;
         currentStability -= actualStabilityDamage;
 
+        // Register threat for the creature that was attacked.
         if (attacker != null)
-            enemyTargeting?.RegisterThreat(attacker, actualHpDamage);
+        {
+            enemyTargeting?.RegisterThreat(
+                attacker,
+                actualHpDamage
+            );
+        }
 
+        // The attacked creature becomes aggressive.
         enemyTargeting?.BecomeAggressive();
 
+        // Notify every member belonging to the same Pack.
+        NotifyPackMembers();
+
+        // Handle death or knockdown after notifying the Pack.
         if (currentHp <= 0)
         {
             Die();
@@ -113,6 +141,23 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
             KnockDown();
         }
     }
+
+    private void NotifyPackMembers()
+    {
+        if (packMember == null)
+            return;
+
+        PackAnchor assignedPack = packMember.AssignedPack;
+
+        if (assignedPack == null)
+            return;
+
+        assignedPack.NotifyPackAttacked();
+    }
+
+    // =========================
+    // DEATH
+    // =========================
 
     private void Die()
     {
@@ -147,6 +192,10 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
         Die();
     }
 
+    // =========================
+    // CAPTURE
+    // =========================
+
     public void Capture()
     {
         if (IsDead || IsCaptured || !IsKnockedDown)
@@ -160,6 +209,10 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
 
         Destroy(gameObject);
     }
+
+    // =========================
+    // KNOCKDOWN
+    // =========================
 
     private void KnockDown()
     {
@@ -178,6 +231,10 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
         enemyKnockdown.KnockDown();
     }
 
+    // =========================
+    // DAMAGE FLASH
+    // =========================
+
     private void FlashDamage()
     {
         if (spriteRenderer == null)
@@ -189,7 +246,7 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
         flashCoroutine = StartCoroutine(FlashDamageCoroutine());
     }
 
-    private System.Collections.IEnumerator FlashDamageCoroutine()
+    private IEnumerator FlashDamageCoroutine()
     {
         float timer = 0f;
 
@@ -213,6 +270,11 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
         spriteRenderer.color = originalColor;
         flashCoroutine = null;
     }
+
+    // =========================
+    // HEALING
+    // =========================
+
     public bool Heal()
     {
         if (IsDead || IsCaptured)
@@ -226,7 +288,10 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
 
         int instantHeal = Mathf.RoundToInt(maxHp * 0.4f);
 
-        currentHp = Mathf.Min(currentHp + instantHeal, maxHp);
+        currentHp = Mathf.Min(
+            currentHp + instantHeal,
+            maxHp
+        );
 
         healingCoroutine = StartCoroutine(HealOverTime());
 
@@ -251,13 +316,21 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
 
             elapsedTime += Time.deltaTime;
 
-            float targetHeal = totalHeal * Mathf.Clamp01(elapsedTime / duration);
+            float targetHeal = totalHeal * Mathf.Clamp01(
+                elapsedTime / duration
+            );
 
-            int healAmount = Mathf.RoundToInt(targetHeal - healedAmount);
+            int healAmount = Mathf.RoundToInt(
+                targetHeal - healedAmount
+            );
 
             if (healAmount > 0)
             {
-                currentHp = Mathf.Min(currentHp + healAmount, maxHp);
+                currentHp = Mathf.Min(
+                    currentHp + healAmount,
+                    maxHp
+                );
+
                 healedAmount = targetHeal;
             }
 

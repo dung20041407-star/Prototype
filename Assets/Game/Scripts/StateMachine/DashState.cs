@@ -11,7 +11,7 @@ public class DashState : IState
     private float cooldownEndTime;
 
     private readonly float dashTurnSpeed = 5f;
-    private readonly float dashMultiplier = 1.5f;
+    private readonly float dashMultiplier = 1.2f;
     private readonly float dashDuration = 0.5f;
     private readonly float dashCooldown = 0.85f;
 
