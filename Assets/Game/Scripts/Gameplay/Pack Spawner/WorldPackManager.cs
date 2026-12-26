@@ -41,16 +41,14 @@ public class WorldPackManager : MonoBehaviour
     [SerializeField, Min(0f)]
     private float maxSpawnInterval = 25f;
 
-    // =========================
-    // SPAWN DISTANCE
-    // =========================
+    [Header("Spawn Area")]
+    [SerializeField] private Camera spawnCamera;
 
-    [Header("Spawn Distance From Player")]
-    [SerializeField, Min(0f)]
-    private float minSpawnDistance = 8f;
+    [SerializeField]
+    private Vector2 minSpawnPadding = new Vector2(1f, 1f);
 
-    [SerializeField, Min(0f)]
-    private float maxSpawnDistance = 15f;
+    [SerializeField]
+    private Vector2 maxSpawnPadding = new Vector2(6f, 4f);
 
     [SerializeField, Min(1)]
     private int positionAttempts = 30;
@@ -226,10 +224,14 @@ public class WorldPackManager : MonoBehaviour
         }
 
         // Find a valid spawn position around the Player.
-        if (!TryFindSpawnPosition(region, out Vector3 spawnPosition))
+        if (!TryFindSpawnPosition(
+            region,
+            entry.enemySpawnRadius,
+            out Vector3 spawnPosition))
         {
             Debug.LogWarning(
-                $"[WorldPackManager] Could not find a valid spawn position in Region '{region.name}'.",
+                $"[WorldPackManager] Could not find a valid " +
+                $"spawn position in Region '{region.name}'.",
                 region
             );
 
@@ -269,40 +271,84 @@ public class WorldPackManager : MonoBehaviour
     // =========================
 
     private bool TryFindSpawnPosition(
-        SpawnRegion region,
-        out Vector3 result
-    )
+    SpawnRegion region,
+    float enemySpawnRadius,
+    out Vector3 result
+)
     {
         result = Vector3.zero;
 
-        float minDistance = Mathf.Max(0f, minSpawnDistance);
-        float maxDistance = Mathf.Max(minDistance, maxSpawnDistance);
+        Camera cam = spawnCamera != null
+            ? spawnCamera
+            : Camera.main;
 
-        Vector2 center = transform.position;
+        if (cam == null || !cam.orthographic)
+            return false;
+
+        // Calculate the visible camera half-extents.
+        float cameraHalfHeight = cam.orthographicSize;
+
+        float cameraHalfWidth =
+            cameraHalfHeight * cam.aspect;
+
+        Vector2 cameraHalfSize = new Vector2(
+            cameraHalfWidth,
+            cameraHalfHeight
+        );
+
+        // Account for Creatures spawning around the anchor.
+        float radius = Mathf.Max(0f, enemySpawnRadius);
+
+        Vector2 innerHalfSize =
+            cameraHalfSize +
+            minSpawnPadding +
+            Vector2.one * radius;
+
+        Vector2 outerHalfSize =
+            cameraHalfSize + maxSpawnPadding;
+
+        if (outerHalfSize.x <= innerHalfSize.x ||
+            outerHalfSize.y <= innerHalfSize.y)
+        {
+            Debug.LogWarning(
+                "[WorldPackManager] Spawn area is too small.",
+                this
+            );
+
+            return false;
+        }
+
+        // Use the actual camera center so that camera damping
+        // does not cause Creatures to spawn on screen.
+        Vector2 center = cam.transform.position;
 
         for (int i = 0; i < positionAttempts; i++)
         {
-            // Random distance distributed evenly over the annulus area.
-            float distance = Mathf.Sqrt(
+            Vector2 offset = new Vector2(
                 UnityEngine.Random.Range(
-                    minDistance * minDistance,
-                    maxDistance * maxDistance
+                    -outerHalfSize.x,
+                    outerHalfSize.x
+                ),
+                UnityEngine.Random.Range(
+                    -outerHalfSize.y,
+                    outerHalfSize.y
                 )
             );
 
-            Vector2 direction =
-                UnityEngine.Random.insideUnitCircle.normalized;
+            // Reject positions inside the inner rectangle.
+            if (Mathf.Abs(offset.x) < innerHalfSize.x &&
+                Mathf.Abs(offset.y) < innerHalfSize.y)
+            {
+                continue;
+            }
 
-            if (direction.sqrMagnitude < 0.001f)
-                direction = Vector2.right;
+            Vector2 candidate = center + offset;
 
-            Vector2 candidate = center + direction * distance;
-
-            // Candidate must belong to the selected Region.
+            // The position must belong to the current Region.
             if (!region.ContainsPosition(candidate))
                 continue;
 
-            // Candidate must not overlap blocked objects.
+            // The position must not overlap blocked objects.
             if (IsSpawnPositionBlocked(candidate))
                 continue;
 
@@ -352,7 +398,7 @@ public class WorldPackManager : MonoBehaviour
         // Add the PackRoot component.
         PackRoot root = rootObject.AddComponent<PackRoot>();
 
-        root.Initialize(transform, despawnDistance);
+        root.Initialize(transform, despawnDistance, spawnCamera, minSpawnPadding);
 
         // Create Pack Anchor as a child of Pack Root.
         PackAnchor anchor = Instantiate(
@@ -621,25 +667,50 @@ public class WorldPackManager : MonoBehaviour
 #if UNITY_EDITOR
     private void OnValidate()
     {
-        minSpawnInterval = Mathf.Max(0f, minSpawnInterval);
+        minSpawnInterval = Mathf.Max(
+            0f,
+            minSpawnInterval
+        );
 
         maxSpawnInterval = Mathf.Max(
             minSpawnInterval,
             maxSpawnInterval
         );
 
-        minSpawnDistance = Mathf.Max(0f, minSpawnDistance);
-
-        maxSpawnDistance = Mathf.Max(
-            minSpawnDistance,
-            maxSpawnDistance
+        minSpawnPadding.x = Mathf.Max(
+            0f,
+            minSpawnPadding.x
         );
 
-        positionAttempts = Mathf.Max(1, positionAttempts);
+        minSpawnPadding.y = Mathf.Max(
+            0f,
+            minSpawnPadding.y
+        );
 
-        despawnDistance = Mathf.Max(0f, despawnDistance);
+        maxSpawnPadding.x = Mathf.Max(
+            minSpawnPadding.x + 0.1f,
+            maxSpawnPadding.x
+        );
 
-        maxActivePacks = Mathf.Max(1, maxActivePacks);
+        maxSpawnPadding.y = Mathf.Max(
+            minSpawnPadding.y + 0.1f,
+            maxSpawnPadding.y
+        );
+
+        positionAttempts = Mathf.Max(
+            1,
+            positionAttempts
+        );
+
+        despawnDistance = Mathf.Max(
+            0f,
+            despawnDistance
+        );
+
+        maxActivePacks = Mathf.Max(
+            1,
+            maxActivePacks
+        );
 
         spawnClearanceRadius = Mathf.Max(
             0f,

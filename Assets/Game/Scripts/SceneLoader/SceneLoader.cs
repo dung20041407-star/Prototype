@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,7 +15,9 @@ public class SceneLoader : MonoBehaviour
     [SerializeField] private string playerTag = "Player";
 
     private string previousSceneName;
+    private string targetSpawnPointID;
 
+    public bool IsLoading { get; private set; }
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -32,7 +33,10 @@ public class SceneLoader : MonoBehaviour
 
     private void OnEnable()
     {
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
     }
 
     private void OnDisable()
@@ -40,21 +44,11 @@ public class SceneLoader : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    private void Update()
+    private void OnDestroy()
     {
-        if (Keyboard.current == null)
-            return;
-
-        if (Keyboard.current.digit0Key.wasPressedThisFrame)
-            LoadHomeScene();
-
-        if (Keyboard.current.digit9Key.wasPressedThisFrame)
-            LoadMap1();
+        if (Instance == this)
+            Instance = null;
     }
-
-    // =========================
-    // SCENE LOADING
-    // =========================
 
     public void LoadHomeScene()
     {
@@ -68,14 +62,41 @@ public class SceneLoader : MonoBehaviour
 
     public void LoadScene(string sceneName)
     {
-        if (string.IsNullOrEmpty(sceneName))
+        LoadScene(sceneName, null);
+    }
+
+    public void LoadScene(
+        string sceneName,
+        string spawnPointID
+    )
+    {
+        if (IsLoading)
+            return;
+
+        if (string.IsNullOrWhiteSpace(sceneName))
             return;
 
         if (sceneName == SceneManager.GetActiveScene().name)
             return;
 
+        if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        {
+            Debug.LogError(
+                $"[SceneLoader] Scene '{sceneName}' cannot be loaded. " +
+                "Check the Build Profiles scene list."
+            );
+
+            return;
+        }
+
         // Remember the Scene the Player is leaving.
-        previousSceneName = SceneManager.GetActiveScene().name;
+        previousSceneName =
+            SceneManager.GetActiveScene().name;
+
+        // Remember the exact Spawn Point destination.
+        targetSpawnPointID = spawnPointID;
+
+        IsLoading = true;
 
         SceneManager.LoadScene(sceneName);
     }
@@ -84,8 +105,16 @@ public class SceneLoader : MonoBehaviour
     // SCENE LOADED
     // =========================
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(
+        Scene scene,
+        LoadSceneMode mode
+    )
     {
+        if (mode != LoadSceneMode.Single)
+            return;
+
+        IsLoading = true;
+
         StartCoroutine(SetPlayerPosition(scene));
     }
 
@@ -94,31 +123,39 @@ public class SceneLoader : MonoBehaviour
         // Wait one frame for Scene objects to initialize.
         yield return null;
 
-        GameObject player = GameObject.FindGameObjectWithTag(playerTag);
+        GameObject player =
+            GameObject.FindGameObjectWithTag(playerTag);
 
         if (player == null)
         {
             Debug.LogError("[SceneLoader] Player not found.");
+
+            ClearLoadingData();
+
             yield break;
         }
 
         PlayerSpawnPoint spawnPoint = FindSpawnPoint(
             scene,
-            previousSceneName
+            previousSceneName,
+            targetSpawnPointID
         );
 
         if (spawnPoint == null)
         {
             Debug.LogWarning(
-                $"[SceneLoader] No suitable PlayerSpawnPoint found in '{scene.name}'."
+                $"[SceneLoader] No suitable PlayerSpawnPoint " +
+                $"found in '{scene.name}'."
             );
+
+            ClearLoadingData();
 
             yield break;
         }
 
-        // Move Player to the selected Spawn Point.
-        Vector3 spawnPosition = spawnPoint.transform.position;
+        Vector3 spawnPosition = spawnPoint.SpawnPosition;
 
+        // Move Player to the selected Spawn Point.
         player.transform.position = spawnPosition;
 
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
@@ -131,8 +168,19 @@ public class SceneLoader : MonoBehaviour
 
         Debug.Log(
             $"[SceneLoader] Player entered '{scene.name}' " +
-            $"from '{previousSceneName}' at {spawnPosition}."
+            $"from '{previousSceneName}' " +
+            $"at Spawn Point '{spawnPoint.SpawnPointID}'."
         );
+
+        ClearLoadingData();
+    }
+
+    private void ClearLoadingData()
+    {
+        targetSpawnPointID = null;
+        previousSceneName = null;
+
+        IsLoading = false;
     }
 
     // =========================
@@ -141,7 +189,8 @@ public class SceneLoader : MonoBehaviour
 
     private PlayerSpawnPoint FindSpawnPoint(
         Scene targetScene,
-        string arrivalFrom
+        string arrivalFrom,
+        string requestedSpawnPointID
     )
     {
         PlayerSpawnPoint[] spawnPoints =
@@ -149,27 +198,94 @@ public class SceneLoader : MonoBehaviour
                 FindObjectsSortMode.None
             );
 
+        PlayerSpawnPoint exactSpawnPoint = null;
+        PlayerSpawnPoint arrivalSpawnPoint = null;
         PlayerSpawnPoint defaultSpawnPoint = null;
+
+        int exactMatchCount = 0;
+        int arrivalMatchCount = 0;
+        int defaultMatchCount = 0;
 
         foreach (PlayerSpawnPoint spawnPoint in spawnPoints)
         {
             if (spawnPoint == null)
                 continue;
 
-            // Only consider Spawn Points belonging to the loaded Scene.
             if (spawnPoint.gameObject.scene != targetScene)
                 continue;
 
-            // Prefer the Spawn Point matching the previous Scene.
-            if (!string.IsNullOrEmpty(arrivalFrom) &&
-                spawnPoint.ArrivalFromSceneName == arrivalFrom)
+            // Priority 1: Exact Spawn Point ID.
+            if (!string.IsNullOrWhiteSpace(requestedSpawnPointID) &&
+                spawnPoint.SpawnPointID == requestedSpawnPointID)
             {
-                return spawnPoint;
+                exactSpawnPoint = spawnPoint;
+                exactMatchCount++;
             }
 
-            // Remember the default Spawn Point as a fallback.
+            // Priority 2: Previous Scene.
+            if (!string.IsNullOrWhiteSpace(arrivalFrom) &&
+                spawnPoint.ArrivalFromSceneName == arrivalFrom)
+            {
+                arrivalSpawnPoint = spawnPoint;
+                arrivalMatchCount++;
+            }
+
+            // Priority 3: Default Spawn Point.
             if (spawnPoint.IsDefaultSpawnPoint)
+            {
                 defaultSpawnPoint = spawnPoint;
+                defaultMatchCount++;
+            }
+        }
+
+        // An explicit Spawn Point ID was requested.
+        if (!string.IsNullOrWhiteSpace(requestedSpawnPointID))
+        {
+            if (exactMatchCount == 1)
+                return exactSpawnPoint;
+
+            if (exactMatchCount > 1)
+            {
+                Debug.LogError(
+                    $"[SceneLoader] Duplicate Spawn Point ID " +
+                    $"'{requestedSpawnPointID}' in '{targetScene.name}'."
+                );
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"[SceneLoader] Spawn Point ID " +
+                    $"'{requestedSpawnPointID}' was not found " +
+                    $"in '{targetScene.name}'."
+                );
+            }
+
+            // Use the default Spawn Point as a safe fallback.
+            return defaultMatchCount == 1
+                ? defaultSpawnPoint
+                : null;
+        }
+
+        // No specific ID was requested.
+        if (arrivalMatchCount == 1)
+            return arrivalSpawnPoint;
+
+        if (arrivalMatchCount > 1)
+        {
+            Debug.LogWarning(
+                $"[SceneLoader] Multiple Spawn Points match " +
+                $"the previous Scene '{arrivalFrom}'."
+            );
+        }
+
+        if (defaultMatchCount > 1)
+        {
+            Debug.LogWarning(
+                $"[SceneLoader] Multiple default Spawn Points " +
+                $"found in '{targetScene.name}'."
+            );
+
+            return null;
         }
 
         return defaultSpawnPoint;

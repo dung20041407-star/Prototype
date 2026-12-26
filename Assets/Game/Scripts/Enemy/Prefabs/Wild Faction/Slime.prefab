@@ -625,9 +625,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyColliderManager: {fileID: 5618537730645578578}
-  maxHp: 500
+  maxHp: 400
   currentHp: 0
-  maxStability: 500
+  maxStability: 400
   currentStability: 0
   spriteRenderer: {fileID: 0}
   damageColor: {r: 1, g: 0, b: 0, a: 1}
@@ -1131,11 +1131,14 @@ MonoBehaviour:
   stateManager: {fileID: 6874348743658805639}
   rb: {fileID: 2777601171094018477}
   spriteRenderer: {fileID: 7974224489790482069}
-  moveSpeed: 0.6
-  chaseSpeed: 1.2
-  slimeAnimationManager: {fileID: 8155072669211605468}
   enemyRoot: {fileID: 7386843694353935119}
   enemyTargeting: {fileID: 4882937621823733260}
+  moveSpeed: 0.6
+  chaseSpeed: 1.2
+  packMember: {fileID: 5410520939747568764}
+  returnSpeed: 1.2
+  knockdownInteraction: {fileID: 5278183263544114577}
+  slimeAnimationManager: {fileID: 8155072669211605468}
   attackRange: 1.5
   attack1JumpSpeed: 2.5
   minAttack1Cooldown: 3
@@ -1147,9 +1150,6 @@ MonoBehaviour:
   repositionArrivalDistance: 0.05
   slimeAttackHitbox: {fileID: 943375120251931375}
   slimeAttack2Hitbox: {fileID: 7553061904024704717}
-  packMember: {fileID: 5410520939747568764}
-  returnSpeed: 1.2
-  knockdownInteraction: {fileID: 5278183263544114577}
 --- !u!1 &9079210904356680177
 GameObject:
   m_ObjectHideFlags: 0

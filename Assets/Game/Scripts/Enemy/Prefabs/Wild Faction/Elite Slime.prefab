@@ -32,7 +32,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 416643841145482440}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.66, y: 2.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -63,9 +63,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyColliderManager: {fileID: 1063430460303197836}
-  maxHp: 3000
+  maxHp: 2000
   currentHp: 0
-  maxStability: 3000
+  maxStability: 2000
   currentStability: 0
   spriteRenderer: {fileID: 2796415698122752312}
   damageColor: {r: 1, g: 0, b: 0, a: 1}
@@ -914,7 +914,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 2
+  m_Radius: 2.5
 --- !u!114 &7615047184475259208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -976,14 +976,16 @@ MonoBehaviour:
   stateManager: {fileID: 929685852130966477}
   rb: {fileID: 7453226236563361794}
   spriteRenderer: {fileID: 2796415698122752312}
-  animationManager: {fileID: 7520709456341309013}
-  enemyTargeting: {fileID: 5365598938213274268}
   enemyRoot: {fileID: 416643841145482440}
-  identity: {fileID: 4304676668068027695}
-  health: {fileID: 2632053840029164977}
-  knockdownInteraction: {fileID: 2253867592876523862}
+  enemyTargeting: {fileID: 5365598938213274268}
   moveSpeed: 1.5
   chaseSpeed: 3.5
+  packMember: {fileID: 1647283847039715346}
+  returnSpeed: 2
+  knockdownInteraction: {fileID: 2253867592876523862}
+  animationManager: {fileID: 7520709456341309013}
+  identity: {fileID: 4304676668068027695}
+  health: {fileID: 2632053840029164977}
   attackRange: 3.5
   attack1JumpSpeed: 6
   attack1CooldownMin: 6
@@ -1003,8 +1005,6 @@ MonoBehaviour:
   lowHealthAttack2CooldownMax: 1
   lowHealthAttack3Cooldown: 3
   isBelowPercentHealth: 0
-  packMember: {fileID: 1647283847039715346}
-  returnSpeed: 2
 --- !u!1 &5763478323969359802
 GameObject:
   m_ObjectHideFlags: 0

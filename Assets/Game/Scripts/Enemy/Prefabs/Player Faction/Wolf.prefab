@@ -63,9 +63,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyColliderManager: {fileID: 8253344325649094419}
-  maxHp: 1500
+  maxHp: 1200
   currentHp: 0
-  maxStability: 1500
+  maxStability: 1200
   currentStability: 0
   spriteRenderer: {fileID: 0}
   damageColor: {r: 1, g: 0, b: 0, a: 1}
@@ -314,7 +314,7 @@ MonoBehaviour:
   hitboxCollider: {fileID: 2619176210729791141}
   damage: 100
   stabilityDamage: 0
-  attackStrength: 1
+  attackStrength: 0
   knockbackSpeed: 1.5
   targetLayers:
     serializedVersion: 2
@@ -512,7 +512,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -0.4}
-  m_Radius: 2
+  m_Radius: 2.5
 --- !u!114 &3960116513882453453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1128,7 +1128,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -0.4}
-  m_Radius: 4
+  m_Radius: 5
 --- !u!114 &9076995859989863625
 MonoBehaviour:
   m_ObjectHideFlags: 0
