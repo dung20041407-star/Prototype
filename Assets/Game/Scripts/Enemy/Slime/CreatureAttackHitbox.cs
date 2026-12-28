@@ -21,6 +21,7 @@ public class CreatureAttackHitbox : MonoBehaviour
     private EnemyTargeting attackerTargeting;
 
     private readonly HashSet<CreatureIdentity> hitTargets = new();
+    public event System.Action<CreatureIdentity> OnTargetHit;
     private bool isActive;
 
     private void Awake()
@@ -76,12 +77,15 @@ public class CreatureAttackHitbox : MonoBehaviour
         if ((targetLayers.value & targetLayerMask) == 0)
             return;
 
-        CreatureIdentity targetIdentity = other.GetComponentInParent<CreatureIdentity>();
+        CreatureIdentity targetIdentity =
+            other.GetComponentInParent<CreatureIdentity>();
 
         if (targetIdentity == null)
             return;
 
-        bool attackerIsDeadly = attackerTargeting != null && attackerTargeting.IsDeadly;
+        bool attackerIsDeadly =
+            attackerTargeting != null &&
+            attackerTargeting.IsDeadly;
 
         if (!CreatureCombatRules.CanDamage(
             attackerIdentity,
@@ -91,7 +95,8 @@ public class CreatureAttackHitbox : MonoBehaviour
             return;
         }
 
-        ICreatureDamageable damageable = FindDamageable(targetIdentity);
+        ICreatureDamageable damageable =
+            FindDamageable(targetIdentity);
 
         if (damageable == null)
             return;
@@ -99,21 +104,21 @@ public class CreatureAttackHitbox : MonoBehaviour
         if (!hitTargets.Add(targetIdentity))
             return;
 
-        // Damage is always applied through the existing damage interface.
         damageable.TakeDamage(
             damage,
             stabilityDamage,
             attackerIdentity
         );
 
-        // Only a heavy attack from a Wild enemy can knock back the Player.
-        // Enemy targets still receive damage/stability damage only.
         if (attackerIdentity.Faction == Faction.Wild &&
             targetIdentity.Faction == Faction.Player &&
             attackStrength == CreatureAttackStrength.Heavy)
         {
             ApplyPlayerKnockback(targetIdentity);
         }
+
+        // Notify listeners after a valid hit.
+        OnTargetHit?.Invoke(targetIdentity);
     }
 
     private void ApplyPlayerKnockback(CreatureIdentity targetIdentity)

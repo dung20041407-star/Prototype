@@ -14,7 +14,8 @@ public enum CreatureSpecies
     Goblin,
     Skeleton,
     Wolf,
-    Golem
+    Golem,
+    CrystalBoar
 }
 
 public class CreatureIdentity : MonoBehaviour
