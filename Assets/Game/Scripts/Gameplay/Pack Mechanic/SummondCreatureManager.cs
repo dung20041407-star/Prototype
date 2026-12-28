@@ -4,10 +4,11 @@ using UnityEngine.InputSystem;
 
 public class SummonedCreatureManager : MonoBehaviour
 {
-    private const int MaxSummonedSlots = 5;
+    public const int MaxSummonedSlots = 12;
 
     [Header("References")]
     [SerializeField] private BackpackInventory backpackInventory;
+    [SerializeField] private PlayerStats playerStats;
     [SerializeField] private Transform playerPack;
     [SerializeField] private PackAnchor playerFactionAnchor;
 
@@ -17,13 +18,76 @@ public class SummonedCreatureManager : MonoBehaviour
     [Header("Test")]
     [SerializeField] private int testBackpackSlotIndex;
 
-    private CreatureItem[] summonedItems =
+    private readonly CreatureItem[] summonedItems =
         new CreatureItem[MaxSummonedSlots];
 
-    private GameObject[] summonedObjects =
+    private readonly GameObject[] summonedObjects =
         new GameObject[MaxSummonedSlots];
 
     public event Action OnSummonedCreaturesChanged;
+
+    // =========================================================
+    // SUMMON CAPACITY
+    // =========================================================
+
+    public int TotalSummonCapacity =>
+        playerStats != null
+            ? playerStats.SummonCapacity
+            : 0;
+
+    public int UsedSummonCapacity
+    {
+        get
+        {
+            int totalCost = 0;
+
+            for (int i = 0; i < MaxSummonedSlots; i++)
+            {
+                CreatureItem creature = summonedItems[i];
+
+                if (creature == null || creature.data == null)
+                    continue;
+
+                totalCost += creature.data.SummonCost;
+            }
+
+            return totalCost;
+        }
+    }
+
+    public int AvailableSummonCapacity =>
+        Mathf.Max(
+            0,
+            TotalSummonCapacity - UsedSummonCapacity
+        );
+
+    public int SummonedCreatureCount
+    {
+        get
+        {
+            int count = 0;
+
+            for (int i = 0; i < MaxSummonedSlots; i++)
+            {
+                if (summonedItems[i] != null)
+                    count++;
+            }
+
+            return count;
+        }
+    }
+
+    public bool HasEnoughSummonCapacity(CreatureItem creature)
+    {
+        if (creature == null || creature.data == null)
+            return false;
+
+        return AvailableSummonCapacity >= creature.data.SummonCost;
+    }
+
+    // =========================================================
+    // INPUT TEST
+    // =========================================================
 
     private void Update()
     {
@@ -48,11 +112,13 @@ public class SummonedCreatureManager : MonoBehaviour
     public bool Summon(int backpackSlotIndex)
     {
         if (backpackInventory == null ||
+            playerStats == null ||
             playerPack == null ||
             playerFactionAnchor == null)
         {
             Debug.LogError(
-                "[Summon] Missing Backpack, Player Pack or Player Faction Anchor."
+                "[Summon] Missing Backpack, PlayerStats, " +
+                "Player Pack or Player Faction Anchor."
             );
 
             return false;
@@ -64,7 +130,8 @@ public class SummonedCreatureManager : MonoBehaviour
         if (item is not CreatureItem creature)
         {
             Debug.LogWarning(
-                $"[Summon] Backpack slot {backpackSlotIndex} is not a Creature."
+                $"[Summon] Backpack slot {backpackSlotIndex} " +
+                "is not a Creature."
             );
 
             return false;
@@ -88,7 +155,8 @@ public class SummonedCreatureManager : MonoBehaviour
         if (creature.data.playerPrefab == null)
         {
             Debug.LogError(
-                $"[Summon] Player Prefab is missing in {creature.data.name}."
+                $"[Summon] Player Prefab is missing in " +
+                $"{creature.data.name}."
             );
 
             return false;
@@ -100,7 +168,8 @@ public class SummonedCreatureManager : MonoBehaviour
         if (prefabIdentity == null)
         {
             Debug.LogError(
-                $"[Summon] CreatureIdentity is missing in {creature.data.name} prefab."
+                $"[Summon] CreatureIdentity is missing in " +
+                $"{creature.data.name} prefab."
             );
 
             return false;
@@ -109,23 +178,40 @@ public class SummonedCreatureManager : MonoBehaviour
         if (prefabIdentity.Species == CreatureSpecies.None)
         {
             Debug.LogError(
-                $"[Summon] Species is not configured in {creature.data.name} prefab."
+                $"[Summon] Species is not configured in " +
+                $"{creature.data.name} prefab."
             );
 
             return false;
         }
 
+        // Check the maximum number of summoned creatures.
         int summonedSlotIndex = FindEmptySlot();
 
         if (summonedSlotIndex < 0)
         {
             Debug.LogWarning(
-                "[Summon] All 5 summoned slots are occupied."
+                $"[Summon] All {MaxSummonedSlots} summoned slots " +
+                "are occupied."
             );
 
             return false;
         }
 
+        // Check the available Summon Capacity.
+        if (!HasEnoughSummonCapacity(creature))
+        {
+            Debug.LogWarning(
+                $"[Summon] Not enough Summon Capacity for " +
+                $"{creature.data.name}. " +
+                $"Required: {creature.data.SummonCost} SC | " +
+                $"Available: {AvailableSummonCapacity} SC"
+            );
+
+            return false;
+        }
+
+        // Spawn creature.
         Vector3 spawnPosition = summonPoint != null
             ? summonPoint.position
             : transform.position;
@@ -154,9 +240,11 @@ public class SummonedCreatureManager : MonoBehaviour
             );
 
             Destroy(summonedObject);
+
             return false;
         }
 
+        // Initialize creature.
         identity.SetFaction(Faction.Player);
 
         health.InitializeCurrentHp(creature.currentHp);
@@ -167,6 +255,7 @@ public class SummonedCreatureManager : MonoBehaviour
         health.OnDied += HandleSummonedCreatureDied;
         health.OnHealingCompleted += HandleHealingCompleted;
 
+        // Register the summoned creature.
         summonedItems[summonedSlotIndex] = creature;
         summonedObjects[summonedSlotIndex] = summonedObject;
 
@@ -176,9 +265,11 @@ public class SummonedCreatureManager : MonoBehaviour
 
         Debug.Log(
             $"[Summon] {identity.Species} summoned successfully. " +
-            $"Backpack Slot: {backpackSlotIndex}, " +
-            $"Summoned Slot: {summonedSlotIndex}, " +
-            $"HP: {creature.currentHp}"
+            $"Backpack Slot: {backpackSlotIndex} | " +
+            $"Summoned Slot: {summonedSlotIndex} | " +
+            $"HP: {health.CurrentHp}/{health.MaxHp} | " +
+            $"Cost: {creature.data.SummonCost} SC | " +
+            $"SC: {UsedSummonCapacity}/{TotalSummonCapacity}"
         );
 
         OnSummonedCreaturesChanged?.Invoke();
@@ -216,17 +307,21 @@ public class SummonedCreatureManager : MonoBehaviour
 
         creature.isSummoned = false;
 
+        // Release the summoned slot and its SC.
         summonedItems[slotIndex] = null;
         summonedObjects[slotIndex] = null;
 
         Destroy(summonedObject);
 
         backpackInventory.NotifyInventoryChanged();
+
         SaveSystem.Instance.SaveBackpack();
 
         Debug.Log(
             $"[UnSummon] {creature.data.name} returned to Backpack. " +
-            $"HP: {creature.currentHp}"
+            $"HP: {creature.currentHp} | " +
+            $"Released: {creature.data.SummonCost} SC | " +
+            $"SC: {UsedSummonCapacity}/{TotalSummonCapacity}"
         );
 
         OnSummonedCreaturesChanged?.Invoke();
@@ -267,20 +362,20 @@ public class SummonedCreatureManager : MonoBehaviour
             return false;
         }
 
-        // Kiểm tra Healing Potion.
+        // Check Healing Potion.
         if (!backpackInventory.HasPotion())
         {
             Debug.Log("[Heal] No Healing Potion available.");
             return false;
         }
 
-        // Chỉ trừ Potion nếu Creature thực sự bắt đầu hồi máu.
+        // Consume potion only if healing starts successfully.
         if (!health.Heal())
             return false;
 
         backpackInventory.UsePotion();
 
-        // Lưu lượng HP hồi tức thì.
+        // Save instant healing.
         creature.currentHp = health.CurrentHp;
 
         SaveSystem.Instance.SaveBackpack();
@@ -315,10 +410,9 @@ public class SummonedCreatureManager : MonoBehaviour
             if (creature == null)
                 return;
 
-            // Update the saved CreatureItem HP.
+            // Update saved HP after healing over time.
             creature.currentHp = healedCreature.CurrentHp;
 
-            // Save the final HP after healing over time.
             SaveSystem.Instance.SaveBackpack();
 
             Debug.Log(
@@ -351,13 +445,13 @@ public class SummonedCreatureManager : MonoBehaviour
 
             CreatureItem creatureItem = summonedItems[i];
 
-            Debug.Log(
-                $"[SummonedCreatureManager] Summoned Slot {i} creature died."
-            );
-
             // Remove event subscriptions.
             deadCreature.OnDied -= HandleSummonedCreatureDied;
             deadCreature.OnHealingCompleted -= HandleHealingCompleted;
+
+            // Release the summoned slot and its SC.
+            summonedItems[i] = null;
+            summonedObjects[i] = null;
 
             // Remove the exact CreatureItem from Backpack.
             if (creatureItem != null && backpackInventory != null)
@@ -368,20 +462,17 @@ public class SummonedCreatureManager : MonoBehaviour
                 if (!removed)
                 {
                     Debug.LogError(
-                        "[SummonedCreatureManager] " +
-                        "Failed to remove dead CreatureItem from Backpack."
+                        "[SummonedCreatureManager] Failed to remove " +
+                        "dead CreatureItem from Backpack."
                     );
 
                     creatureItem.isSummoned = false;
                 }
             }
 
-            // Release summoned slot.
-            summonedItems[i] = null;
-            summonedObjects[i] = null;
-
             Debug.Log(
-                $"[SummonedCreatureManager] Summoned Slot {i} is now EMPTY."
+                $"[SummonedCreatureManager] Creature in slot {i} died. " +
+                $"SC: {UsedSummonCapacity}/{TotalSummonCapacity}"
             );
 
             OnSummonedCreaturesChanged?.Invoke();
@@ -415,6 +506,22 @@ public class SummonedCreatureManager : MonoBehaviour
         return summonedObjects[slotIndex];
     }
 
+    public int GetSummonedMaxHp(int slotIndex)
+    {
+        if (!IsValidSlot(slotIndex))
+            return 0;
+
+        GameObject summonedObject = summonedObjects[slotIndex];
+
+        if (summonedObject == null)
+            return 0;
+
+        EnemyHealthAndStability health =
+            summonedObject.GetComponent<EnemyHealthAndStability>();
+
+        return health != null ? health.MaxHp : 0;
+    }
+
     public int GetSummonedCurrentHp(int slotIndex)
     {
         if (!IsValidSlot(slotIndex))
@@ -429,6 +536,19 @@ public class SummonedCreatureManager : MonoBehaviour
             summonedObject.GetComponent<EnemyHealthAndStability>();
 
         return health != null ? health.CurrentHp : 0;
+    }
+
+    public int GetSummonedCost(int slotIndex)
+    {
+        if (!IsValidSlot(slotIndex))
+            return 0;
+
+        CreatureItem creature = summonedItems[slotIndex];
+
+        if (creature == null || creature.data == null)
+            return 0;
+
+        return creature.data.SummonCost;
     }
 
     // =========================================================
@@ -463,6 +583,15 @@ public class SummonedCreatureManager : MonoBehaviour
     {
         Debug.Log("========== SUMMONED CREATURES ==========");
 
+        Debug.Log(
+            $"Creatures: {SummonedCreatureCount}/{MaxSummonedSlots}"
+        );
+
+        Debug.Log(
+            $"Used SC: {UsedSummonCapacity}/{TotalSummonCapacity} | " +
+            $"Available SC: {AvailableSummonCapacity}"
+        );
+
         for (int i = 0; i < MaxSummonedSlots; i++)
         {
             CreatureItem creature = summonedItems[i];
@@ -474,21 +603,29 @@ public class SummonedCreatureManager : MonoBehaviour
                 continue;
             }
 
-            CreatureIdentity identity = summonedObject != null ? summonedObject.GetComponent<CreatureIdentity>() : null;
+            CreatureIdentity identity = summonedObject != null
+                ? summonedObject.GetComponent<CreatureIdentity>()
+                : null;
 
-            int currentHp = GetSummonedCurrentHp(i);
-
-            string speciesName = identity != null ? identity.Species.ToString() : "Unknown";
+            string speciesName = identity != null
+                ? identity.Species.ToString()
+                : "Unknown";
 
             Debug.Log(
                 $"Summoned Slot {i}: {speciesName} | " +
-                $"HP: {currentHp} | " +
+                $"HP: {GetSummonedCurrentHp(i)}/{GetSummonedMaxHp(i)} | " +
+                $"SC Cost: {GetSummonedCost(i)} | " +
                 $"Active: {summonedObject != null}"
             );
         }
 
         Debug.Log("========================================");
     }
+
+    // =========================================================
+    // CLEANUP
+    // =========================================================
+
     private void OnDestroy()
     {
         for (int i = 0; i < MaxSummonedSlots; i++)
@@ -496,7 +633,8 @@ public class SummonedCreatureManager : MonoBehaviour
             if (summonedObjects[i] == null)
                 continue;
 
-            EnemyHealthAndStability health = summonedObjects[i].GetComponent<EnemyHealthAndStability>();
+            EnemyHealthAndStability health =
+                summonedObjects[i].GetComponent<EnemyHealthAndStability>();
 
             if (health != null)
             {

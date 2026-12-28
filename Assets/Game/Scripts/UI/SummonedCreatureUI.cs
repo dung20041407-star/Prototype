@@ -2,7 +2,7 @@
 
 public class SummonedCreatureUI : MonoBehaviour
 {
-    private const int SlotCount = 5;
+    private const int SlotCount = SummonedCreatureManager.MaxSummonedSlots;
 
     [Header("References")]
     [SerializeField] private SummonedCreatureManager summonedCreatureManager;
@@ -87,10 +87,11 @@ public class SummonedCreatureUI : MonoBehaviour
                 continue;
             }
 
-            int currentHp =
-                summonedCreatureManager.GetSummonedCurrentHp(i);
+            int currentHp = summonedCreatureManager.GetSummonedCurrentHp(i);
 
-            slots[i].SetCreature(creature, currentHp);
+            int maxHp = summonedCreatureManager.GetSummonedMaxHp(i);
+
+            slots[i].SetCreature(creature, currentHp, maxHp);
         }
     }
 

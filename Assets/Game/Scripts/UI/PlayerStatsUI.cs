@@ -18,9 +18,9 @@ public class PlayerStatsUI : MonoBehaviour
     }
     private void UpdateStats()
     {
-        HP.text = $"HP: {playerStats.CurrentHp}";
-        damage.text = $"ATK: {playerStats.HpDamage}";
-        defense.text = $"DEF: {playerStats.Defense}";
-        summonCapacity.text = $"SC: {playerStats.SummonCapacity}";
+        HP.text = $"{playerStats.CurrentHp}";
+        damage.text = $"{playerStats.HpDamage}";
+        defense.text = $"{playerStats.Defense}";
+        summonCapacity.text = $"{playerStats.SummonCapacity}";
     }
 }

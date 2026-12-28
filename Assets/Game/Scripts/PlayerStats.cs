@@ -16,7 +16,7 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
     private int baseDefense = 10;
     private float baseAttackSpeed = 1f;
     private float baseMoveSpeed = 1f;
-    private int summonCapacity = 0;
+    private int summonCapacity = 1;
 
     private int maxHp;
     private int hpDamage;
@@ -231,7 +231,7 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
         baseDefense = data.baseDefense;
         baseAttackSpeed = data.baseAttackSpeed;
         baseMoveSpeed = data.baseMoveSpeed;
-        summonCapacity = data.summonCapacity;
+        summonCapacity = Mathf.Max(1, data.summonCapacity);
     }
 
     public void RestoreHpRatio(float hpRatio)
