@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de369604c0f10d2439f35b5c2173a900, type: 3}
+  m_Name: Basic Slime Core Greaves
+  m_EditorClassIdentifier: 
+  _ID: 324
+  _itemName: Basic Slime Core Greaves
+  _icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  _description: Restores 0.1% of base HP per second.
+  _cost:
+    chitinCost: 500
+    softTissueCost: 500
+    proteinFiberCost: 500
+    hemolymphCost: 500
+  tier: 1
+  type: 3
+  effects:
+  - {fileID: 11400000, guid: 445834ac122147388e4c0fa0a9f59c09, type: 2}
+  upgradeFrom: {fileID: 11400000, guid: 0d7c3788ca256fb448a85867cd3a81bd, type: 2}
+  upgradeMaterial: {fileID: 11400000, guid: 809d26f696365ea4aa0c6e097d344c1a, type: 2}
+  maxDurability: 5000
+  HpPercent: 60
+  DamagePercent: 0
+  StabilityDamagePercent: 0
+  DefensePercent: 48
+  AttackSpeedPercent: 0
+  MoveSpeedPercent: 0

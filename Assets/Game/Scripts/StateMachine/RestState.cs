@@ -17,6 +17,7 @@ public class RestState : IState
     {
         if (movement.IsMoving)
         {
+            movement.RestPanelUI.CloseCreatureInventory();
             movement.RestPanelUI.Close();
             movement.LevelUpPanelUI.Close();
             movement.EquipmentButtonUI.Close();

@@ -9,6 +9,31 @@ public class InventorySlotUI : MonoBehaviour
     [SerializeField] private TMP_Text amountText;
     [SerializeField] private TMP_Text durabilityText;
     [SerializeField] private GameObject equipIcon;
+    [SerializeField] private GameObject durabilityBar;
+    [SerializeField] private Image durabilityFill;
+
+    private bool showDurabilityBar;
+
+    public void ConfigureBackpackSlot()
+    {
+        showDurabilityBar = true;
+        durabilityText.gameObject.SetActive(false);
+    }
+
+    private void UpdateDurabilityBar(EquipmentItem equipment)
+    {
+        if (!showDurabilityBar) return;
+
+        durabilityBar.SetActive(equipment != null);
+        if (equipment == null) return;
+
+        int max = equipment.data.maxDurability;
+        float ratio = max > 0 ? Mathf.Clamp01((float)equipment.durability / max) : 0f;
+        durabilityFill.fillAmount = ratio;
+        durabilityFill.color = ratio < 0.25f ? Color.red
+            : ratio <= 0.5f ? Color.yellow
+            : Color.green;
+    }
 
     public event Action<int> OnSlotClicked;
 
@@ -33,13 +58,15 @@ public class InventorySlotUI : MonoBehaviour
         }
 
         icon.enabled = true;
+        UpdateDurabilityBar(item as EquipmentItem);
 
         if (item is EquipmentItem equipment)
         {
             equipIcon.SetActive(equipment.isEquipped);
             icon.sprite = equipment.data._icon;
             amountText.text = "";
-            durabilityText.text = equipment.durability.ToString();
+            if (!showDurabilityBar)
+                durabilityText.text = equipment.durability.ToString();
         }
         else if (item is AdvancedMaterialItem material)
         {
@@ -66,6 +93,7 @@ public class InventorySlotUI : MonoBehaviour
 
     public void Clear()
     {
+        UpdateDurabilityBar(null);
         icon.sprite = null;
         icon.enabled = false;
 

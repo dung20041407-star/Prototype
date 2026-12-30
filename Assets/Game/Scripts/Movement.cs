@@ -420,7 +420,8 @@ public class Movement : MonoBehaviour
             restPanelUI.IsPanelOpen ||
             levelUpPanelUI.IsPanelOpen ||
             equipmentButtonUI.IsPanelOpen ||
-            advancedMaterialButtonUI.IsPanelOpen;
+            advancedMaterialButtonUI.IsPanelOpen ||
+            restPanelUI.IsCreatureInventoryOpen;
 
         if (shouldRest && !IsResting)
             ToRest();

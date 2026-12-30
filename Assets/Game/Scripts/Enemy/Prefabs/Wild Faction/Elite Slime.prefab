@@ -217,8 +217,8 @@ MonoBehaviour:
     minAmount: 30
     maxAmount: 50
   advancedDrops:
-  - materialData: {fileID: 11400000, guid: cf911d03d78f70543becc4cf2de8cff2, type: 2}
-    dropChance: 0.5
+  - materialData: {fileID: 11400000, guid: 809d26f696365ea4aa0c6e097d344c1a, type: 2}
+    dropChance: 0.2
     minAmount: 1
     maxAmount: 1
   dropPoint: {fileID: 1976738130939631794}

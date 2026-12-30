@@ -102,6 +102,30 @@ public class EquipmentManager : MonoBehaviour
         SaveSystem.Instance.SaveEquipmentManager();
     }
 
+    public bool ApplyDurabilityLoss(int amount)
+    {
+        if (amount <= 0) return false;
+
+        EquipmentItem selected = null;
+        int eligible = 0;
+        foreach (var slot in slots)
+        {
+            var item = slot.equippedItem;
+            if (item == null || item.durability <= 0) continue;
+
+            // Reservoir sampling gives each usable item equal odds without a temporary list.
+            eligible++;
+            if (UnityEngine.Random.Range(0, eligible) == 0)
+                selected = item;
+        }
+
+        if (selected == null) return false;
+
+        selected.durability = Mathf.Max(0, selected.durability - amount);
+        backpackInventory.NotifyInventoryChanged();
+        return true;
+    }
+
     public List<EquipmentItem> GetEquippedItems()
     {
         List<EquipmentItem> equippedItems = new List<EquipmentItem>();

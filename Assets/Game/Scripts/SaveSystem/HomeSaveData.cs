@@ -4,15 +4,41 @@ using System.Collections.Generic;
 [Serializable]
 public class HomeSaveData
 {
+    public int durabilityVersion;
     public PlayerSaveData playerSaveData;
     public BasicMaterialSaveData basicMaterialSaveData;
     public BackpackSaveData backpackSaveData;
+    public List<StoredCreatureData> storedCreatures;
     public EquipmentManagerSaveData equipmentManagerSaveData;
     public AdvancedMaterialInventorySaveData advancedMaterialInventorySaveData;
     public EquipmentInventorySaveData equipmentInventorySaveData;
     public RepairStorageSaveData repairStorageSaveData;
     public HealingPotionStorageSaveData healingPotionStorageSaveData;
     public DisassemblerSaveData disassemblerSaveData;
+
+    public bool MigrateDurability()
+    {
+        if (durabilityVersion >= 1) return false;
+
+        // Equipped items are references to backpack slots, not additional copies.
+        if (backpackSaveData?.items != null)
+            foreach (var item in backpackSaveData.items)
+                if (item != null && item.itemType == BackpackItemType.Equipment)
+                    item.durability *= 10;
+
+        if (equipmentInventorySaveData?.items != null)
+            foreach (var item in equipmentInventorySaveData.items)
+                if (item != null) item.durability *= 10;
+
+        if (repairStorageSaveData != null && repairStorageSaveData.id >= 0)
+            repairStorageSaveData.durability *= 10;
+        if (disassemblerSaveData != null && disassemblerSaveData.id >= 0 &&
+            disassemblerSaveData.itemType == BackpackItemType.Equipment)
+            disassemblerSaveData.durability *= 10;
+
+        durabilityVersion = 1;
+        return true;
+    }
 }
 
 [Serializable]
@@ -43,6 +69,13 @@ public class BasicMaterialSaveData
     public int softTissue;
     public int hemolymph;
 }
+[Serializable]
+public class StoredCreatureData
+{
+    public int id;
+    public int currentHp;
+}
+
 [Serializable]
 public class BackpackSaveData
 {

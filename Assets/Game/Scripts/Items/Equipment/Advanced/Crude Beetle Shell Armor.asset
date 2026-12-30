@@ -25,7 +25,7 @@ MonoBehaviour:
   type: 2
   effects:
   - {fileID: 11400000, guid: a32e39dc6748e9b48b81b0d20bc7b5ba, type: 2}
-  maxDurability: 200
+  maxDurability: 2000
   HpPercent: 50
   DamagePercent: 0
   StabilityDamagePercent: 0

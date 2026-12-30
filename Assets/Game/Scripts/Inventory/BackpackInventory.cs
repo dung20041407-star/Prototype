@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class BackpackInventory : MonoBehaviour
 {
@@ -10,22 +9,10 @@ public class BackpackInventory : MonoBehaviour
     [Header("Test")]
     [SerializeField] private CreatureSO testCreature;
     [SerializeField] private AdvancedMaterialSO testMaterial;
-    [SerializeField] private int slotIndex;
 
     [SerializeField] public int maxSlot = 10;
 
     public event Action OnInventoryChanged;
-
-    private void Update()
-    {
-        if (Keyboard.current == null)
-            return;
-
-        if (Keyboard.current.backspaceKey.wasPressedThisFrame)
-        {
-            DecreaseDurability(slotIndex, 10);
-        }
-    }
 
     public void CreateEquipment(EquipmentSO data)
     {
@@ -276,10 +263,7 @@ public class BackpackInventory : MonoBehaviour
 
         OnInventoryChanged?.Invoke();
 
-        SaveSystem.Instance.SaveBackpack();
-
-        // Equipment indices may have shifted after removing the Creature.
-        SaveSystem.Instance.SaveEquipmentManager();
+        SaveSystem.Instance.SaveBackpack(equipmentIndicesChanged: true);
 
         return true;
     }
@@ -314,29 +298,6 @@ public class BackpackInventory : MonoBehaviour
         return false;
     }
 
-    public void DecreaseDurability(int slotIndex, int amount)
-    {
-        if (slotIndex < 0 || slotIndex >= items.Count)
-            return;
-
-        if (items[slotIndex] is EquipmentItem equipment)
-        {
-            equipment.durability -= amount;
-
-            if (equipment.durability < 0)
-                equipment.durability = 0;
-
-            OnInventoryChanged?.Invoke();
-
-            Debug.Log(
-                $"Decreased {equipment.data.name} durability. " +
-                $"Current: {equipment.durability}"
-            );
-        }
-
-        SaveSystem.Instance.SaveBackpack();
-    }
-
     public InventoryItem GetItem(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= items.Count)
@@ -348,6 +309,31 @@ public class BackpackInventory : MonoBehaviour
     public IReadOnlyList<InventoryItem> GetItems()
     {
         return items;
+    }
+
+    public bool CanUpgrade(EquipmentItem equipment)
+    {
+        return equipment != null && equipment.data != null && !equipment.isEquipped &&
+               equipment.data.tier == EquipmentTier.Basic && equipment.data.maxDurability > 0 &&
+               equipment.durability == equipment.data.maxDurability && items.Contains(equipment);
+    }
+
+    public bool TryUpgrade(EquipmentItem equipment, AdvancedMaterialItem material)
+    {
+        if (SaveSystem.Instance == null || !CanUpgrade(equipment) || material == null || material.amount < 1 ||
+            !items.Contains(material)) return false;
+
+        var result = SaveSystem.Instance.FindUpgrade(equipment.data, material.data);
+        if (result == null) return false;
+
+        // Replace the exact input in place. Even a full bag has room for its result.
+        items[items.IndexOf(equipment)] = new EquipmentItem(result);
+        if (--material.amount == 0)
+            items.Remove(material);
+
+        SaveSystem.Instance.SaveBackpack(equipmentIndicesChanged: true);
+        OnInventoryChanged?.Invoke();
+        return true;
     }
 
     public bool IsFull()

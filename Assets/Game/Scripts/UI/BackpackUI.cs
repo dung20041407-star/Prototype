@@ -8,7 +8,9 @@ public enum BackpackMode
     TransferToHealingPotion,
     TransferToDisassembler,
     TransferToRepair,
-    None
+    None,
+    TransferToCreature,
+    UpgradeEquipment
 }
 
 public class BackpackUI : MonoBehaviour
@@ -24,6 +26,7 @@ public class BackpackUI : MonoBehaviour
     [SerializeField] private InventoryManager inventoryManager;
     [SerializeField] private EquipmentInventory equipmentInventory;
     [SerializeField] private AdvancedMaterialInventory advancedMaterialInventory;
+    [SerializeField] private CreatureInventory creatureInventory;
     [SerializeField] private HealingPotionStorage healingPotionStorage;
     [SerializeField] private Disassembler disassembler;
     [SerializeField] private RepairStorage repairStorage;
@@ -31,25 +34,23 @@ public class BackpackUI : MonoBehaviour
     [Header("Creature")]
     [SerializeField] private SummonedCreatureManager summonedCreatureManager;
 
+    [SerializeField] private EquipmentUpgradeUI upgradePanel;
     private BackpackMode currentMode;
 
     public void SetMode(BackpackMode mode)
     {
         currentMode = mode;
+        if (isActiveAndEnabled) Refresh();
     }
 
     private void Awake()
     {
         CreateSlots();
-    }
-
-    private void Start()
-    {
         backpackInventory.OnInventoryChanged += Refresh;
         equipmentManager.OnEquipmentChanged += Refresh;
-
-        Refresh();
     }
+
+    private void OnEnable() => Refresh();
 
     private void OnDestroy()
     {
@@ -68,6 +69,8 @@ public class BackpackUI : MonoBehaviour
         for (int i = 0; i < slots.Length; i++)
         {
             InventoryItem item = backpackInventory.GetItem(i);
+            if (currentMode == BackpackMode.UpgradeEquipment)
+                item = upgradePanel.BackpackDisplay(item);
 
             if (item == null)
                 slots[i].Clear();
@@ -90,6 +93,7 @@ public class BackpackUI : MonoBehaviour
         for (int i = 0; i < slotCount; i++)
         {
             slots[i] = Instantiate(slotPrefab, slotParent);
+            slots[i].ConfigureBackpackSlot();
             slots[i].SetSlotIndex(i);
             slots[i].OnSlotClicked += OnSlotClicked;
         }
@@ -159,6 +163,10 @@ public class BackpackUI : MonoBehaviour
 
                 break;
 
+            case BackpackMode.TransferToCreature:
+                creatureInventory.Deposit(backpackInventory, slotIndex);
+                break;
+
             case BackpackMode.TransferToHealingPotion:
 
                 inventoryManager.TransferHealingPotionFromBackpackInventoryToHealingPotionStorage(
@@ -177,6 +185,10 @@ public class BackpackUI : MonoBehaviour
             case BackpackMode.TransferToRepair:
 
                 repairStorage.SetItem(slotIndex);
+                break;
+
+            case BackpackMode.UpgradeEquipment:
+                upgradePanel.Select(item);
                 break;
 
             case BackpackMode.None:

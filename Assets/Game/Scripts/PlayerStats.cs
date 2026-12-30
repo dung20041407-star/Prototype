@@ -25,6 +25,8 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
     private float attackSpeed;
     private float moveSpeed;
     private int currentHp;
+    private readonly SlimeCoreEffectSO.Regeneration slimeRegen = new();
+    private float slimeHpPercent;
 
     public int BaseHp => baseHp;
     public int BaseHpDamage => baseHpDamage;
@@ -70,6 +72,14 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
     {
         RefreshStats(equipmentManager.GetEquippedItems());
 
+        int recovered = slimeRegen.Tick(Time.deltaTime, baseHp, maxHp, currentHp, slimeHpPercent);
+        if (recovered > 0)
+        {
+            currentHp += recovered;
+            OnHPChanged?.Invoke();
+            SaveSystem.Instance.SavePlayerStats();
+        }
+
         if (Keyboard.current != null && Keyboard.current.commaKey.wasPressedThisFrame)
         {
             TakeDamage(damage, 0, null);
@@ -99,6 +109,7 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
 
     private void ResetStatsToBaseStats()
     {
+        slimeHpPercent = 0f;
         maxHp = baseHp;
         hpDamage = baseHpDamage;
         stabilityDamage = baseStabilityDamage;
@@ -124,12 +135,21 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
                 return;
         }
 
-        maxHp += Mathf.RoundToInt(baseHp * item.data.HpPercent / 100f);
-        hpDamage += Mathf.RoundToInt(baseHpDamage * item.data.DamagePercent / 100f);
-        stabilityDamage += Mathf.RoundToInt(baseStabilityDamage * item.data.StabilityDamagePercent / 100f);
-        defense += Mathf.RoundToInt(baseDefense * item.data.DefensePercent / 100f);
-        attackSpeed += baseAttackSpeed * item.data.AttackSpeedPercent / 100f;
-        moveSpeed += baseMoveSpeed * item.data.MoveSpeedPercent / 100f;
+        if (item.data.tier == EquipmentTier.Advanced && item.durability > 0 && item.data.effects != null)
+        {
+            foreach (var effect in item.data.effects)
+                if (effect is SlimeCoreEffectSO slime)
+                    slimeHpPercent += slime.baseHpPercentPerSecond;
+        }
+
+        // Scale only this item's bonuses, before rounding integer stats.
+        float effectiveness = item.durability > 0 ? 1f : 0.1f;
+        maxHp += Mathf.RoundToInt(baseHp * item.data.HpPercent * effectiveness / 100f);
+        hpDamage += Mathf.RoundToInt(baseHpDamage * item.data.DamagePercent * effectiveness / 100f);
+        stabilityDamage += Mathf.RoundToInt(baseStabilityDamage * item.data.StabilityDamagePercent * effectiveness / 100f);
+        defense += Mathf.RoundToInt(baseDefense * item.data.DefensePercent * effectiveness / 100f);
+        attackSpeed += baseAttackSpeed * item.data.AttackSpeedPercent * effectiveness / 100f;
+        moveSpeed += baseMoveSpeed * item.data.MoveSpeedPercent * effectiveness / 100f;
     }
 
     public void IncreaseMaxHp(int amount)
@@ -164,8 +184,18 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
         int finalDamage = Mathf.Max(1, damage - defense);
         currentHp = Mathf.Max(0, currentHp - finalDamage);
 
+        // This hit uses the old defense. Broken gear affects subsequent hits.
+        bool worn = attacker != null && attacker.Faction == Faction.Wild &&
+                    equipmentManager.ApplyDurabilityLoss(finalDamage / 10);
+        if (worn)
+        {
+            bool survived = currentHp > 0;
+            RefreshStats(equipmentManager.GetEquippedItems());
+            if (survived) currentHp = Mathf.Max(1, currentHp);
+        }
+
         OnHPChanged?.Invoke();
-        SaveSystem.Instance.SavePlayerStats();
+        SaveSystem.Instance.SavePlayerStats(saveDurability: worn);
 
         if (currentHp <= 0)
             Debug.Log("Player died!");

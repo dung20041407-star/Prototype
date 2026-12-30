@@ -2,31 +2,9 @@ using UnityEngine;
 
 public class EquipmentButtonUI : MonoBehaviour
 {
-    [SerializeField] private GameObject equipmentInventoryPanel;
-    [SerializeField] private GameObject backpackPanel;
+    [SerializeField] private BackpackRootUI backpackRoot;
 
-    [SerializeField] private AvatarButtonUI avatarButtonUI;
-    [SerializeField] private AdvancedMaterialButtonUI advancedMaterialButtonUI;
-
-    [SerializeField] private bool isPanelOpen;
-    public bool IsPanelOpen => isPanelOpen;
-
-    [SerializeField] private BackpackUI backpackUI;
-
-    [SerializeField] private CraftingPanelButtonUI craftingPanelButtonUI;
-
-    public void Close()
-    {
-        isPanelOpen = false;
-        backpackPanel.SetActive(false);
-        equipmentInventoryPanel.SetActive(false);
-    }
-    public void Open()
-    {
-        avatarButtonUI.Close();
-        isPanelOpen = true;
-        backpackUI.SetMode(BackpackMode.TransferToEquipment);
-        backpackPanel.SetActive(true);
-        equipmentInventoryPanel.SetActive(true);
-    }
+    public bool IsPanelOpen => gameObject.activeInHierarchy;
+    public void Open() => backpackRoot.Show(gameObject, BackpackMode.TransferToEquipment);
+    public void Close() => backpackRoot.ClosePanel(gameObject);
 }

@@ -24,7 +24,7 @@ MonoBehaviour:
   tier: 0
   type: 0
   effects: []
-  maxDurability: 200
+  maxDurability: 2000
   HpPercent: 0
   DamagePercent: 20
   StabilityDamagePercent: 30

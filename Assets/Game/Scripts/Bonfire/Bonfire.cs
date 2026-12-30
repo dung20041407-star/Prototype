@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class Bonfire : MonoBehaviour
 {
     private Movement movement;
     [SerializeField] private Animator animator;
+    [SerializeField] private Light2D fireLight;
 
     private float burnDuration = 60f;
 
@@ -17,6 +19,7 @@ public class Bonfire : MonoBehaviour
     {
         movement = FindFirstObjectByType<Movement>();
         isLit = false;
+        if (fireLight) fireLight.enabled = false;
     }
     private void Update()
     {
@@ -40,5 +43,7 @@ public class Bonfire : MonoBehaviour
         }
         wasResting = isResting;
         animator.SetBool(IsLit, isLit);
+        if (fireLight && fireLight.enabled != isLit)
+            fireLight.enabled = isLit;
     }
 }

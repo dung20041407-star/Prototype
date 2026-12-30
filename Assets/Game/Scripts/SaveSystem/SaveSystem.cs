@@ -13,6 +13,7 @@ public class SaveSystem : MonoBehaviour
     [SerializeField] private BackpackInventory backpackInventory;
     [SerializeField] private EquipmentManager equipmentManager;
     [SerializeField] private AdvancedMaterialInventory advancedMaterialInventory;
+    [SerializeField] private CreatureInventory creatureInventory;
     [SerializeField] private EquipmentInventory equipmentInventory;
     [SerializeField] private RepairStorage repairStorage;
     [SerializeField] private HealingPotionStorage healingPotionStorage;
@@ -36,6 +37,12 @@ public class SaveSystem : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         homeSavePath = Path.Combine(Application.persistentDataPath, "home_save.json");
+    }
+
+    private void OnEnable()
+    {
+        // Script reloads clear static fields without calling Awake again.
+        if (Instance == null && isLoaded) Instance = this;
     }
 
     private void Start()
@@ -67,7 +74,7 @@ public class SaveSystem : MonoBehaviour
         WriteSaveFile(data);
         Debug.Log("Save Basic Material");
     }
-    public void SavePlayerStats()
+    public void SavePlayerStats(bool saveDurability = false)
     {
         if (!isLoaded) return;
 
@@ -82,6 +89,8 @@ public class SaveSystem : MonoBehaviour
         data.playerSaveData.baseMoveSpeed = playerStats.BaseMoveSpeed;
         data.playerSaveData.summonCapacity = playerStats.SummonCapacity;
         data.playerSaveData.currentHpRatio = playerStats.CurrentHpRatio;
+        if (saveDurability)
+            data.backpackSaveData = SaveBackpackData();
 
         WriteSaveFile(data);
         Debug.Log("Save Player Stats");
@@ -132,7 +141,9 @@ public class SaveSystem : MonoBehaviour
         WriteSaveFile(data);
         Debug.Log("Save Experience");
     }
-    public void SaveBackpack()
+    public void SaveBackpack() => SaveBackpack(false);
+
+    public void SaveBackpack(bool equipmentIndicesChanged)
     {
         if (!isLoaded) return;
 
@@ -140,6 +151,18 @@ public class SaveSystem : MonoBehaviour
         HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
 
         data.backpackSaveData = SaveBackpackData();
+        if (equipmentIndicesChanged)
+            data.equipmentManagerSaveData = SaveEquipmentManagerData();
+
+        data.storedCreatures = new List<StoredCreatureData>();
+        foreach (var creature in creatureInventory.Items)
+        {
+            data.storedCreatures.Add(new StoredCreatureData
+            {
+                id = creature.data._ID,
+                currentHp = creature.currentHp
+            });
+        }
 
         WriteSaveFile(data);
 
@@ -237,6 +260,9 @@ public class SaveSystem : MonoBehaviour
         HomeSaveData data =
             JsonUtility.FromJson<HomeSaveData>(json);
 
+        if (data.MigrateDurability())
+            WriteSaveFile(data);
+
         // 1. Player base stats
         playerStats.LoadFromSave(data.playerSaveData);
 
@@ -253,6 +279,7 @@ public class SaveSystem : MonoBehaviour
         basicMaterialInventory.SetMaterialAmount(BasicMaterialType.Hemolymph,data.basicMaterialSaveData.hemolymph);
 
         // 4. Backpack
+        creatureInventory.Restore(data.storedCreatures, FindCreatureSO);
         LoadBackpack(data.backpackSaveData);
 
         // 5. Equipment
@@ -433,6 +460,20 @@ public class SaveSystem : MonoBehaviour
 
         return data;
     }
+    // Resolve recipes from the same catalogue used to reload equipment by ID.
+    public EquipmentSO FindUpgrade(EquipmentSO source, AdvancedMaterialSO material)
+    {
+        if (source == null || !source.Accepts(material)) return null;
+        foreach (var result in equipmentSOs)
+        {
+            if (result != null && result.tier == EquipmentTier.Advanced &&
+                result.type == source.type && result.upgradeFrom == source &&
+                result.upgradeMaterial == material && result.maxDurability > 0)
+                return result;
+        }
+        return null;
+    }
+
     private EquipmentSO FindEquipmentSO(int id)
     {
         foreach (EquipmentSO data in equipmentSOs)

@@ -5,72 +5,42 @@ public class CraftingPanelButtonUI : MonoBehaviour
     [SerializeField] private GameObject EquipmentCraftingPanel;
     [SerializeField] private GameObject EquipmentRepairingPanel;
     [SerializeField] private GameObject DisassemblerPanel;
-    [SerializeField] private GameObject backpackPanel;
-    [SerializeField] private BackpackUI backpackUI;
+    [SerializeField] private GameObject upgradePanel;
+    [SerializeField] private BackpackRootUI backpackRoot;
     [SerializeField] private CraftingSystem craftingSystem;
 
-    [SerializeField] private GameObject CraftingPanel;
-    [SerializeField] private AdvancedMaterialButtonUI advancedMaterialButtonUI;
-    [SerializeField] private EquipmentButtonUI equipmentButtonUI;
-    [SerializeField] private AvatarButtonUI avatarButtonUI;
+    public bool IsPanelOpen => gameObject.activeInHierarchy;
 
-    [SerializeField] private bool isPanelOpen;
-    public bool IsPanelOpen => isPanelOpen;
-    public void ToggleEquipmentCraftingButtonPanel()
+    public void Open() => ToggleEquipmentCraftingButtonPanel();
+    public void Close() => backpackRoot.ClosePanel(gameObject);
+
+    private void OnDisable()
     {
-        craftingSystem.ClearSelectedRecipe();
-        EquipmentCraftingPanel.SetActive(true);
-        EquipmentRepairingPanel.SetActive(false);
-        DisassemblerPanel.SetActive(false);
-        backpackPanel.SetActive(true);
-        backpackUI.SetMode(BackpackMode.None);
+        if (craftingSystem != null) craftingSystem.ClearSelectedRecipe();
     }
 
-    public void ToggleEquipmentRepairingPanel()
-    {
-        craftingSystem.ClearSelectedRecipe();
-        EquipmentRepairingPanel.SetActive(true);
-        EquipmentCraftingPanel.SetActive(false);
-        DisassemblerPanel.SetActive(false);
-        backpackPanel.SetActive(true);
-        backpackUI.SetMode(BackpackMode.TransferToRepair);
-    }
+    public void ToggleEquipmentCraftingButtonPanel() =>
+        ShowTab(EquipmentCraftingPanel, BackpackMode.None);
 
-    public void TogglePotionCraftingButtonPanel()
-    {
-        craftingSystem.ClearSelectedRecipe();
-        EquipmentCraftingPanel.SetActive(false);
-        EquipmentRepairingPanel.SetActive(false);
-        DisassemblerPanel.SetActive(false);
-        backpackPanel.SetActive(true);
-        backpackUI.SetMode(BackpackMode.TransferToHealingPotion);
-    }
+    public void ToggleEquipmentRepairingPanel() =>
+        ShowTab(EquipmentRepairingPanel, BackpackMode.TransferToRepair);
 
-    public void ToggleDisassemblerPanel()
-    {
-        craftingSystem.ClearSelectedRecipe();
-        EquipmentCraftingPanel.SetActive(false);
-        EquipmentRepairingPanel.SetActive(false);
-        DisassemblerPanel.SetActive(true);
-        backpackPanel.SetActive(true);
-        backpackUI.SetMode(BackpackMode.TransferToDisassembler);
-    }
+    public void TogglePotionCraftingButtonPanel() =>
+        ShowTab(null, BackpackMode.TransferToHealingPotion);
 
-    public void Close()
+    public void ToggleDisassemblerPanel() =>
+        ShowTab(DisassemblerPanel, BackpackMode.TransferToDisassembler);
+
+    public void ToggleUpgradePanel() =>
+        ShowTab(upgradePanel, BackpackMode.UpgradeEquipment);
+
+    private void ShowTab(GameObject tab, BackpackMode mode)
     {
-        isPanelOpen = false;
         craftingSystem.ClearSelectedRecipe();
-        CraftingPanel.SetActive(false);
-        backpackPanel.SetActive(false);
-    }
-    public void Open()
-    {
-        backpackUI.SetMode(BackpackMode.None);
-        advancedMaterialButtonUI.Close();
-        equipmentButtonUI.Close();
-        avatarButtonUI.Close();
-        isPanelOpen = true;
-        CraftingPanel.SetActive(true);
-        ToggleEquipmentCraftingButtonPanel();
+        EquipmentCraftingPanel.SetActive(tab == EquipmentCraftingPanel);
+        EquipmentRepairingPanel.SetActive(tab == EquipmentRepairingPanel);
+        DisassemblerPanel.SetActive(tab == DisassemblerPanel);
+        upgradePanel.SetActive(tab == upgradePanel);
+        backpackRoot.Show(gameObject, mode);
     }
 }
