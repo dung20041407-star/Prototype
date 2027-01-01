@@ -7,6 +7,7 @@ public sealed class DayNightLighting : MonoBehaviour
     [SerializeField, Tooltip("Use local device time during play. Disable to test with Hour.")]
     private bool useDeviceTime = true;
     [SerializeField, Range(0f, 24f)] private float hour = 12f;
+    [SerializeField, Range(0f, 1f)] private float nightIntensityScale = 0.6f;
     [SerializeField] private Color midnight = new Color(0.23f, 0.32f, 0.54f);
     [SerializeField] private Color twilight = new Color(1f, 0.76f, 0.59f);
     [SerializeField] private Light2D[] warmLights;
@@ -71,6 +72,8 @@ public sealed class DayNightLighting : MonoBehaviour
         sky.color = Color.Lerp(Color.Lerp(midnight, Color.white, daylight), twilight, warmth);
         sky.intensity = Mathf.Lerp(0.35f, 0.55f, morning / 6f)
                       + 0.35f * daylight + 0.1f * Mathf.InverseLerp(6f, 12f, morning);
+
+        sky.intensity *= Mathf.SmoothStep(nightIntensityScale, 1f, Mathf.InverseLerp(4f, 6f, morning));
 
         if (warmLights == null) return;
         foreach (Light2D lightSource in warmLights)

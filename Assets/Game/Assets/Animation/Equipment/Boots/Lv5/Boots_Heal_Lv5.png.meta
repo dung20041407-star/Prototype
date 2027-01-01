@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: b8855951e5a84fcebf35feb953e6aa2f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1278497948413475762
+    second: Boots_Heal_Lv5_0
+  - first:
+      213: 6649564607589245284
+    second: Boots_Heal_Lv5_1
+  - first:
+      213: -7327453312248398548
+    second: Boots_Heal_Lv5_2
+  - first:
+      213: 6000022784503392236
+    second: Boots_Heal_Lv5_3
+  - first:
+      213: -8770213949072842761
+    second: Boots_Heal_Lv5_4
+  - first:
+      213: -3440388027704827807
+    second: Boots_Heal_Lv5_5
+  - first:
+      213: 8884254161198020854
+    second: Boots_Heal_Lv5_6
+  - first:
+      213: -7689126431689685115
+    second: Boots_Heal_Lv5_7
+  - first:
+      213: -2067199814169819988
+    second: Boots_Heal_Lv5_8
+  - first:
+      213: 2109798807421038561
+    second: Boots_Heal_Lv5_9
+  - first:
+      213: -7039833763067717532
+    second: Boots_Heal_Lv5_10
+  - first:
+      213: -125195725924624752
+    second: Boots_Heal_Lv5_11
+  - first:
+      213: 5498810702326016153
+    second: Boots_Heal_Lv5_12
+  - first:
+      213: -1347694811037130264
+    second: Boots_Heal_Lv5_13
+  - first:
+      213: -8120865135362814763
+    second: Boots_Heal_Lv5_14
+  - first:
+      213: 453679771448033119
+    second: Boots_Heal_Lv5_15
+  - first:
+      213: 6721247007441364723
+    second: Boots_Heal_Lv5_16
+  - first:
+      213: -6826089444137164622
+    second: Boots_Heal_Lv5_17
+  - first:
+      213: 1687327004417215502
+    second: Boots_Heal_Lv5_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18216f8508294a358cce7cac783cfe02
+      internalID: -1278497948413475762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_1
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa116238bc604f75816b636971369b6b
+      internalID: 6649564607589245284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_2
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4205d0ab707746a8b8367347eff24a67
+      internalID: -7327453312248398548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac100568ed9483cb83601ee0f4e66ae
+      internalID: 6000022784503392236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_4
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0c5df6ae2642d380a75d10e1c80994
+      internalID: -8770213949072842761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_5
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50dc16b83a314b3b9d1b53cb6d352260
+      internalID: -3440388027704827807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98bfb5aaf2b45a4993d40d1b1b9258d
+      internalID: 8884254161198020854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_7
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd324260edc44a4b622e1e463d12746
+      internalID: -7689126431689685115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_8
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61322e52cb5842d4ac8defe1bf1e017d
+      internalID: -2067199814169819988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a250bcf3884a439c255772fb9d3d24
+      internalID: 2109798807421038561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_10
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10365654ab404c49be7a9ca451671f93
+      internalID: -7039833763067717532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_11
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92d04dafa3b42e39de67c7af89224fb
+      internalID: -125195725924624752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f443a78d4774858a666a1de97400854
+      internalID: 5498810702326016153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_13
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7133ae32fa7f48cb89f1c50c250f4677
+      internalID: -1347694811037130264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_14
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c28fae37b9144958bd8f0e831fd7be3
+      internalID: -8120865135362814763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0124061c7b9406da6e55f751d8df4a4
+      internalID: 453679771448033119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_16
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7361fdcb54f04b85ab00fef16958d2b2
+      internalID: 6721247007441364723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_17
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 827cf5b6bbf242eda0320b1f3713c824
+      internalID: -6826089444137164622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Heal_Lv5_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 291
+        height: 492
+      alignment: 9
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 402b8e4c272543778bdbd26f1eda4e7b
+      internalID: 1687327004417215502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 72bfc212ff3f441ab6a70a8425e0dec1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boots_Heal_Lv5_0: -1278497948413475762
+      Boots_Heal_Lv5_1: 6649564607589245284
+      Boots_Heal_Lv5_10: -7039833763067717532
+      Boots_Heal_Lv5_11: -125195725924624752
+      Boots_Heal_Lv5_12: 5498810702326016153
+      Boots_Heal_Lv5_13: -1347694811037130264
+      Boots_Heal_Lv5_14: -8120865135362814763
+      Boots_Heal_Lv5_15: 453679771448033119
+      Boots_Heal_Lv5_16: 6721247007441364723
+      Boots_Heal_Lv5_17: -6826089444137164622
+      Boots_Heal_Lv5_18: 1687327004417215502
+      Boots_Heal_Lv5_2: -7327453312248398548
+      Boots_Heal_Lv5_3: 6000022784503392236
+      Boots_Heal_Lv5_4: -8770213949072842761
+      Boots_Heal_Lv5_5: -3440388027704827807
+      Boots_Heal_Lv5_6: 8884254161198020854
+      Boots_Heal_Lv5_7: -7689126431689685115
+      Boots_Heal_Lv5_8: -2067199814169819988
+      Boots_Heal_Lv5_9: 2109798807421038561
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

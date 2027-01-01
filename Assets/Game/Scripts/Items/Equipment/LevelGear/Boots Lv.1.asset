@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7b7666067b4b67b1c5d4f3ecd12ce5, type: 3}
+  m_Name: Boots Lv.1
+  m_EditorClassIdentifier:
+  _ID: 10105
+  _itemName: Boots Lv.1
+  _icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  _description: Boots Lv.1
+  _cost:
+    chitinCost: 100
+    softTissueCost: 100
+    proteinFiberCost: 100
+    hemolymphCost: 100
+  type: 5
+  animationSet: {fileID: 11400000, guid: b8677f8f856c4f94923de3d55bca3e12, type: 2}
+  overlayTint: {r: 1, g: 1, b: 1, a: 1}
+  maxDurability: 2000
+  HpPercent: 0
+  DamagePercent: 0
+  StabilityDamagePercent: 0
+  DefensePercent: 60
+  AttackSpeedPercent: 0
+  MoveSpeedPercent: 10
+  level: 1
+  nextLevel: {fileID: 11400000, guid: 04cf85a51f824d939a79e50c6c6e0538, type: 2}

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de369604c0f10d2439f35b5c2173a900, type: 3}
+  m_Name: Crude Dragonfly Wing Necklace
+  m_EditorClassIdentifier: 
+  _ID: 309
+  _itemName: Crude Dragonfly Wing Necklace
+  _icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  _description: Enhanced with Dragonfly Wing.
+  _cost:
+    chitinCost: 100
+    softTissueCost: 100
+    proteinFiberCost: 100
+    hemolymphCost: 100
+  tier: 1
+  type: 4
+  effects: []
+  upgradeFrom: {fileID: 11400000, guid: 34bbdd3f7608e6e4d9d4976ebea8b703, type: 2}
+  upgradeMaterial: {fileID: 11400000, guid: fcccbb0082a076641885058b3c83947d, type: 2}
+  maxDurability: 2000
+  HpPercent: 0
+  DamagePercent: 0
+  StabilityDamagePercent: 0
+  DefensePercent: 60
+  AttackSpeedPercent: 20
+  MoveSpeedPercent: 0

@@ -16,7 +16,7 @@ public class BackpackInventory : MonoBehaviour
 
     public void CreateEquipment(EquipmentSO data)
     {
-        if (data == null)
+        if (data == null || IsFull())
             return;
 
         EquipmentItem newItem = new EquipmentItem(data);
@@ -76,6 +76,9 @@ public class BackpackInventory : MonoBehaviour
         if (item == null)
             return false;
 
+        if (item is EquipmentItem gear && (gear.isEquipped || items.Contains(gear) || (gear.IsLevelGear && !SaveSystem.Instance.UseLevelGear)))
+            return false;
+
         if (item is AdvancedMaterialItem newMaterial)
         {
             foreach (InventoryItem inventoryItem in items)
@@ -112,52 +115,66 @@ public class BackpackInventory : MonoBehaviour
         return true;
     }
 
-    public bool AddPotion(HealingPotionItem newPotion)
+    public bool AddPotion(HealingPotionItem newPotion, bool save = true)
     {
-        if (newPotion == null)
+        if (newPotion?.data == null || newPotion.amount <= 0 || newPotion.amount > 5)
             return false;
 
-        foreach (InventoryItem inventoryItem in items)
+        var stack = items.Find(item => item is HealingPotionItem potion &&
+            potion.data.RestoresMP == newPotion.data.RestoresMP) as HealingPotionItem;
+        if (stack != null)
         {
-            if (inventoryItem is HealingPotionItem potion)
-            {
-                if (potion.amount >= 5)
-                {
-                    Debug.Log("Healing Potion slot is full.");
-                    return false;
-                }
-
-                int canAdd = Mathf.Min(newPotion.amount, 5 - potion.amount);
-
-                potion.amount += canAdd;
-
-                Debug.Log(
-                    $"Added {canAdd} Healing Potion. Current: {potion.amount}"
-                );
-
-                OnInventoryChanged?.Invoke();
-                SaveSystem.Instance.SaveBackpack();
-
-                return true;
-            }
+            if (stack.amount + newPotion.amount > 5) return false;
+            stack.amount += newPotion.amount;
         }
-
-        if (newPotion.amount > 5)
-            newPotion.amount = 5;
-
-        if (IsFull())
+        else
         {
-            Debug.Log("Backpack is full.");
-            return false;
+            if (IsFull()) return false;
+            items.Add(newPotion);
         }
-
-        items.Add(newPotion);
-
-        Debug.Log($"Created Healing Potion stack x{newPotion.amount}");
 
         OnInventoryChanged?.Invoke();
-        SaveSystem.Instance.SaveBackpack();
+        if (save) SaveSystem.Instance.SaveBackpack();
+        return true;
+    }
 
+    // Commit both sides before notifying UI or writing the save.
+    internal bool TryExchangeEquipment(EquipmentSlot slot, EquipmentItem incoming)
+    {
+        EquipmentItem outgoing = slot.equippedItem;
+        if (incoming == null)
+        {
+            if (outgoing == null || IsFull()) return false;
+            items.Add(outgoing);
+        }
+        else
+        {
+            int index = items.IndexOf(incoming);
+            if (index < 0 || incoming.isEquipped || incoming.data == null ||
+                incoming.data.type != slot.type) return false;
+
+            if (outgoing == null) items.RemoveAt(index);
+            else items[index] = outgoing;
+        }
+
+        if (outgoing != null) outgoing.isEquipped = false;
+        slot.equippedItem = incoming;
+        if (incoming != null) incoming.isEquipped = true;
+        return true;
+    }
+
+    internal bool TakeEquipment(int index, out EquipmentItem item)
+    {
+        item = GetItem(index) as EquipmentItem;
+        if (item == null || item.isEquipped) return false;
+        items.RemoveAt(index);
+        return true;
+    }
+
+    internal bool ReturnEquipment(EquipmentItem item)
+    {
+        if (item == null || IsFull() || items.Contains(item) || item.isEquipped) return false;
+        items.Add(item);
         return true;
     }
 
@@ -173,7 +190,7 @@ public class BackpackInventory : MonoBehaviour
 
         if (item is EquipmentItem equipment)
         {
-            if (equipment.isEquipped)
+            if (equipment.isEquipped || equipment.IsLevelGear)
             {
                 Debug.Log("Cannot remove equipped equipment.");
                 return null;
@@ -186,7 +203,6 @@ public class BackpackInventory : MonoBehaviour
             Debug.Log($"Removed equipment: {equipment.data.name}");
 
             SaveSystem.Instance.SaveBackpack();
-            SaveSystem.Instance.SaveEquipmentManager();
 
             return equipment;
         }
@@ -201,12 +217,9 @@ public class BackpackInventory : MonoBehaviour
                 amount = 1
             };
 
-            bool itemRemoved = false;
-
             if (material.amount <= 0)
             {
                 items.RemoveAt(slotIndex);
-                itemRemoved = true;
 
                 Debug.Log($"Removed last {material.data.name}");
             }
@@ -220,9 +233,6 @@ public class BackpackInventory : MonoBehaviour
             OnInventoryChanged?.Invoke();
 
             SaveSystem.Instance.SaveBackpack();
-
-            if (itemRemoved)
-                SaveSystem.Instance.SaveEquipmentManager();
 
             return removedItem;
         }
@@ -263,12 +273,12 @@ public class BackpackInventory : MonoBehaviour
 
         OnInventoryChanged?.Invoke();
 
-        SaveSystem.Instance.SaveBackpack(equipmentIndicesChanged: true);
+        SaveSystem.Instance.SaveBackpack();
 
         return true;
     }
 
-    public bool RemovePotion(int slotIndex)
+    public bool RemovePotion(int slotIndex, bool save = true)
     {
         if (slotIndex < 0 || slotIndex >= items.Count)
             return false;
@@ -277,20 +287,14 @@ public class BackpackInventory : MonoBehaviour
         {
             potion.amount--;
 
-            bool itemRemoved = false;
-
             if (potion.amount <= 0)
             {
                 items.RemoveAt(slotIndex);
-                itemRemoved = true;
             }
 
             OnInventoryChanged?.Invoke();
 
-            SaveSystem.Instance.SaveBackpack();
-
-            if (itemRemoved)
-                SaveSystem.Instance.SaveEquipmentManager();
+            if (save) SaveSystem.Instance.SaveBackpack();
 
             return true;
         }
@@ -314,7 +318,7 @@ public class BackpackInventory : MonoBehaviour
     public bool CanUpgrade(EquipmentItem equipment)
     {
         return equipment != null && equipment.data != null && !equipment.isEquipped &&
-               equipment.data.tier == EquipmentTier.Basic && equipment.data.maxDurability > 0 &&
+               equipment.data is EquipmentSO recipe && recipe.tier == EquipmentTier.Basic && equipment.data.maxDurability > 0 &&
                equipment.durability == equipment.data.maxDurability && items.Contains(equipment);
     }
 
@@ -331,7 +335,7 @@ public class BackpackInventory : MonoBehaviour
         if (--material.amount == 0)
             items.Remove(material);
 
-        SaveSystem.Instance.SaveBackpack(equipmentIndicesChanged: true);
+        SaveSystem.Instance.SaveBackpack();
         OnInventoryChanged?.Invoke();
         return true;
     }
@@ -352,48 +356,10 @@ public class BackpackInventory : MonoBehaviour
         OnInventoryChanged?.Invoke();
     }
 
-    public bool UsePotion()
-    {
-        for (int i = 0; i < items.Count; i++)
-        {
-            if (items[i] is HealingPotionItem potion)
-            {
-                potion.amount--;
+    private int FindPotion(bool mp) => items.FindIndex(item =>
+        item is HealingPotionItem potion && potion.amount > 0 && potion.data.RestoresMP == mp);
 
-                bool itemRemoved = false;
+    public bool UsePotion(bool mp = false) => RemovePotion(FindPotion(mp));
 
-                if (potion.amount <= 0)
-                {
-                    items.RemoveAt(i);
-                    itemRemoved = true;
-                }
-
-                OnInventoryChanged?.Invoke();
-
-                SaveSystem.Instance.SaveBackpack();
-
-                if (itemRemoved)
-                    SaveSystem.Instance.SaveEquipmentManager();
-
-                Debug.Log("Used 1 Healing Potion.");
-
-                return true;
-            }
-        }
-
-        Debug.Log("No Healing Potion available.");
-
-        return false;
-    }
-
-    public bool HasPotion()
-    {
-        foreach (InventoryItem item in items)
-        {
-            if (item is HealingPotionItem potion && potion.amount > 0)
-                return true;
-        }
-
-        return false;
-    }
+    public bool HasPotion(bool mp = false) => FindPotion(mp) >= 0;
 }

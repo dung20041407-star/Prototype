@@ -1,0 +1,390 @@
+fileFormatVersion: 2
+guid: e7c1e9f7db5d47d7a9f10eba940d290c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6143803301111187716
+    second: Armor_Attack4_Lv4_0
+  - first:
+      213: 2468085841977459107
+    second: Armor_Attack4_Lv4_1
+  - first:
+      213: 6649342411593947986
+    second: Armor_Attack4_Lv4_2
+  - first:
+      213: 959043321762736526
+    second: Armor_Attack4_Lv4_3
+  - first:
+      213: -2862063057657512415
+    second: Armor_Attack4_Lv4_4
+  - first:
+      213: -6899256897917133155
+    second: Armor_Attack4_Lv4_5
+  - first:
+      213: 1676740392916838677
+    second: Armor_Attack4_Lv4_6
+  - first:
+      213: -2428732844357068118
+    second: Armor_Attack4_Lv4_7
+  - first:
+      213: 8019343483706554414
+    second: Armor_Attack4_Lv4_8
+  - first:
+      213: 2542674017688824510
+    second: Armor_Attack4_Lv4_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Armor_Attack4_Lv4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 225
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.17266187, y: 0.41333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223b21c962614eec832786e9ade0c79c
+      internalID: 6143803301111187716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Attack4_Lv4_1
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 225
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.17266187, y: 0.41333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc34ad5cfa97441984f663f52900c967
+      internalID: 2468085841977459107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Attack4_Lv4_2
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 225
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.17266187, y: 0.41333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 459481adfaef48e1a57a27838b2e8faa
+      internalID: 6649342411593947986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Attack4_Lv4_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 150
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.17266187, y: 0.41333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23dc2c357984423e802c1cf227574a9e
+      internalID: 959043321762736526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Attack4_Lv4_4
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 150
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.17266187, y: 0.41333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d3be6071cc94e289555ed764b9475d6
+      internalID: -2862063057657512415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Attack4_Lv4_5
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 150
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.17266187, y: 0.41333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 702db113e6604f67835d529ac4d62001
+      internalID: -6899256897917133155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Attack4_Lv4_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 75
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.17266187, y: 0.41333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf7768e039146df836b23b9d1cbb94d
+      internalID: 1676740392916838677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Attack4_Lv4_7
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 75
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.17266187, y: 0.41333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8933f7526524302a7301091f8620116
+      internalID: -2428732844357068118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Attack4_Lv4_8
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 75
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.17266187, y: 0.41333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e395e9d9a744df5bb87a964f7c97ef9
+      internalID: 8019343483706554414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Attack4_Lv4_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.17266187, y: 0.41333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3089ecc5a9244112b2f2e8c10d96a811
+      internalID: 2542674017688824510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5c8b9b0a5e3a4d11a87a8f5db6db257b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Armor_Attack4_Lv4_0: 6143803301111187716
+      Armor_Attack4_Lv4_1: 2468085841977459107
+      Armor_Attack4_Lv4_2: 6649342411593947986
+      Armor_Attack4_Lv4_3: 959043321762736526
+      Armor_Attack4_Lv4_4: -2862063057657512415
+      Armor_Attack4_Lv4_5: -6899256897917133155
+      Armor_Attack4_Lv4_6: 1676740392916838677
+      Armor_Attack4_Lv4_7: -2428732844357068118
+      Armor_Attack4_Lv4_8: 8019343483706554414
+      Armor_Attack4_Lv4_9: 2542674017688824510
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

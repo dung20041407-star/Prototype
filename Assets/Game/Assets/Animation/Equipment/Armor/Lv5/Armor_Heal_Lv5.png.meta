@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: fe43a89a3c2f40ca827d538618df07ee
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2575482707713035054
+    second: Armor_Heal_Lv5_0
+  - first:
+      213: 6505971445871307751
+    second: Armor_Heal_Lv5_1
+  - first:
+      213: 8162584403116431840
+    second: Armor_Heal_Lv5_2
+  - first:
+      213: -8553009131609760953
+    second: Armor_Heal_Lv5_3
+  - first:
+      213: -7043451294610224297
+    second: Armor_Heal_Lv5_4
+  - first:
+      213: -1132835515980176719
+    second: Armor_Heal_Lv5_5
+  - first:
+      213: -6102764531992791214
+    second: Armor_Heal_Lv5_6
+  - first:
+      213: 3910971474995462318
+    second: Armor_Heal_Lv5_7
+  - first:
+      213: 8597155756647899280
+    second: Armor_Heal_Lv5_8
+  - first:
+      213: 3912806212527099152
+    second: Armor_Heal_Lv5_9
+  - first:
+      213: 4127916686490456223
+    second: Armor_Heal_Lv5_10
+  - first:
+      213: -7186181192132138230
+    second: Armor_Heal_Lv5_11
+  - first:
+      213: -8700800748667007105
+    second: Armor_Heal_Lv5_12
+  - first:
+      213: -9060699693642235366
+    second: Armor_Heal_Lv5_13
+  - first:
+      213: 8450940829817839999
+    second: Armor_Heal_Lv5_14
+  - first:
+      213: -6535142208216573217
+    second: Armor_Heal_Lv5_15
+  - first:
+      213: -8844323122519765053
+    second: Armor_Heal_Lv5_16
+  - first:
+      213: -2573523070148336136
+    second: Armor_Heal_Lv5_17
+  - first:
+      213: 2443982701129715645
+    second: Armor_Heal_Lv5_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6508e2a62c3942229545325b6db255f1
+      internalID: -2575482707713035054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_1
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2cc4799f53542d0afda580d729c01e6
+      internalID: 6505971445871307751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_2
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3a5a1de08ba4263b0e6797ff475ce57
+      internalID: 8162584403116431840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13fcecc1f50a4fd9899876aec97bee8f
+      internalID: -8553009131609760953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_4
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a06d85747e49b89d68920375283c1f
+      internalID: -7043451294610224297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_5
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b07ff1bd354a21b602d72be1bcd40a
+      internalID: -1132835515980176719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53d7aaf34c7d4191bdb0d0a2d7a7743c
+      internalID: -6102764531992791214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_7
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a083e98e62d94525a7fea14d19bc0456
+      internalID: 3910971474995462318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_8
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733ed334a2f3430d96dc955db8b64019
+      internalID: 8597155756647899280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c806308b3784704bab8447d78d508c7
+      internalID: 3912806212527099152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_10
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 900109a9e6d94acdbf6756d40d68eaf3
+      internalID: 4127916686490456223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_11
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3accc5867a54dd38630fdfba0eeb73d
+      internalID: -7186181192132138230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7948415081449638b898f4fc7821594
+      internalID: -8700800748667007105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_13
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7518ec7231d440b295cd51a4181e9a2a
+      internalID: -9060699693642235366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_14
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9430b738ba24ca380fd801f4b30c1cd
+      internalID: 8450940829817839999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: accee284fb914df6b5f8c58c3d15b88e
+      internalID: -6535142208216573217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_16
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856b0b6a98d54ce79d1728dea0a20129
+      internalID: -8844323122519765053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_17
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207f431f9416461ebcc23c3cd495bb13
+      internalID: -2573523070148336136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Heal_Lv5_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 291
+        height: 492
+      alignment: 9
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5faa9e75dac4401b3729800304b3641
+      internalID: 2443982701129715645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a763dc317a0f4aed84e529f89e24e39d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Armor_Heal_Lv5_0: -2575482707713035054
+      Armor_Heal_Lv5_1: 6505971445871307751
+      Armor_Heal_Lv5_10: 4127916686490456223
+      Armor_Heal_Lv5_11: -7186181192132138230
+      Armor_Heal_Lv5_12: -8700800748667007105
+      Armor_Heal_Lv5_13: -9060699693642235366
+      Armor_Heal_Lv5_14: 8450940829817839999
+      Armor_Heal_Lv5_15: -6535142208216573217
+      Armor_Heal_Lv5_16: -8844323122519765053
+      Armor_Heal_Lv5_17: -2573523070148336136
+      Armor_Heal_Lv5_18: 2443982701129715645
+      Armor_Heal_Lv5_2: 8162584403116431840
+      Armor_Heal_Lv5_3: -8553009131609760953
+      Armor_Heal_Lv5_4: -7043451294610224297
+      Armor_Heal_Lv5_5: -1132835515980176719
+      Armor_Heal_Lv5_6: -6102764531992791214
+      Armor_Heal_Lv5_7: 3910971474995462318
+      Armor_Heal_Lv5_8: 8597155756647899280
+      Armor_Heal_Lv5_9: 3912806212527099152
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

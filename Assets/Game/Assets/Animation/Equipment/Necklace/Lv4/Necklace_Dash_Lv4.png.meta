@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 01cc1f17fb8e47a797db1010f66a0844
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1822836091682763471
+    second: Necklace_Dash_Lv4_0
+  - first:
+      213: -3438302834998359209
+    second: Necklace_Dash_Lv4_1
+  - first:
+      213: 3695501132290238753
+    second: Necklace_Dash_Lv4_2
+  - first:
+      213: -6322094733422204168
+    second: Necklace_Dash_Lv4_3
+  - first:
+      213: 1318998977881718907
+    second: Necklace_Dash_Lv4_4
+  - first:
+      213: 8379338133019951394
+    second: Necklace_Dash_Lv4_5
+  - first:
+      213: -1347940422390546850
+    second: Necklace_Dash_Lv4_6
+  - first:
+      213: -4447393111360808490
+    second: Necklace_Dash_Lv4_7
+  - first:
+      213: 7659367989242773406
+    second: Necklace_Dash_Lv4_8
+  - first:
+      213: 3264812042759639928
+    second: Necklace_Dash_Lv4_9
+  - first:
+      213: -6825473472884882584
+    second: Necklace_Dash_Lv4_10
+  - first:
+      213: -2067248269302904700
+    second: Necklace_Dash_Lv4_11
+  - first:
+      213: 2396568949147397777
+    second: Necklace_Dash_Lv4_12
+  - first:
+      213: 1531593199773726857
+    second: Necklace_Dash_Lv4_13
+  - first:
+      213: 3549802972439289754
+    second: Necklace_Dash_Lv4_14
+  - first:
+      213: 1243437506403569313
+    second: Necklace_Dash_Lv4_15
+  - first:
+      213: -5454383467161143539
+    second: Necklace_Dash_Lv4_16
+  - first:
+      213: 3194257964603820260
+    second: Necklace_Dash_Lv4_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 325
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7729a731e0f429e90bb8eed2367c3a4
+      internalID: 1822836091682763471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 325
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963372cebe73404d8ef499f9255fca75
+      internalID: -3438302834998359209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 325
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f4371a5634493ebbfd476cd660fa89
+      internalID: 3695501132290238753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed9ede3f7a940de99c73addb380ba50
+      internalID: -6322094733422204168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 260
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee515ad7b08c41b6a5e5d98b6677cf23
+      internalID: 1318998977881718907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 260
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff5f608fefed4bd885641f045e9ce8c0
+      internalID: 8379338133019951394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 195
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5b081e5bd7445ab9b110934be52e89
+      internalID: -1347940422390546850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_7
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 195
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09cde43249354bc0b0dc2ad8cf9c12b4
+      internalID: -4447393111360808490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 195
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8dbe90ef0c0481c98e3de070ece20bd
+      internalID: 7659367989242773406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 130
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 486142a8f6ab4c378dd2768e58c35ef0
+      internalID: 3264812042759639928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 130
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be090bf59d04347999ef935f00ecf93
+      internalID: -6825473472884882584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 130
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2bb8d049a4c45ed9698bfcec20fdbeb
+      internalID: -2067248269302904700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 65
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50166f4b69e64076a2570b9ca6009447
+      internalID: 2396568949147397777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 65
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d0a86c55134f48860a03ea19044df5
+      internalID: 1531593199773726857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 65
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434c7def3c704d75b3836356341cfa5c
+      internalID: 3549802972439289754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe38054c4a1e43ccaad713cf00957281
+      internalID: 1243437506403569313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_16
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0665982175494de38ed743a40fa66267
+      internalID: -5454383467161143539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Dash_Lv4_17
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 447934b8b4f6477f90622fdd6a62ca3b
+      internalID: 3194257964603820260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 603868892fe2476985ca584a850c5e3d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Necklace_Dash_Lv4_0: 1822836091682763471
+      Necklace_Dash_Lv4_1: -3438302834998359209
+      Necklace_Dash_Lv4_10: -6825473472884882584
+      Necklace_Dash_Lv4_11: -2067248269302904700
+      Necklace_Dash_Lv4_12: 2396568949147397777
+      Necklace_Dash_Lv4_13: 1531593199773726857
+      Necklace_Dash_Lv4_14: 3549802972439289754
+      Necklace_Dash_Lv4_15: 1243437506403569313
+      Necklace_Dash_Lv4_16: -5454383467161143539
+      Necklace_Dash_Lv4_17: 3194257964603820260
+      Necklace_Dash_Lv4_2: 3695501132290238753
+      Necklace_Dash_Lv4_3: -6322094733422204168
+      Necklace_Dash_Lv4_4: 1318998977881718907
+      Necklace_Dash_Lv4_5: 8379338133019951394
+      Necklace_Dash_Lv4_6: -1347940422390546850
+      Necklace_Dash_Lv4_7: -4447393111360808490
+      Necklace_Dash_Lv4_8: 7659367989242773406
+      Necklace_Dash_Lv4_9: 3264812042759639928
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

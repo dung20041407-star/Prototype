@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: ac10ec0d243f453586490c85e46f5528
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6648691202259843724
+    second: Armor_Knockback_0
+  - first:
+      213: -4037786613317547254
+    second: Armor_Knockback_1
+  - first:
+      213: -5025032341144931420
+    second: Armor_Knockback_2
+  - first:
+      213: 6917569468954331059
+    second: Armor_Knockback_3
+  - first:
+      213: -5601955021464198098
+    second: Armor_Knockback_4
+  - first:
+      213: 3696662002846666702
+    second: Armor_Knockback_5
+  - first:
+      213: -6174779334621322940
+    second: Armor_Knockback_6
+  - first:
+      213: -9058502963744140427
+    second: Armor_Knockback_7
+  - first:
+      213: 3133936017037936466
+    second: Armor_Knockback_8
+  - first:
+      213: 6503325209929746465
+    second: Armor_Knockback_9
+  - first:
+      213: -6319373979913673870
+    second: Armor_Knockback_10
+  - first:
+      213: 2368846955156360479
+    second: Armor_Knockback_11
+  - first:
+      213: 811954247914871072
+    second: Armor_Knockback_12
+  - first:
+      213: 5720443237082156892
+    second: Armor_Knockback_13
+  - first:
+      213: 8953975916686968304
+    second: Armor_Knockback_14
+  - first:
+      213: -3571922271185582132
+    second: Armor_Knockback_15
+  - first:
+      213: 9029236643680082512
+    second: Armor_Knockback_16
+  - first:
+      213: 2110400745902261746
+    second: Armor_Knockback_17
+  - first:
+      213: 6610510659813721062
+    second: Armor_Knockback_18
+  - first:
+      213: 1246600267134056576
+    second: Armor_Knockback_19
+  - first:
+      213: 2413948183223027924
+    second: Armor_Knockback_20
+  - first:
+      213: 6073665688496319472
+    second: Armor_Knockback_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Armor_Knockback_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a76f31c65e44c50000000000000000
+      internalID: 6648691202259843724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0b4162e776e6f7c0000000000000000
+      internalID: -4037786613317547254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_2
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a3f431a5bf734ab0000000000000000
+      internalID: -5025032341144931420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_3
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b74c1af7c4200060000000000000000
+      internalID: 6917569468954331059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2429e1a69bd142b0000000000000000
+      internalID: -5601955021464198098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_5
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf0c5e718e2d4330000000000000000
+      internalID: 3696662002846666702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_6
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 441297919e6ce4aa0000000000000000
+      internalID: -6174779334621322940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_7
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57315396c8bb94280000000000000000
+      internalID: -9058502963744140427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2574954043afd7b20000000000000000
+      internalID: 3133936017037936466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_9
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12884b482d3704a50000000000000000
+      internalID: 6503325209929746465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_10
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2732664c8d21d48a0000000000000000
+      internalID: -6319373979913673870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_11
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d4c5941c5dfd020000000000000000
+      internalID: 2368846955156360479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029d5d82614a44b00000000000000000
+      internalID: 811954247914871072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_13
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f4110e0d8136f40000000000000000
+      internalID: 5720443237082156892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_14
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f58781f7a9e24c70000000000000000
+      internalID: 8953975916686968304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_15
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc74da48e9bfd6ec0000000000000000
+      internalID: -3571922271185582132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05add7373ea4e4d70000000000000000
+      internalID: 9029236643680082512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_17
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f549390c46a94d10000000000000000
+      internalID: 2110400745902261746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_18
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3412ecb604dbb50000000000000000
+      internalID: 6610510659813721062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_19
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088be639650dc4110000000000000000
+      internalID: 1246600267134056576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8453f3511108120000000000000000
+      internalID: 2413948183223027924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Knockback_21
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 0
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb2d4793cef94450000000000000000
+      internalID: 6073665688496319472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d6d959f3333348b6bc3b2160e7a5dee9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Armor_Knockback_0: 6648691202259843724
+      Armor_Knockback_1: -4037786613317547254
+      Armor_Knockback_10: -6319373979913673870
+      Armor_Knockback_11: 2368846955156360479
+      Armor_Knockback_12: 811954247914871072
+      Armor_Knockback_13: 5720443237082156892
+      Armor_Knockback_14: 8953975916686968304
+      Armor_Knockback_15: -3571922271185582132
+      Armor_Knockback_16: 9029236643680082512
+      Armor_Knockback_17: 2110400745902261746
+      Armor_Knockback_18: 6610510659813721062
+      Armor_Knockback_19: 1246600267134056576
+      Armor_Knockback_2: -5025032341144931420
+      Armor_Knockback_20: 2413948183223027924
+      Armor_Knockback_21: 6073665688496319472
+      Armor_Knockback_3: 6917569468954331059
+      Armor_Knockback_4: -5601955021464198098
+      Armor_Knockback_5: 3696662002846666702
+      Armor_Knockback_6: -6174779334621322940
+      Armor_Knockback_7: -9058502963744140427
+      Armor_Knockback_8: 3133936017037936466
+      Armor_Knockback_9: 6503325209929746465
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

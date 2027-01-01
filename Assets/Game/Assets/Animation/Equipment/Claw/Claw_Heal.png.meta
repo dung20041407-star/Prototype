@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: 0032042d2ad34336a87e82f09a3f35e2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8523306404384536718
+    second: Claw_Heal_0
+  - first:
+      213: -1925980548437353350
+    second: Claw_Heal_1
+  - first:
+      213: 8955759639038095761
+    second: Claw_Heal_2
+  - first:
+      213: 3335912623135490003
+    second: Claw_Heal_3
+  - first:
+      213: 5857382151727677410
+    second: Claw_Heal_4
+  - first:
+      213: 4417194128225680971
+    second: Claw_Heal_5
+  - first:
+      213: 954893337326072045
+    second: Claw_Heal_6
+  - first:
+      213: 4559368794408855475
+    second: Claw_Heal_7
+  - first:
+      213: -3006058721961350097
+    second: Claw_Heal_8
+  - first:
+      213: 2616244516224311367
+    second: Claw_Heal_9
+  - first:
+      213: -842925019921780782
+    second: Claw_Heal_10
+  - first:
+      213: 4055930042215126804
+    second: Claw_Heal_11
+  - first:
+      213: -8769955451957040475
+    second: Claw_Heal_12
+  - first:
+      213: -6034150404812900953
+    second: Claw_Heal_13
+  - first:
+      213: -1132613690943034386
+    second: Claw_Heal_14
+  - first:
+      213: 5710618331748628281
+    second: Claw_Heal_15
+  - first:
+      213: -4301601240435159288
+    second: Claw_Heal_16
+  - first:
+      213: -6898333527545310651
+    second: Claw_Heal_17
+  - first:
+      213: 4312937241571904255
+    second: Claw_Heal_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Claw_Heal_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e88f621340ed84670000000000000000
+      internalID: 8523306404384536718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_1
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c541e35ea8545e0000000000000000
+      internalID: -1925980548437353350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_2
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19175aa21ff394c70000000000000000
+      internalID: 8955759639038095761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df7bb73bda8b4e20000000000000000
+      internalID: 3335912623135490003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_4
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eff073880a994150000000000000000
+      internalID: 5857382151727677410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_5
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e35d408a60d4d30000000000000000
+      internalID: 4417194128225680971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de035b95e66704d00000000000000000
+      internalID: 954893337326072045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_7
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b7adbe03c1264f30000000000000000
+      internalID: 4559368794408855475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_8
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c6787e4855846d0000000000000000
+      internalID: -3006058721961350097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7402d1ba684ce4420000000000000000
+      internalID: 2616244516224311367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_10
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dfe54f09245d44f0000000000000000
+      internalID: -842925019921780782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_11
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417511852ee894830000000000000000
+      internalID: 4055930042215126804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aaa91e4bfbda4680000000000000000
+      internalID: -8769955451957040475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_13
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a5f8d75d24624ca0000000000000000
+      internalID: -6034150404812900953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_14
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeba89359d52840f0000000000000000
+      internalID: -1132613690943034386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937f5b7dd11304f40000000000000000
+      internalID: 5710618331748628281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_16
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80f8b727674ad44c0000000000000000
+      internalID: -4301601240435159288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_17
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5429e74a4323440a0000000000000000
+      internalID: -6898333527545310651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Heal_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 291
+        height: 492
+      alignment: 9
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffa427ef191aadb30000000000000000
+      internalID: 4312937241571904255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f0ace75e1a76459fad138062e5cb3077
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Claw_Heal_0: 8523306404384536718
+      Claw_Heal_1: -1925980548437353350
+      Claw_Heal_10: -842925019921780782
+      Claw_Heal_11: 4055930042215126804
+      Claw_Heal_12: -8769955451957040475
+      Claw_Heal_13: -6034150404812900953
+      Claw_Heal_14: -1132613690943034386
+      Claw_Heal_15: 5710618331748628281
+      Claw_Heal_16: -4301601240435159288
+      Claw_Heal_17: -6898333527545310651
+      Claw_Heal_18: 4312937241571904255
+      Claw_Heal_2: 8955759639038095761
+      Claw_Heal_3: 3335912623135490003
+      Claw_Heal_4: 5857382151727677410
+      Claw_Heal_5: 4417194128225680971
+      Claw_Heal_6: 954893337326072045
+      Claw_Heal_7: 4559368794408855475
+      Claw_Heal_8: -3006058721961350097
+      Claw_Heal_9: 2616244516224311367
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

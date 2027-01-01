@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 9d98f7aca9f84b43be6c568bb61b201c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8338292666911621895
+    second: Armor_Dash_Lv5_0
+  - first:
+      213: 3620909702076548761
+    second: Armor_Dash_Lv5_1
+  - first:
+      213: -4013301613269564233
+    second: Armor_Dash_Lv5_2
+  - first:
+      213: 3767682199237439244
+    second: Armor_Dash_Lv5_3
+  - first:
+      213: -410323828022549535
+    second: Armor_Dash_Lv5_4
+  - first:
+      213: 670796323054120264
+    second: Armor_Dash_Lv5_5
+  - first:
+      213: -197899094776055490
+    second: Armor_Dash_Lv5_6
+  - first:
+      213: 1892792113639329608
+    second: Armor_Dash_Lv5_7
+  - first:
+      213: -51313594245290354
+    second: Armor_Dash_Lv5_8
+  - first:
+      213: 5424085007403207178
+    second: Armor_Dash_Lv5_9
+  - first:
+      213: 5065687542284342405
+    second: Armor_Dash_Lv5_10
+  - first:
+      213: 8234389151159738946
+    second: Armor_Dash_Lv5_11
+  - first:
+      213: 4127198620911857781
+    second: Armor_Dash_Lv5_12
+  - first:
+      213: 7948404530733904782
+    second: Armor_Dash_Lv5_13
+  - first:
+      213: 4921307534814397582
+    second: Armor_Dash_Lv5_14
+  - first:
+      213: 523172983287084638
+    second: Armor_Dash_Lv5_15
+  - first:
+      213: -3222958685623191121
+    second: Armor_Dash_Lv5_16
+  - first:
+      213: -3448480120314314720
+    second: Armor_Dash_Lv5_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 325
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e685bfa70284b6193e2bc14f37e9160
+      internalID: -8338292666911621895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 325
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a450f8b7c06f479ca23a242d88c302d7
+      internalID: 3620909702076548761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 325
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8ff8ce7b2fd4655b1787cb63eb7de99
+      internalID: -4013301613269564233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be127fdc2874a08b8d7cd1b0d69755b
+      internalID: 3767682199237439244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 260
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f0bb797d35470aa079ad9248f1c9ea
+      internalID: -410323828022549535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 260
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8824bdf0550e411d9f6d151c6e92ccf1
+      internalID: 670796323054120264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 195
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef0d5af4cd748fbb76eecfe85ea701d
+      internalID: -197899094776055490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_7
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 195
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 809e095d0c0d4aed92e1c5a59b802e16
+      internalID: 1892792113639329608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 195
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a23e55f0eaae49c78f3b9a12659920d1
+      internalID: -51313594245290354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 130
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d33ee0837244137a7c15b89f0a12f1c
+      internalID: 5424085007403207178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 130
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7172cf13b57a4872a6208ed0589ec106
+      internalID: 5065687542284342405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 130
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5566080cb18049dcb3d27255f01cf8fc
+      internalID: 8234389151159738946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 65
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57388fb05e404168af9559010482d768
+      internalID: 4127198620911857781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 65
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0709eb2aad04a61829d651a42cb6b93
+      internalID: 7948404530733904782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 65
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e3e9d91249441d8f404fabc4ca0fb3
+      internalID: 4921307534814397582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50e57157c5f4fc9b08a76bf0e2f0828
+      internalID: 523172983287084638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_16
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9711a391df64e0ab602f91f6f2ec93c
+      internalID: -3222958685623191121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armor_Dash_Lv5_17
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53e34446605b45c788c4ea05c9b4af5b
+      internalID: -3448480120314314720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b1973d4bfb024c21a5c9ce50fd741b39
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Armor_Dash_Lv5_0: -8338292666911621895
+      Armor_Dash_Lv5_1: 3620909702076548761
+      Armor_Dash_Lv5_10: 5065687542284342405
+      Armor_Dash_Lv5_11: 8234389151159738946
+      Armor_Dash_Lv5_12: 4127198620911857781
+      Armor_Dash_Lv5_13: 7948404530733904782
+      Armor_Dash_Lv5_14: 4921307534814397582
+      Armor_Dash_Lv5_15: 523172983287084638
+      Armor_Dash_Lv5_16: -3222958685623191121
+      Armor_Dash_Lv5_17: -3448480120314314720
+      Armor_Dash_Lv5_2: -4013301613269564233
+      Armor_Dash_Lv5_3: 3767682199237439244
+      Armor_Dash_Lv5_4: -410323828022549535
+      Armor_Dash_Lv5_5: 670796323054120264
+      Armor_Dash_Lv5_6: -197899094776055490
+      Armor_Dash_Lv5_7: 1892792113639329608
+      Armor_Dash_Lv5_8: -51313594245290354
+      Armor_Dash_Lv5_9: 5424085007403207178
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

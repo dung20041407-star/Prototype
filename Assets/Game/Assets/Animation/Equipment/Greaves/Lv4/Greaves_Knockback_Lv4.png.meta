@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: 180cd3afff904548b0b0fae29605c981
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 597489012932100621
+    second: Greaves_Knockback_Lv4_0
+  - first:
+      213: -2419837301576151962
+    second: Greaves_Knockback_Lv4_1
+  - first:
+      213: 2684918367821630540
+    second: Greaves_Knockback_Lv4_2
+  - first:
+      213: 4251366967714398803
+    second: Greaves_Knockback_Lv4_3
+  - first:
+      213: -7259634140219505762
+    second: Greaves_Knockback_Lv4_4
+  - first:
+      213: -5598139198328462275
+    second: Greaves_Knockback_Lv4_5
+  - first:
+      213: -629057666131392914
+    second: Greaves_Knockback_Lv4_6
+  - first:
+      213: 6074378481151348213
+    second: Greaves_Knockback_Lv4_7
+  - first:
+      213: 7049488159201182807
+    second: Greaves_Knockback_Lv4_8
+  - first:
+      213: -1277138612807608787
+    second: Greaves_Knockback_Lv4_9
+  - first:
+      213: 1966085877696136883
+    second: Greaves_Knockback_Lv4_10
+  - first:
+      213: 6010790836766263459
+    second: Greaves_Knockback_Lv4_11
+  - first:
+      213: 2901410199420544889
+    second: Greaves_Knockback_Lv4_12
+  - first:
+      213: 2202680096885131783
+    second: Greaves_Knockback_Lv4_13
+  - first:
+      213: -1707859954470284686
+    second: Greaves_Knockback_Lv4_14
+  - first:
+      213: -6970360851966375598
+    second: Greaves_Knockback_Lv4_15
+  - first:
+      213: 5425451223935188591
+    second: Greaves_Knockback_Lv4_16
+  - first:
+      213: 9143909360349036672
+    second: Greaves_Knockback_Lv4_17
+  - first:
+      213: 4690847185446781642
+    second: Greaves_Knockback_Lv4_18
+  - first:
+      213: 1605264254912892294
+    second: Greaves_Knockback_Lv4_19
+  - first:
+      213: 4120980959625564038
+    second: Greaves_Knockback_Lv4_20
+  - first:
+      213: 1891546748766805457
+    second: Greaves_Knockback_Lv4_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b07d693b44bf41e1b7f8aed07a9304a4
+      internalID: 597489012932100621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d764fe659e9a4d1e97cd78bd93429998
+      internalID: -2419837301576151962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_2
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e215adda774a83b8cc606b554aa3e2
+      internalID: 2684918367821630540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_3
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4fa764014247a0b703b749605aa7aa
+      internalID: 4251366967714398803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efea473f29aa414ba7dd3009496d86c0
+      internalID: -7259634140219505762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_5
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d19b59ee0b14a0488f791f561a24b0a
+      internalID: -5598139198328462275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_6
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4455a3167ce4258a65d26183f53959c
+      internalID: -629057666131392914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_7
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a0cc0f2bf0e47298d9f54abc538cdc3
+      internalID: 6074378481151348213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ad47c77a814745a1b2e4f37d6e1025
+      internalID: 7049488159201182807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_9
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e08479878533437099ca72df4b78e072
+      internalID: -1277138612807608787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_10
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11596fe7c454fc68be072809191a089
+      internalID: 1966085877696136883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_11
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91bbe6b90fbc4cd9b3e9ee0eb8cb182d
+      internalID: 6010790836766263459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82cbe68a3456475ebb63e4093f823ad7
+      internalID: 2901410199420544889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_13
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22647518b1d6412a9ef178867045fc3d
+      internalID: 2202680096885131783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_14
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88cf1452daff4dadbc6a3fde3fa27056
+      internalID: -1707859954470284686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_15
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a02d5fa1663a4f59bc79e72e80d4e276
+      internalID: -6970360851966375598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15b690cbe43d41d4ae471129c8c4e186
+      internalID: 5425451223935188591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_17
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298e9bf27e9d4b09b7d78f42f521fbb2
+      internalID: 9143909360349036672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_18
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fc80483a4d45d4916db43b39b97e26
+      internalID: 4690847185446781642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_19
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4594a5bcbc7b412385443dd7b03f738c
+      internalID: 1605264254912892294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba67ba842d843aa831ce9eb69b82d36
+      internalID: 4120980959625564038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Knockback_Lv4_21
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 0
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72dacafaa344d5da290a07fb805c473
+      internalID: 1891546748766805457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9c439dce718d41ae9a50b633f4c4b8e4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Greaves_Knockback_Lv4_0: 597489012932100621
+      Greaves_Knockback_Lv4_1: -2419837301576151962
+      Greaves_Knockback_Lv4_10: 1966085877696136883
+      Greaves_Knockback_Lv4_11: 6010790836766263459
+      Greaves_Knockback_Lv4_12: 2901410199420544889
+      Greaves_Knockback_Lv4_13: 2202680096885131783
+      Greaves_Knockback_Lv4_14: -1707859954470284686
+      Greaves_Knockback_Lv4_15: -6970360851966375598
+      Greaves_Knockback_Lv4_16: 5425451223935188591
+      Greaves_Knockback_Lv4_17: 9143909360349036672
+      Greaves_Knockback_Lv4_18: 4690847185446781642
+      Greaves_Knockback_Lv4_19: 1605264254912892294
+      Greaves_Knockback_Lv4_2: 2684918367821630540
+      Greaves_Knockback_Lv4_20: 4120980959625564038
+      Greaves_Knockback_Lv4_21: 1891546748766805457
+      Greaves_Knockback_Lv4_3: 4251366967714398803
+      Greaves_Knockback_Lv4_4: -7259634140219505762
+      Greaves_Knockback_Lv4_5: -5598139198328462275
+      Greaves_Knockback_Lv4_6: -629057666131392914
+      Greaves_Knockback_Lv4_7: 6074378481151348213
+      Greaves_Knockback_Lv4_8: 7049488159201182807
+      Greaves_Knockback_Lv4_9: -1277138612807608787
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

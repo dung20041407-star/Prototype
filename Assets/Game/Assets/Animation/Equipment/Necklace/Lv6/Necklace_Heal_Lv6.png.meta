@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: c1e74b5cb46342ca90e16a6635f29505
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5888765053163066453
+    second: Necklace_Heal_Lv6_0
+  - first:
+      213: 4777230614551276172
+    second: Necklace_Heal_Lv6_1
+  - first:
+      213: 525220120002606781
+    second: Necklace_Heal_Lv6_2
+  - first:
+      213: -3944002887159455588
+    second: Necklace_Heal_Lv6_3
+  - first:
+      213: -3149406580304320802
+    second: Necklace_Heal_Lv6_4
+  - first:
+      213: -8483427932991317396
+    second: Necklace_Heal_Lv6_5
+  - first:
+      213: 8666535180877133608
+    second: Necklace_Heal_Lv6_6
+  - first:
+      213: -2211320385064104464
+    second: Necklace_Heal_Lv6_7
+  - first:
+      213: 8669362105235039529
+    second: Necklace_Heal_Lv6_8
+  - first:
+      213: -4015200675803836136
+    second: Necklace_Heal_Lv6_9
+  - first:
+      213: 742815503145750621
+    second: Necklace_Heal_Lv6_10
+  - first:
+      213: -412197727400706349
+    second: Necklace_Heal_Lv6_11
+  - first:
+      213: -194559107403329279
+    second: Necklace_Heal_Lv6_12
+  - first:
+      213: 6939084458120583880
+    second: Necklace_Heal_Lv6_13
+  - first:
+      213: -4304172707081756709
+    second: Necklace_Heal_Lv6_14
+  - first:
+      213: 7299964948216085540
+    second: Necklace_Heal_Lv6_15
+  - first:
+      213: -8484747254295692439
+    second: Necklace_Heal_Lv6_16
+  - first:
+      213: -6319731422033286963
+    second: Necklace_Heal_Lv6_17
+  - first:
+      213: -8698776200970810745
+    second: Necklace_Heal_Lv6_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8191329c0104b43b0c8aaa7221685ea
+      internalID: -5888765053163066453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_1
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605bb79261c9486baa7f9710f7475b08
+      internalID: 4777230614551276172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_2
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 410
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 540108c03fde440eb04f2aeef0db64af
+      internalID: 525220120002606781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33afcb683f9848bc86cbc1f7100e85d5
+      internalID: -3944002887159455588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_4
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0071b778fe84b0797be643885b2e034
+      internalID: -3149406580304320802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_5
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 328
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f351c9055941bfaaaa81794792c5a5
+      internalID: -8483427932991317396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e04b4cb6d6e42a7b7ab1e23cea7ff59
+      internalID: 8666535180877133608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_7
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6ca28d5e67346aeb2019bc3db1eea37
+      internalID: -2211320385064104464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_8
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 246
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4dca6826b374ed891cd987b6eeb4528
+      internalID: 8669362105235039529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecda0670a5c34c53be1bd7f066011c96
+      internalID: -4015200675803836136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_10
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30426197bd334caeb36f3bfef2c5cef8
+      internalID: 742815503145750621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_11
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 164
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ecf6d2a92644fd0866277d93ce44c45
+      internalID: -412197727400706349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8fc1036d7a4e6fa22e75fec2d896d8
+      internalID: -194559107403329279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_13
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f383f6cf124dd0af9c775af62d50d8
+      internalID: 6939084458120583880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_14
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 82
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f20f6f54c66420c9610cc0d000e4e42
+      internalID: -4304172707081756709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c596a1decb4f83906530492b5f9bfa
+      internalID: 7299964948216085540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_16
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08499e72c1a3495c98d3d60ea1b11797
+      internalID: -8484747254295692439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_17
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 0
+        width: 97
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2a5793fd2a4ca3ab1d14f1a097ec40
+      internalID: -6319731422033286963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Necklace_Heal_Lv6_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 291
+        height: 492
+      alignment: 9
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9b9d51ccb6f41f8b76e7baf94f2a5da
+      internalID: -8698776200970810745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 88a0007fce76467fa17b8b918d67973c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Necklace_Heal_Lv6_0: -5888765053163066453
+      Necklace_Heal_Lv6_1: 4777230614551276172
+      Necklace_Heal_Lv6_10: 742815503145750621
+      Necklace_Heal_Lv6_11: -412197727400706349
+      Necklace_Heal_Lv6_12: -194559107403329279
+      Necklace_Heal_Lv6_13: 6939084458120583880
+      Necklace_Heal_Lv6_14: -4304172707081756709
+      Necklace_Heal_Lv6_15: 7299964948216085540
+      Necklace_Heal_Lv6_16: -8484747254295692439
+      Necklace_Heal_Lv6_17: -6319731422033286963
+      Necklace_Heal_Lv6_18: -8698776200970810745
+      Necklace_Heal_Lv6_2: 525220120002606781
+      Necklace_Heal_Lv6_3: -3944002887159455588
+      Necklace_Heal_Lv6_4: -3149406580304320802
+      Necklace_Heal_Lv6_5: -8483427932991317396
+      Necklace_Heal_Lv6_6: 8666535180877133608
+      Necklace_Heal_Lv6_7: -2211320385064104464
+      Necklace_Heal_Lv6_8: 8669362105235039529
+      Necklace_Heal_Lv6_9: -4015200675803836136
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

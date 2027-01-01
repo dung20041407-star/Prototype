@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 0a1303a277994d6a844fdd9f94071fc4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7874310933145189501
+    second: Greaves_Attack5_Lv6_0
+  - first:
+      213: -1274702235248354877
+    second: Greaves_Attack5_Lv6_1
+  - first:
+      213: -6032695683853774387
+    second: Greaves_Attack5_Lv6_2
+  - first:
+      213: -9132780149066780158
+    second: Greaves_Attack5_Lv6_3
+  - first:
+      213: -8196300410364958209
+    second: Greaves_Attack5_Lv6_4
+  - first:
+      213: 7011081045257332447
+    second: Greaves_Attack5_Lv6_5
+  - first:
+      213: -988401187036198580
+    second: Greaves_Attack5_Lv6_6
+  - first:
+      213: 6145034669379731249
+    second: Greaves_Attack5_Lv6_7
+  - first:
+      213: -4373950646135100480
+    second: Greaves_Attack5_Lv6_8
+  - first:
+      213: -481892137929806598
+    second: Greaves_Attack5_Lv6_9
+  - first:
+      213: -6463018793015948463
+    second: Greaves_Attack5_Lv6_10
+  - first:
+      213: -2212472154946003324
+    second: Greaves_Attack5_Lv6_11
+  - first:
+      213: 5422554108307723959
+    second: Greaves_Attack5_Lv6_12
+  - first:
+      213: 4054078632234915058
+    second: Greaves_Attack5_Lv6_13
+  - first:
+      213: -338240155231194484
+    second: Greaves_Attack5_Lv6_14
+  - first:
+      213: 7007865869521941385
+    second: Greaves_Attack5_Lv6_15
+  - first:
+      213: 3407584469583667831
+    second: Greaves_Attack5_Lv6_16
+  - first:
+      213: 8957502566975843040
+    second: Greaves_Attack5_Lv6_17
+  - first:
+      213: -194954359327123484
+    second: Greaves_Attack5_Lv6_18
+  - first:
+      213: -7042829832603324628
+    second: Greaves_Attack5_Lv6_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 282
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d79b66e5a641f38b7aaad0940942e4
+      internalID: 7874310933145189501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_1
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 282
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dca2ecbd76a4b2ea320d2090cf0eea9
+      internalID: -1274702235248354877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_2
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 282
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c746ce897d51486ea8c3fa0674fa75fe
+      internalID: -6032695683853774387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_3
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 282
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2b7abead374e118fe9acbd13f3c191
+      internalID: -9132780149066780158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_4
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 282
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c8888c5162e49c88aec393e9aa645d7
+      internalID: -8196300410364958209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 188
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e374990d09411889cc6b971bcd0798
+      internalID: 7011081045257332447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_6
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 188
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1285302e00954e1ea1312718dc3c551b
+      internalID: -988401187036198580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_7
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 188
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece3d29604514d7ab23144f3efc59e5d
+      internalID: 6145034669379731249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_8
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 188
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c0f4c1b4008455cab15a30847827f9c
+      internalID: -4373950646135100480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_9
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 188
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4babb48f5ccd47a1ae6ab479af47eb1d
+      internalID: -481892137929806598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 94
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ee1a926982c4ccb889696d59a6bdab6
+      internalID: -6463018793015948463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_11
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 94
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8b77d5e7c54c5698f3a39d84c6ebe0
+      internalID: -2212472154946003324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_12
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 94
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5253f92af9364633a7acf2437374fe95
+      internalID: 5422554108307723959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_13
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 94
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20da9b8f02be4f5e817cff9e0f1020e6
+      internalID: 4054078632234915058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_14
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 94
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 444efe80e7e140b380fa5e32f6460665
+      internalID: -338240155231194484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8883246e7ae1447282efe6fed9e4e4d3
+      internalID: 7007865869521941385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_16
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 0
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21aa7b1f43b447ebce7de88bde06193
+      internalID: 3407584469583667831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_17
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 0
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba51328f5a740d98bb1346cc15b94a1
+      internalID: 8957502566975843040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_18
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 0
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9772812ff0f14e38a8024f2a8c186d25
+      internalID: -194954359327123484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Greaves_Attack5_Lv6_19
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 0
+        width: 222
+        height: 94
+      alignment: 9
+      pivot: {x: 0.1891892, y: 0.3617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 717d383cfd70441d96fbeca3cfb1c367
+      internalID: -7042829832603324628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f13effa549044d44a2c685109a394527
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Greaves_Attack5_Lv6_0: 7874310933145189501
+      Greaves_Attack5_Lv6_1: -1274702235248354877
+      Greaves_Attack5_Lv6_10: -6463018793015948463
+      Greaves_Attack5_Lv6_11: -2212472154946003324
+      Greaves_Attack5_Lv6_12: 5422554108307723959
+      Greaves_Attack5_Lv6_13: 4054078632234915058
+      Greaves_Attack5_Lv6_14: -338240155231194484
+      Greaves_Attack5_Lv6_15: 7007865869521941385
+      Greaves_Attack5_Lv6_16: 3407584469583667831
+      Greaves_Attack5_Lv6_17: 8957502566975843040
+      Greaves_Attack5_Lv6_18: -194954359327123484
+      Greaves_Attack5_Lv6_19: -7042829832603324628
+      Greaves_Attack5_Lv6_2: -6032695683853774387
+      Greaves_Attack5_Lv6_3: -9132780149066780158
+      Greaves_Attack5_Lv6_4: -8196300410364958209
+      Greaves_Attack5_Lv6_5: 7011081045257332447
+      Greaves_Attack5_Lv6_6: -988401187036198580
+      Greaves_Attack5_Lv6_7: 6145034669379731249
+      Greaves_Attack5_Lv6_8: -4373950646135100480
+      Greaves_Attack5_Lv6_9: -481892137929806598
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

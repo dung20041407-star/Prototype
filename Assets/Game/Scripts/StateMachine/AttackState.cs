@@ -30,7 +30,7 @@ public class AttackState : IState
             return;
         }
 
-        if (movement.damageZone.HasEnemy)
+        if (movement.WantsAttack)
         {
             movement.ToAttack5();
             return;
@@ -51,6 +51,7 @@ public class AttackState : IState
 
     public void Exit()
     {
+        movement.ClearAttackRequest();
         movement.ResetDamageScale();
     }
 }

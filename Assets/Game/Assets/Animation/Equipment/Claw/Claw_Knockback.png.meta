@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: 158edcc58fe9464aae254aeccc6a385b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7616539658505207163
+    second: Claw_Knockback_0
+  - first:
+      213: 8049492500475232472
+    second: Claw_Knockback_1
+  - first:
+      213: 7659360330015500734
+    second: Claw_Knockback_2
+  - first:
+      213: -6436455434989190117
+    second: Claw_Knockback_3
+  - first:
+      213: 6722189204406668289
+    second: Claw_Knockback_4
+  - first:
+      213: 3119308948192212433
+    second: Claw_Knockback_5
+  - first:
+      213: -4949636936933642862
+    second: Claw_Knockback_6
+  - first:
+      213: 3189538810454295273
+    second: Claw_Knockback_7
+  - first:
+      213: -5967642650842479497
+    second: Claw_Knockback_8
+  - first:
+      213: -6247441055873568930
+    second: Claw_Knockback_9
+  - first:
+      213: 3333767435923768726
+    second: Claw_Knockback_10
+  - first:
+      213: -303338699576950318
+    second: Claw_Knockback_11
+  - first:
+      213: -8410643916533348996
+    second: Claw_Knockback_12
+  - first:
+      213: -3084260807100052118
+    second: Claw_Knockback_13
+  - first:
+      213: 1101026160135716279
+    second: Claw_Knockback_14
+  - first:
+      213: -2802299116873757443
+    second: Claw_Knockback_15
+  - first:
+      213: 3910220212215580513
+    second: Claw_Knockback_16
+  - first:
+      213: -7099826981205488441
+    second: Claw_Knockback_17
+  - first:
+      213: -4439904742291714061
+    second: Claw_Knockback_18
+  - first:
+      213: -2718054599874223930
+    second: Claw_Knockback_19
+  - first:
+      213: -4290913537745402496
+    second: Claw_Knockback_20
+  - first:
+      213: 4488471938989772153
+    second: Claw_Knockback_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Claw_Knockback_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5824f15e88d9c4690000000000000000
+      internalID: -7616539658505207163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d04ff8f7ca85bf60000000000000000
+      internalID: 8049492500475232472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_2
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9ea4d93a38b4a60000000000000000
+      internalID: 7659360330015500734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_3
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1446d832ed1da6a0000000000000000
+      internalID: -6436455434989190117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c00a937730a4d50000000000000000
+      internalID: 6722189204406668289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_5
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5b1b926f20a4b20000000000000000
+      internalID: 3119308948192212433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_6
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29deaee1e6b5f4bb0000000000000000
+      internalID: -4949636936933642862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_7
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e2437236a4834c20000000000000000
+      internalID: 3189538810454295273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774401280acae2da0000000000000000
+      internalID: -5967642650842479497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_9
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5fe675c571ac49a0000000000000000
+      internalID: -6247441055873568930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_10
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6954006e1dbe34e20000000000000000
+      internalID: 3333767435923768726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_11
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d146155f035acbf0000000000000000
+      internalID: -303338699576950318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75cabe5be3674b80000000000000000
+      internalID: -8410643916533348996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_13
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d442613218235d0000000000000000
+      internalID: -3084260807100052118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_14
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bd3d4b8571a74f00000000000000000
+      internalID: 1101026160135716279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_15
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc4958eccb3c19d0000000000000000
+      internalID: -2802299116873757443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16789a6d094e34630000000000000000
+      internalID: 3910220212215580513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_17
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cc43822af8587d90000000000000000
+      internalID: -7099826981205488441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_18
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff4127192a4262c0000000000000000
+      internalID: -4439904742291714061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_19
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c061660eb7874ad0000000000000000
+      internalID: -2718054599874223930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08545c42fdc9374c0000000000000000
+      internalID: -4290913537745402496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Knockback_21
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 0
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d4bc392714a4e30000000000000000
+      internalID: 4488471938989772153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 365e9fc4cfe8447c94b26df608aa73f5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Claw_Knockback_0: -7616539658505207163
+      Claw_Knockback_1: 8049492500475232472
+      Claw_Knockback_10: 3333767435923768726
+      Claw_Knockback_11: -303338699576950318
+      Claw_Knockback_12: -8410643916533348996
+      Claw_Knockback_13: -3084260807100052118
+      Claw_Knockback_14: 1101026160135716279
+      Claw_Knockback_15: -2802299116873757443
+      Claw_Knockback_16: 3910220212215580513
+      Claw_Knockback_17: -7099826981205488441
+      Claw_Knockback_18: -4439904742291714061
+      Claw_Knockback_19: -2718054599874223930
+      Claw_Knockback_2: 7659360330015500734
+      Claw_Knockback_20: -4290913537745402496
+      Claw_Knockback_21: 4488471938989772153
+      Claw_Knockback_3: -6436455434989190117
+      Claw_Knockback_4: 6722189204406668289
+      Claw_Knockback_5: 3119308948192212433
+      Claw_Knockback_6: -4949636936933642862
+      Claw_Knockback_7: 3189538810454295273
+      Claw_Knockback_8: -5967642650842479497
+      Claw_Knockback_9: -6247441055873568930
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

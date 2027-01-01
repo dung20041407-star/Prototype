@@ -4,7 +4,22 @@ using System.Collections.Generic;
 [Serializable]
 public class HomeSaveData
 {
+    public int mpVersion;
+
+    public bool MigrateMP()
+    {
+        if (mpVersion >= 1) return false;
+        // Old saves used 1 base MP and one additional MP per upgrade.
+        int upgrades = Math.Max(1, playerSaveData.summonCapacity) - 1;
+        playerSaveData.summonCapacity = PlayerStats.StartingMP + upgrades;
+        mpVersion = 1;
+        return true;
+    }
+
     public int durabilityVersion;
+    public int equipmentVersion;
+    public bool levelGearInitialized;
+    public EquipmentItemSaveData forgeItem;
     public PlayerSaveData playerSaveData;
     public BasicMaterialSaveData basicMaterialSaveData;
     public BackpackSaveData backpackSaveData;
@@ -20,7 +35,7 @@ public class HomeSaveData
     {
         if (durabilityVersion >= 1) return false;
 
-        // Equipped items are references to backpack slots, not additional copies.
+        // Legacy durability lives in the backpack until equipment migration.
         if (backpackSaveData?.items != null)
             foreach (var item in backpackSaveData.items)
                 if (item != null && item.itemType == BackpackItemType.Equipment)
@@ -60,6 +75,7 @@ public class PlayerSaveData
     public float baseAttackSpeed;
     public float baseMoveSpeed;
     public int summonCapacity;
+    public int spentMP;
 }
 [Serializable]
 public class BasicMaterialSaveData
@@ -103,12 +119,25 @@ public enum BackpackItemType
 [Serializable]
 public class EquipmentManagerSaveData
 {
-    public int clubBackpackSlotIndex;
-    public int spearBackpackSlotIndex;
-    public int armorBackpackSlotIndex;
-    public int greavesBackpackSlotIndex;
-    public int gauntletsBackpackSlotIndex;
-    public int bootsBackpackSlotIndex;
+    public List<EquipmentItemSaveData> items = new();
+}
+
+// Read old slot indices only when converting a pre-migration file.
+[Serializable]
+internal class LegacyEquipmentSave
+{
+    public LegacyEquipmentSlots equipmentManagerSaveData;
+}
+
+[Serializable]
+internal class LegacyEquipmentSlots
+{
+    public int clubBackpackSlotIndex = -1;
+    public int spearBackpackSlotIndex = -1;
+    public int armorBackpackSlotIndex = -1;
+    public int greavesBackpackSlotIndex = -1;
+    public int gauntletsBackpackSlotIndex = -1;
+    public int bootsBackpackSlotIndex = -1;
 }
 [Serializable]
 public class AdvancedMaterialInventorySaveData
@@ -143,6 +172,7 @@ public class RepairStorageSaveData
 [Serializable]
 public class HealingPotionStorageSaveData
 {
+    public int mpAmount;
     public int amount;
 }
 [Serializable]

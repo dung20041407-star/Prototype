@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 21cff8254bc343d7aa32f6d941dac1c5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 238342684902398624
+    second: Boots_Dash_Lv4_0
+  - first:
+      213: -5457381743690809291
+    second: Boots_Dash_Lv4_1
+  - first:
+      213: -482823583499893050
+    second: Boots_Dash_Lv4_2
+  - first:
+      213: -1492069992666310674
+    second: Boots_Dash_Lv4_3
+  - first:
+      213: -341275859624542926
+    second: Boots_Dash_Lv4_4
+  - first:
+      213: -2860011966789530354
+    second: Boots_Dash_Lv4_5
+  - first:
+      213: -6610227473331708431
+    second: Boots_Dash_Lv4_6
+  - first:
+      213: -483950041382947846
+    second: Boots_Dash_Lv4_7
+  - first:
+      213: -5888596125283567991
+    second: Boots_Dash_Lv4_8
+  - first:
+      213: -772909398756267086
+    second: Boots_Dash_Lv4_9
+  - first:
+      213: 1607764825596293461
+    second: Boots_Dash_Lv4_10
+  - first:
+      213: 3336392048818031310
+    second: Boots_Dash_Lv4_11
+  - first:
+      213: -5313213566476695589
+    second: Boots_Dash_Lv4_12
+  - first:
+      213: 4919004848765545863
+    second: Boots_Dash_Lv4_13
+  - first:
+      213: 4485890484866086032
+    second: Boots_Dash_Lv4_14
+  - first:
+      213: 8378483368171405227
+    second: Boots_Dash_Lv4_15
+  - first:
+      213: -8482835283416528214
+    second: Boots_Dash_Lv4_16
+  - first:
+      213: -5848187773354095078
+    second: Boots_Dash_Lv4_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 325
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d4ddfd8b7241e5b6a7ca53ba332ac8
+      internalID: 238342684902398624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 325
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ad5fbb1e93456d984c8518a01a29b5
+      internalID: -5457381743690809291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 325
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf0ab0e795584ebeae9cb98b099eabbe
+      internalID: -482823583499893050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f240c20eb6746628df772e68ed2180a
+      internalID: -1492069992666310674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 260
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f582b773618441488bb64fbf151b240
+      internalID: -341275859624542926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 260
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1dd310e67048da81bb3d42ab35bc8e
+      internalID: -2860011966789530354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 195
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31025915471845b1aedab5ed1431561f
+      internalID: -6610227473331708431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_7
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 195
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4961cd10c83472f86171c1a7602d3f4
+      internalID: -483950041382947846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 195
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fae7e9d1f23469b83136195fc767c88
+      internalID: -5888596125283567991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 130
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6438ae0bf49b4940b892bc4ab7c5d959
+      internalID: -772909398756267086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 130
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f33b758e7aca44e887fd4ee9df30a52a
+      internalID: 1607764825596293461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 130
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea903a8ef42a4cfb9ce8c24ed23a419a
+      internalID: 3336392048818031310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 65
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fafd7d0ff93414aba23024215664d36
+      internalID: -5313213566476695589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 65
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93cbbd0dbcbe416b8440788dc28493a3
+      internalID: 4919004848765545863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 65
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec6762de2f4464aa3cc1e04a19a186d
+      internalID: 4485890484866086032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8eba5b1da754d1d9430bcbd21f7f368
+      internalID: 8378483368171405227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_16
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d81f5a173514ab29954b2c653e0c66b
+      internalID: -8482835283416528214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Dash_Lv4_17
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddac6dfaeb944513bd64636c6aa4c8c4
+      internalID: -5848187773354095078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4ffef23bb85144f58f3ecd0b0e5d0350
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boots_Dash_Lv4_0: 238342684902398624
+      Boots_Dash_Lv4_1: -5457381743690809291
+      Boots_Dash_Lv4_10: 1607764825596293461
+      Boots_Dash_Lv4_11: 3336392048818031310
+      Boots_Dash_Lv4_12: -5313213566476695589
+      Boots_Dash_Lv4_13: 4919004848765545863
+      Boots_Dash_Lv4_14: 4485890484866086032
+      Boots_Dash_Lv4_15: 8378483368171405227
+      Boots_Dash_Lv4_16: -8482835283416528214
+      Boots_Dash_Lv4_17: -5848187773354095078
+      Boots_Dash_Lv4_2: -482823583499893050
+      Boots_Dash_Lv4_3: -1492069992666310674
+      Boots_Dash_Lv4_4: -341275859624542926
+      Boots_Dash_Lv4_5: -2860011966789530354
+      Boots_Dash_Lv4_6: -6610227473331708431
+      Boots_Dash_Lv4_7: -483950041382947846
+      Boots_Dash_Lv4_8: -5888596125283567991
+      Boots_Dash_Lv4_9: -772909398756267086
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

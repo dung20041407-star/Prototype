@@ -27,7 +27,7 @@ public class SummonedCreatureManager : MonoBehaviour
     public event Action OnSummonedCreaturesChanged;
 
     // =========================================================
-    // SUMMON CAPACITY
+    // MP
     // =========================================================
 
     public int TotalSummonCapacity =>
@@ -35,11 +35,13 @@ public class SummonedCreatureManager : MonoBehaviour
             ? playerStats.SummonCapacity
             : 0;
 
+    public int SpentMP => playerStats != null ? playerStats.SpentMP : 0;
+
     public int UsedSummonCapacity
     {
         get
         {
-            int totalCost = 0;
+            int totalCost = SpentMP;
 
             for (int i = 0; i < MaxSummonedSlots; i++)
             {
@@ -198,14 +200,14 @@ public class SummonedCreatureManager : MonoBehaviour
             return false;
         }
 
-        // Check the available Summon Capacity.
+        // Check the available MP.
         if (!HasEnoughSummonCapacity(creature))
         {
             Debug.LogWarning(
-                $"[Summon] Not enough Summon Capacity for " +
+                $"[Summon] Not enough MP for " +
                 $"{creature.data.name}. " +
-                $"Required: {creature.data.SummonCost} SC | " +
-                $"Available: {AvailableSummonCapacity} SC"
+                $"Required: {creature.data.SummonCost} MP | " +
+                $"Available: {AvailableSummonCapacity} MP"
             );
 
             return false;
@@ -268,8 +270,8 @@ public class SummonedCreatureManager : MonoBehaviour
             $"Backpack Slot: {backpackSlotIndex} | " +
             $"Summoned Slot: {summonedSlotIndex} | " +
             $"HP: {health.CurrentHp}/{health.MaxHp} | " +
-            $"Cost: {creature.data.SummonCost} SC | " +
-            $"SC: {UsedSummonCapacity}/{TotalSummonCapacity}"
+            $"Cost: {creature.data.SummonCost} MP | " +
+            $"MP: {UsedSummonCapacity}/{TotalSummonCapacity}"
         );
 
         OnSummonedCreaturesChanged?.Invoke();
@@ -307,7 +309,7 @@ public class SummonedCreatureManager : MonoBehaviour
 
         creature.isSummoned = false;
 
-        // Release the summoned slot and its SC.
+        // Release the summoned slot and its MP.
         summonedItems[slotIndex] = null;
         summonedObjects[slotIndex] = null;
 
@@ -320,8 +322,8 @@ public class SummonedCreatureManager : MonoBehaviour
         Debug.Log(
             $"[UnSummon] {creature.data.name} returned to Backpack. " +
             $"HP: {creature.currentHp} | " +
-            $"Released: {creature.data.SummonCost} SC | " +
-            $"SC: {UsedSummonCapacity}/{TotalSummonCapacity}"
+            $"Released: {creature.data.SummonCost} MP | " +
+            $"MP: {UsedSummonCapacity}/{TotalSummonCapacity}"
         );
 
         OnSummonedCreaturesChanged?.Invoke();
@@ -449,7 +451,11 @@ public class SummonedCreatureManager : MonoBehaviour
             deadCreature.OnDied -= HandleSummonedCreatureDied;
             deadCreature.OnHealingCompleted -= HandleHealingCompleted;
 
-            // Release the summoned slot and its SC.
+            // Clearing the slot releases the whole reservation. Keep the unrefunded half spent.
+            int cost = GetSummonedCost(i);
+            int refund = cost / 2;
+            // RemoveCreature saves the backpack and MP together.
+            playerStats.SpendMPOnSummonDeath(cost - refund);
             summonedItems[i] = null;
             summonedObjects[i] = null;
 
@@ -472,7 +478,8 @@ public class SummonedCreatureManager : MonoBehaviour
 
             Debug.Log(
                 $"[SummonedCreatureManager] Creature in slot {i} died. " +
-                $"SC: {UsedSummonCapacity}/{TotalSummonCapacity}"
+                $"Refunded: {refund} MP | " +
+                $"MP: {UsedSummonCapacity}/{TotalSummonCapacity}"
             );
 
             OnSummonedCreaturesChanged?.Invoke();
@@ -588,8 +595,8 @@ public class SummonedCreatureManager : MonoBehaviour
         );
 
         Debug.Log(
-            $"Used SC: {UsedSummonCapacity}/{TotalSummonCapacity} | " +
-            $"Available SC: {AvailableSummonCapacity}"
+            $"Used MP: {UsedSummonCapacity}/{TotalSummonCapacity} | " +
+            $"Available MP: {AvailableSummonCapacity}"
         );
 
         for (int i = 0; i < MaxSummonedSlots; i++)
@@ -614,7 +621,7 @@ public class SummonedCreatureManager : MonoBehaviour
             Debug.Log(
                 $"Summoned Slot {i}: {speciesName} | " +
                 $"HP: {GetSummonedCurrentHp(i)}/{GetSummonedMaxHp(i)} | " +
-                $"SC Cost: {GetSummonedCost(i)} | " +
+                $"MP Cost: {GetSummonedCost(i)} | " +
                 $"Active: {summonedObject != null}"
             );
         }

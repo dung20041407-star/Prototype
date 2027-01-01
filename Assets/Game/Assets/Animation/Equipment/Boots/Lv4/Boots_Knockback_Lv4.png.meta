@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: a446a6e33ec44acb9e49ffc7b9326989
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6071392599875390410
+    second: Boots_Knockback_Lv4_0
+  - first:
+      213: 2319257443992881046
+    second: Boots_Knockback_Lv4_1
+  - first:
+      213: 5856063681990825462
+    second: Boots_Knockback_Lv4_2
+  - first:
+      213: -9115950148268962966
+    second: Boots_Knockback_Lv4_3
+  - first:
+      213: -7760513319259500187
+    second: Boots_Knockback_Lv4_4
+  - first:
+      213: -1782787313924241591
+    second: Boots_Knockback_Lv4_5
+  - first:
+      213: 8741377764257840104
+    second: Boots_Knockback_Lv4_6
+  - first:
+      213: 4777334531840555288
+    second: Boots_Knockback_Lv4_7
+  - first:
+      213: -2469314700162612271
+    second: Boots_Knockback_Lv4_8
+  - first:
+      213: -269960323934700723
+    second: Boots_Knockback_Lv4_9
+  - first:
+      213: 5711634393722084808
+    second: Boots_Knockback_Lv4_10
+  - first:
+      213: -3837821672949658270
+    second: Boots_Knockback_Lv4_11
+  - first:
+      213: -1924964556967726676
+    second: Boots_Knockback_Lv4_12
+  - first:
+      213: -756909398648533557
+    second: Boots_Knockback_Lv4_13
+  - first:
+      213: 1463556989454417637
+    second: Boots_Knockback_Lv4_14
+  - first:
+      213: -4383013559244994975
+    second: Boots_Knockback_Lv4_15
+  - first:
+      213: -4593633536773512537
+    second: Boots_Knockback_Lv4_16
+  - first:
+      213: -6496423859095779077
+    second: Boots_Knockback_Lv4_17
+  - first:
+      213: 3350269856196610083
+    second: Boots_Knockback_Lv4_18
+  - first:
+      213: 4706016894213738280
+    second: Boots_Knockback_Lv4_19
+  - first:
+      213: -5728878173826170116
+    second: Boots_Knockback_Lv4_20
+  - first:
+      213: -8988175020673545570
+    second: Boots_Knockback_Lv4_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c326f56efd4b6a99dbecdd527d757c
+      internalID: 6071392599875390410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2481b47ab24a427c976df02c4e1e0e08
+      internalID: 2319257443992881046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_2
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86555cb0bab34ffd9b73192e5e4e625a
+      internalID: 5856063681990825462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_3
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 310
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45ee0cdcb00464c932ce2556ade7624
+      internalID: -9115950148268962966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ebd5c435674cf98e2c1453875391c8
+      internalID: -7760513319259500187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_5
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81081fa63334f1aa0b65dd9f0cd50a5
+      internalID: -1782787313924241591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_6
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1964edc272994e2989f1e7f2d01fea4d
+      internalID: 8741377764257840104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_7
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 248
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0438e39fb404356aadc6da18451fa3e
+      internalID: 4777334531840555288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e03c16412084a0ea452c8c6f2f12250
+      internalID: -2469314700162612271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_9
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b27bd8277f4cc58563d0413c5589e7
+      internalID: -269960323934700723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_10
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6756a359b7f1448498e5187ec8c9a2e8
+      internalID: 5711634393722084808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_11
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 186
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6e5c77a62594d9f97cd7ccb84342639
+      internalID: -3837821672949658270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfdf58fa5b5b4c3e95bb1c8a0f3b1030
+      internalID: -1924964556967726676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_13
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb86ac1a353426f9e47ea513defc406
+      internalID: -756909398648533557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_14
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5d19c840de9475aa8acac4b03f9a208
+      internalID: 1463556989454417637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_15
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 124
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b311bf5333664684ac0e0e2a831d3024
+      internalID: -4383013559244994975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aaff1f612624af196e18fa6bf0187de
+      internalID: -4593633536773512537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_17
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece1d1ccfc02483e935549b0f0bc9652
+      internalID: -6496423859095779077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_18
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517d626f4c2140de97abb6da3253fdfa
+      internalID: 3350269856196610083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_19
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 62
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5883c8023f46491486fc82c90a78b3a1
+      internalID: 4706016894213738280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd27f68af2cf4d89b4f7aa6b32f5d362
+      internalID: -5728878173826170116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Knockback_Lv4_21
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 0
+        width: 70
+        height: 62
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 156351fb7d4e45b5b501fa73ce910ad5
+      internalID: -8988175020673545570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0e20b890932b471fb5e340e5f7b7eb75
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boots_Knockback_Lv4_0: 6071392599875390410
+      Boots_Knockback_Lv4_1: 2319257443992881046
+      Boots_Knockback_Lv4_10: 5711634393722084808
+      Boots_Knockback_Lv4_11: -3837821672949658270
+      Boots_Knockback_Lv4_12: -1924964556967726676
+      Boots_Knockback_Lv4_13: -756909398648533557
+      Boots_Knockback_Lv4_14: 1463556989454417637
+      Boots_Knockback_Lv4_15: -4383013559244994975
+      Boots_Knockback_Lv4_16: -4593633536773512537
+      Boots_Knockback_Lv4_17: -6496423859095779077
+      Boots_Knockback_Lv4_18: 3350269856196610083
+      Boots_Knockback_Lv4_19: 4706016894213738280
+      Boots_Knockback_Lv4_2: 5856063681990825462
+      Boots_Knockback_Lv4_20: -5728878173826170116
+      Boots_Knockback_Lv4_21: -8988175020673545570
+      Boots_Knockback_Lv4_3: -9115950148268962966
+      Boots_Knockback_Lv4_4: -7760513319259500187
+      Boots_Knockback_Lv4_5: -1782787313924241591
+      Boots_Knockback_Lv4_6: 8741377764257840104
+      Boots_Knockback_Lv4_7: 4777334531840555288
+      Boots_Knockback_Lv4_8: -2469314700162612271
+      Boots_Knockback_Lv4_9: -269960323934700723
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

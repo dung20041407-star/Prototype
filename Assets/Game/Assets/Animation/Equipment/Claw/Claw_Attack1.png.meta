@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: e3b63ab3f19445969a3288ac1e6f0d83
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2645586701075579753
+    second: Claw_Attack1_0
+  - first:
+      213: -8410926058068579066
+    second: Claw_Attack1_1
+  - first:
+      213: -123897487357328882
+    second: Claw_Attack1_2
+  - first:
+      213: 4775480124021007397
+    second: Claw_Attack1_3
+  - first:
+      213: 3913364509481603557
+    second: Claw_Attack1_4
+  - first:
+      213: -1997955122768200087
+    second: Claw_Attack1_5
+  - first:
+      213: -6322949022702696997
+    second: Claw_Attack1_6
+  - first:
+      213: 958929282199829744
+    second: Claw_Attack1_7
+  - first:
+      213: 1822453738541922725
+    second: Claw_Attack1_8
+  - first:
+      213: -7905196056234689213
+    second: Claw_Attack1_9
+  - first:
+      213: -5525989403905837605
+    second: Claw_Attack1_10
+  - first:
+      213: 5711465194001616501
+    second: Claw_Attack1_11
+  - first:
+      213: -770616925526717562
+    second: Claw_Attack1_12
+  - first:
+      213: 8091542203517799464
+    second: Claw_Attack1_13
+  - first:
+      213: 1893714919745126403
+    second: Claw_Attack1_14
+  - first:
+      213: 6432964330693979364
+    second: Claw_Attack1_15
+  - first:
+      213: 1247179875378281144
+    second: Claw_Attack1_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Claw_Attack1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c74eb89ecf84bd0000000000000000
+      internalID: -2645586701075579753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 260
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60deebc2053664b80000000000000000
+      internalID: -8410926058068579066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 260
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e02c08544e3d74ef0000000000000000
+      internalID: -123897487357328882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 260
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524e5380fd9e54240000000000000000
+      internalID: 4775480124021007397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 195
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e1954899401f4630000000000000000
+      internalID: 3913364509481603557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 195
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96eba36c666d544e0000000000000000
+      internalID: -1997955122768200087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_6
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 195
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd507e04d5f5048a0000000000000000
+      internalID: -6322949022702696997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_7
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 195
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fcbd3ef91dce4d00000000000000000
+      internalID: 958929282199829744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 130
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a9bf59f408aa4910000000000000000
+      internalID: 1822453738541922725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_9
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 130
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34dff44021a1b4290000000000000000
+      internalID: -7905196056234689213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_10
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 130
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5be934aedbf43b0000000000000000
+      internalID: -5525989403905837605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 130
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e49735553334f40000000000000000
+      internalID: 5711465194001616501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 65
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b83183df73e45f0000000000000000
+      internalID: -770616925526717562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_13
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 65
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c82c563ceea4070000000000000000
+      internalID: 8091542203517799464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_14
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 65
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3000449afa3d74a10000000000000000
+      internalID: 1893714919745126403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_15
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 65
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ece5c7b9fa764950000000000000000
+      internalID: 6432964330693979364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Claw_Attack1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ba30f22d7fde4110000000000000000
+      internalID: 1247179875378281144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6a34c3a13e4947e19bb5b541715b63f5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Claw_Attack1_0: -2645586701075579753
+      Claw_Attack1_1: -8410926058068579066
+      Claw_Attack1_10: -5525989403905837605
+      Claw_Attack1_11: 5711465194001616501
+      Claw_Attack1_12: -770616925526717562
+      Claw_Attack1_13: 8091542203517799464
+      Claw_Attack1_14: 1893714919745126403
+      Claw_Attack1_15: 6432964330693979364
+      Claw_Attack1_16: 1247179875378281144
+      Claw_Attack1_2: -123897487357328882
+      Claw_Attack1_3: 4775480124021007397
+      Claw_Attack1_4: 3913364509481603557
+      Claw_Attack1_5: -1997955122768200087
+      Claw_Attack1_6: -6322949022702696997
+      Claw_Attack1_7: 958929282199829744
+      Claw_Attack1_8: 1822453738541922725
+      Claw_Attack1_9: -7905196056234689213
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

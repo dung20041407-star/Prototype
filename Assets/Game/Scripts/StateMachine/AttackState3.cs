@@ -19,7 +19,7 @@ public class AttackState3 : IState
     {
         if (movement.IsAttackPhaseFinished)
         {
-            if (movement.damageZone.HasEnemy && !movement.IsMoving)
+            if (movement.WantsAttack && !movement.IsMoving)
             {
                 movement.ToAttack4();
                 return;
@@ -55,6 +55,7 @@ public class AttackState3 : IState
 
     public void Exit()
     {
+        movement.ClearAttackRequest();
         movement.ResetDamageScale();
     }
 }

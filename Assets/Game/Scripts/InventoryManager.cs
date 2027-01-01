@@ -26,12 +26,9 @@ public class InventoryManager : MonoBehaviour
             return;
         }
 
-        EquipmentItem equipment = (EquipmentItem)from.Remove(slotIndex);
-
-        if (equipment == null)
-            return;
-
+        if (!from.TakeEquipment(slotIndex, out var equipment)) return;
         to.Add(equipment);
+        from.NotifyInventoryChanged();
         SaveSystem.Instance.SaveEquipmentInventory();
 
     }
@@ -46,7 +43,12 @@ public class InventoryManager : MonoBehaviour
 
         if (item == null)
             return;
-        to.Add(item);
+        if (!to.ReturnEquipment(item))
+        {
+            from.Add(item);
+            return;
+        }
+        to.NotifyInventoryChanged();
         SaveSystem.Instance.SaveEquipmentInventory();
     }
     public void TransferAdvancedMaterialFromBackpackInventoryToAdvancedMaterialInventory(BackpackInventory from, AdvancedMaterialInventory to, int slotIndex)
@@ -90,35 +92,31 @@ public class InventoryManager : MonoBehaviour
     }
     public void TransferHealingPotionFromHealingPotionStorageToBackpackInventory(HealingPotionStorage from, BackpackInventory to)
     {
-        HealingPotionItem item = healingPotionStorage.RemovePotion(1);
-        if (item == null)
-            return;
+        TakePotion(from, to, false);
+    }
 
-        if (!backpackInventory.AddPotion(item))
+    private static void TakePotion(HealingPotionStorage from, BackpackInventory to, bool mp)
+    {
+        var item = from.RemovePotion(1, mp);
+        if (item == null) return;
+        if (!to.AddPotion(item, save: false))
         {
-            healingPotionStorage.AddPotion(1);
+            from.AddPotion(1, mp);
+            return;
         }
         SaveSystem.Instance.SaveHealingPotionStorage();
-        SaveSystem.Instance.SaveBackpack();
     }
-    public void TransferHealingPotionFromBackpackInventoryToHealingPotionStorage(BackpackInventory from,HealingPotionStorage to,int slotIndex)
-    {
-        if (to.AtMaxCapacity())
-        {
-            Debug.Log("Healing Potion Storage is full.");
-            return;
-        }
 
-        if (from.RemovePotion(slotIndex))
-        {
-            to.AddPotion(1);
-            SaveSystem.Instance.SaveHealingPotionStorage();
-        }
-        else
-        {
-            Debug.Log("Invalid slot index!");
-        }
+    public void TransferHealingPotionFromBackpackInventoryToHealingPotionStorage(BackpackInventory from, HealingPotionStorage to, int slotIndex)
+    {
+        if (from.GetItem(slotIndex) is not HealingPotionItem item) return;
+        bool mp = item.data.RestoresMP;
+        if (to.AtMaxCapacity(mp) || !from.RemovePotion(slotIndex, save: false)) return;
+        to.AddPotion(1, mp);
+        SaveSystem.Instance.SaveHealingPotionStorage();
     }
+
+    public void TakeOutMPPotion() => TakePotion(healingPotionStorage, backpackInventory, true);
 
     public void TakeOutHealingPotion()
     {

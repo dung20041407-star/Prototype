@@ -25,7 +25,7 @@ public class IdleState : IState
 
             return;
         }
-        if (movement.damageZone.HasEnemy)
+        if (movement.WantsAttack)
         {
             switch (movement.EquipmentManager.currentWeaponState)
             {
@@ -54,5 +54,6 @@ public class IdleState : IState
 
     public void Exit()
     {
+        movement.ClearAttackRequest();
     }
 }

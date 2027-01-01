@@ -10,7 +10,8 @@ public enum BackpackMode
     TransferToRepair,
     None,
     TransferToCreature,
-    UpgradeEquipment
+    UpgradeEquipment,
+    LevelEquipment
 }
 
 public class BackpackUI : MonoBehaviour
@@ -35,6 +36,7 @@ public class BackpackUI : MonoBehaviour
     [SerializeField] private SummonedCreatureManager summonedCreatureManager;
 
     [SerializeField] private EquipmentUpgradeUI upgradePanel;
+    [SerializeField] private LevelGearPanelUI levelPanel;
     private BackpackMode currentMode;
 
     public void SetMode(BackpackMode mode)
@@ -47,7 +49,6 @@ public class BackpackUI : MonoBehaviour
     {
         CreateSlots();
         backpackInventory.OnInventoryChanged += Refresh;
-        equipmentManager.OnEquipmentChanged += Refresh;
     }
 
     private void OnEnable() => Refresh();
@@ -56,9 +57,6 @@ public class BackpackUI : MonoBehaviour
     {
         if (backpackInventory != null)
             backpackInventory.OnInventoryChanged -= Refresh;
-
-        if (equipmentManager != null)
-            equipmentManager.OnEquipmentChanged -= Refresh;
     }
 
     public void Refresh()
@@ -185,6 +183,10 @@ public class BackpackUI : MonoBehaviour
             case BackpackMode.TransferToRepair:
 
                 repairStorage.SetItem(slotIndex);
+                break;
+
+            case BackpackMode.LevelEquipment:
+                levelPanel.Select(slotIndex);
                 break;
 
             case BackpackMode.UpgradeEquipment:

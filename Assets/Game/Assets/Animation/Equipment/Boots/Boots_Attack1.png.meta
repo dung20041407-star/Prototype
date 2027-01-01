@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: 3ae7f217eca242f3b276b66214aedcda
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3508803472364122754
+    second: Boots_Attack1_0
+  - first:
+      213: -8914725804669597286
+    second: Boots_Attack1_1
+  - first:
+      213: 3189130049365459110
+    second: Boots_Attack1_2
+  - first:
+      213: -7475466744122974970
+    second: Boots_Attack1_3
+  - first:
+      213: -8480467269538021763
+    second: Boots_Attack1_4
+  - first:
+      213: -2646070697972404568
+    second: Boots_Attack1_5
+  - first:
+      213: 2037988845764978111
+    second: Boots_Attack1_6
+  - first:
+      213: -8411785282444272220
+    second: Boots_Attack1_7
+  - first:
+      213: -7546287057973280716
+    second: Boots_Attack1_8
+  - first:
+      213: -8841828708260426084
+    second: Boots_Attack1_9
+  - first:
+      213: -3077455958293547984
+    second: Boots_Attack1_10
+  - first:
+      213: 5209645734885757722
+    second: Boots_Attack1_11
+  - first:
+      213: -1778995168295740668
+    second: Boots_Attack1_12
+  - first:
+      213: -5456165727568511751
+    second: Boots_Attack1_13
+  - first:
+      213: -482601941514295904
+    second: Boots_Attack1_14
+  - first:
+      213: 4417010353168282057
+    second: Boots_Attack1_15
+  - first:
+      213: -51318082763822756
+    second: Boots_Attack1_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boots_Attack1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d441315d93e4fc0000000000000000
+      internalID: -3508803472364122754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 260
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9909a6ec18884480000000000000000
+      internalID: -8914725804669597286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 260
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0c3f612e0124c20000000000000000
+      internalID: 3189130049365459110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 260
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ddd4a5a9ec14890000000000000000
+      internalID: -7475466744122974970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 195
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7efbd523f35f4a80000000000000000
+      internalID: -8480467269538021763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 195
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aee8cc38b4474bd0000000000000000
+      internalID: -2646070697972404568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_6
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 195
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb5a708be04684c10000000000000000
+      internalID: 2037988845764978111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_7
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 195
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4addc096ad5534b80000000000000000
+      internalID: -8411785282444272220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 130
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 430006817e3364790000000000000000
+      internalID: -7546287057973280716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_9
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 130
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e4947c2a38b4580000000000000000
+      internalID: -8841828708260426084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_10
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 130
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 034f00a6c1eaa45d0000000000000000
+      internalID: -3077455958293547984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 130
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a139e79a1316c4840000000000000000
+      internalID: 5209645734885757722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 65
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b9898e15dbf47e0000000000000000
+      internalID: -1778995168295740668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_13
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 65
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc3e94cd2ec744b0000000000000000
+      internalID: -5456165727568511751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_14
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 65
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5602457147d49f0000000000000000
+      internalID: -482601941514295904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_15
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 65
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c171dd838f5c4d30000000000000000
+      internalID: 4417010353168282057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boots_Attack1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 65
+      alignment: 9
+      pivot: {x: 0.1375, y: 0.50769234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c59ee42c97ea94ff0000000000000000
+      internalID: -51318082763822756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6b1de08433ad4846b5e8c81ed3005c70
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boots_Attack1_0: -3508803472364122754
+      Boots_Attack1_1: -8914725804669597286
+      Boots_Attack1_10: -3077455958293547984
+      Boots_Attack1_11: 5209645734885757722
+      Boots_Attack1_12: -1778995168295740668
+      Boots_Attack1_13: -5456165727568511751
+      Boots_Attack1_14: -482601941514295904
+      Boots_Attack1_15: 4417010353168282057
+      Boots_Attack1_16: -51318082763822756
+      Boots_Attack1_2: 3189130049365459110
+      Boots_Attack1_3: -7475466744122974970
+      Boots_Attack1_4: -8480467269538021763
+      Boots_Attack1_5: -2646070697972404568
+      Boots_Attack1_6: 2037988845764978111
+      Boots_Attack1_7: -8411785282444272220
+      Boots_Attack1_8: -7546287057973280716
+      Boots_Attack1_9: -8841828708260426084
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

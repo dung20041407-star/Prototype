@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _ID: 999
   _itemName: Healing Potion
-  _icon: {fileID: -2632474875910902580, guid: 7e6101eb7fdb0d3468eb242dacc2e1f5, type: 3}
+  _icon: {fileID: 5522064370096035802, guid: cb2779b9da5689148b4918a25ac164cc, type: 3}
   _description: Healing Potion
   _cost:
     chitinCost: 0
     softTissueCost: 0
     proteinFiberCost: 0
     hemolymphCost: 10
+  restoresMP: 0

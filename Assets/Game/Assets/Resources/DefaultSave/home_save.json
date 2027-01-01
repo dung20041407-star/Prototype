@@ -1,5 +1,6 @@
 {
     "durabilityVersion": 1,
+    "mpVersion": 1,
     "playerSaveData": {
     "level": 1,
     "currentExp": 0,
@@ -15,7 +16,7 @@
     "baseDefense": 10,
     "baseAttackSpeed": 1.0,
     "baseMoveSpeed": 1.0,
-    "summonCapacity": 0
+    "summonCapacity": 1000
 },
     "basicMaterialSaveData": {
         "chitinFragment": 0,
@@ -26,13 +27,9 @@
     "backpackSaveData": {
         "items": []
     },
+    "equipmentVersion": 1,
     "equipmentManagerSaveData": {
-        "clubBackpackSlotIndex": -1,
-        "spearBackpackSlotIndex": -1,
-        "armorBackpackSlotIndex": -1,
-        "greavesBackpackSlotIndex": -1,
-        "gauntletsBackpackSlotIndex": -1,
-        "bootsBackpackSlotIndex": -1
+        "items": []
     },
     "advancedMaterialInventorySaveData": {
         "items": []

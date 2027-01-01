@@ -19,7 +19,7 @@ public class AttackState4 : IState
     {
         if (movement.IsAttackPhaseFinished)
         {
-            if (movement.damageZone.HasEnemy && !movement.IsMoving)
+            if (movement.WantsAttack && !movement.IsMoving)
             {
                 if (movement.EquipmentManager.currentWeaponState == WeaponHandState.Blunt)
                     movement.ToAttack();
@@ -59,6 +59,7 @@ public class AttackState4 : IState
 
     public void Exit()
     {
+        movement.ClearAttackRequest();
         movement.ResetDamageScale();
     }
 }

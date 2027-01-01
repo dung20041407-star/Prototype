@@ -14,6 +14,14 @@ public class EquipmentInventory : MonoBehaviour
         equipments = new List<EquipmentItem>();
     }
 
+    // Restoring a full legacy store can include gear previously worn by the player.
+    // Extra entries become visible as items are taken out. New deposits still obey maxSlot.
+    internal void RestoreItem(EquipmentItem item)
+    {
+        equipments.Add(item);
+        OnInventoryChanged?.Invoke();
+    }
+
     public void Add(EquipmentItem item)
     {
         if (item == null) return;

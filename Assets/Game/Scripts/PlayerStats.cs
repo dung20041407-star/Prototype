@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,7 +16,8 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
     private int baseDefense = 10;
     private float baseAttackSpeed = 1f;
     private float baseMoveSpeed = 1f;
-    private int summonCapacity = 1;
+    public const int StartingMP = 1000;
+    private int summonCapacity = StartingMP;
 
     private int maxHp;
     private int hpDamage;
@@ -35,13 +36,40 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
     public float BaseAttackSpeed => baseAttackSpeed;
     public float BaseMoveSpeed => baseMoveSpeed;
 
-    public int HpDamage => hpDamage;
+    private RageMode rageMode;
+    private bool IsRaging => rageMode && rageMode.IsEmpowered;
+
+    public int HpDamage => IsRaging ? hpDamage * 2 : hpDamage;
     public int StabilityDamage => stabilityDamage;
     public int MaxHp => maxHp;
     public int Defense => defense;
-    public float AttackSpeed => attackSpeed;
+    public float AttackSpeed => IsRaging ? attackSpeed * 1.2f : attackSpeed;
     public float MoveSpeed => moveSpeed;
+    private SummonedCreatureManager summons;
     public int SummonCapacity => summonCapacity;
+    public int CurrentMP
+    {
+        get
+        {
+            if (!summons && movement)
+                summons = movement.GetComponent<SummonedCreatureManager>();
+            return summons ? summons.AvailableSummonCapacity : summonCapacity - SpentMP;
+        }
+    }
+    public int SpentMP { get; private set; }
+
+    public void SpendRageMP(int amount)
+    {
+        int cost = Mathf.Min(amount, CurrentMP);
+        if (cost <= 0) return;
+        SpentMP += cost;
+        SaveSystem.Instance.SavePlayerStats();
+    }
+
+    public void SpendMPOnSummonDeath(int amount)
+    {
+        SpentMP = Mathf.Clamp(SpentMP + amount, 0, summonCapacity);
+    }
     public int CurrentHp => currentHp;
     public float CurrentHpRatio => maxHp > 0 ? (float)currentHp / maxHp : 0f;
 
@@ -63,6 +91,8 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
 
         if (movement == null)
             movement = GetComponentInChildren<Movement>();
+
+        if (movement) rageMode = movement.GetComponentInChildren<RageMode>(true);
 
         RefreshStats(equipmentManager.GetEquippedItems());
         currentHp = maxHp;
@@ -135,9 +165,9 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
                 return;
         }
 
-        if (item.data.tier == EquipmentTier.Advanced && item.durability > 0 && item.data.effects != null)
+        if (item.data is EquipmentSO gear && gear.tier == EquipmentTier.Advanced && item.durability > 0 && gear.effects != null)
         {
-            foreach (var effect in item.data.effects)
+            foreach (var effect in gear.effects)
                 if (effect is SlimeCoreEffectSO slime)
                     slimeHpPercent += slime.baseHpPercentPerSecond;
         }
@@ -168,14 +198,20 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
         if (amount <= 0)
             return;
 
+        int current = CurrentMP;
+        float ratio = (float)current / summonCapacity;
         summonCapacity += amount;
+
+        // Preserve the available MP ratio without changing any summon's refund.
+        int target = Mathf.RoundToInt(summonCapacity * ratio);
+        SpentMP += amount - (target - current);
     }
 
     public void TakeDamage(int damage, int stabilityDamage, CreatureIdentity attacker)
     {
         // The first hit has already been applied before KnockbackState starts.
         // Further hits are ignored until the knockback animation finishes.
-        if (movement != null && movement.IsKnockbacking)
+        if (movement != null && (movement.IsPoweringUp || movement.IsKnockbacking))
             return;
 
         if (damage <= 0 || currentHp <= 0)
@@ -206,10 +242,37 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
         if (currentHp <= 0 || movement == null)
             return;
 
-        if (movement.IsKnockbacking)
+        if (movement.IsPoweringUp || movement.IsKnockbacking)
             return;
 
         movement.StartKnockback(direction, speed);
+    }
+
+    private bool restoringMP;
+    public bool CanRestoreMP => SpentMP > 0 && !restoringMP;
+
+    public void RestoreMPOverTime()
+    {
+        if (CanRestoreMP) StartCoroutine(RecoverMP());
+    }
+
+    private IEnumerator RecoverMP()
+    {
+        restoringMP = true;
+        const int seconds = 20;
+        int total = summonCapacity / 2;
+        float start = Time.time;
+        int applied = 0;
+        for (int tick = 1; tick <= seconds && SpentMP > 0; tick++)
+        {
+            while (Time.time - start < tick) yield return null;
+            int target = total * tick / seconds;
+            // Only restore spent MP. Living creatures retain their reservation.
+            SpentMP = Mathf.Max(0, SpentMP - (target - applied));
+            applied = target;
+            SaveSystem.Instance.SavePlayerStats();
+        }
+        restoringMP = false;
     }
 
     public void Heal()
@@ -261,7 +324,8 @@ public class PlayerStats : MonoBehaviour, ICreatureDamageable, ICreatureKnockbac
         baseDefense = data.baseDefense;
         baseAttackSpeed = data.baseAttackSpeed;
         baseMoveSpeed = data.baseMoveSpeed;
-        summonCapacity = Mathf.Max(1, data.summonCapacity);
+        summonCapacity = Mathf.Max(StartingMP, data.summonCapacity);
+        SpentMP = Mathf.Clamp(data.spentMP, 0, summonCapacity);
     }
 
     public void RestoreHpRatio(float hpRatio)

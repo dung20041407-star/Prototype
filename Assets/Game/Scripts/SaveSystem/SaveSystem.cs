@@ -3,7 +3,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class SaveSystem : MonoBehaviour
+public partial class SaveSystem : MonoBehaviour
 {
     public static SaveSystem Instance { get; private set; }
     private string homeSavePath;
@@ -36,7 +36,8 @@ public class SaveSystem : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        homeSavePath = Path.Combine(Application.persistentDataPath, "home_save.json");
+        homeSavePath = Path.Combine(Application.persistentDataPath,
+            useLevelGear ? "home_level_gear.json" : "home_save.json");
     }
 
     private void OnEnable()
@@ -48,11 +49,11 @@ public class SaveSystem : MonoBehaviour
     private void Start()
     {
         LoadHome();
-        isLoaded = true;
     }
 
     private void WriteSaveFile(HomeSaveData data)
     {
+        if (useLevelGear && data.levelGearInitialized) ValidateLevelGear(data);
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(homeSavePath, json);
     }
@@ -63,16 +64,19 @@ public class SaveSystem : MonoBehaviour
         string json = File.ReadAllText(homeSavePath);
         HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
 
+        SnapshotMaterials(data);
+        WriteSaveFile(data);
+    }
+
+    private void SnapshotMaterials(HomeSaveData data)
+    {
         data.basicMaterialSaveData.chitinFragment = basicMaterialInventory.GetMaterialAmount(BasicMaterialType.ChitinFragment);
 
         data.basicMaterialSaveData.softTissue = basicMaterialInventory.GetMaterialAmount(BasicMaterialType.SoftTissue);
 
-        data.basicMaterialSaveData.proteinFiber =basicMaterialInventory.GetMaterialAmount(BasicMaterialType.ProteinFiber);
+        data.basicMaterialSaveData.proteinFiber = basicMaterialInventory.GetMaterialAmount(BasicMaterialType.ProteinFiber);
 
-        data.basicMaterialSaveData.hemolymph =basicMaterialInventory.GetMaterialAmount(BasicMaterialType.Hemolymph);
-
-        WriteSaveFile(data);
-        Debug.Log("Save Basic Material");
+        data.basicMaterialSaveData.hemolymph = basicMaterialInventory.GetMaterialAmount(BasicMaterialType.Hemolymph);
     }
     public void SavePlayerStats(bool saveDurability = false)
     {
@@ -88,9 +92,10 @@ public class SaveSystem : MonoBehaviour
         data.playerSaveData.baseAttackSpeed = playerStats.BaseAttackSpeed;
         data.playerSaveData.baseMoveSpeed = playerStats.BaseMoveSpeed;
         data.playerSaveData.summonCapacity = playerStats.SummonCapacity;
+        data.playerSaveData.spentMP = playerStats.SpentMP;
         data.playerSaveData.currentHpRatio = playerStats.CurrentHpRatio;
         if (saveDurability)
-            data.backpackSaveData = SaveBackpackData();
+            data.equipmentManagerSaveData = SaveEquipmentManagerData();
 
         WriteSaveFile(data);
         Debug.Log("Save Player Stats");
@@ -125,6 +130,7 @@ public class SaveSystem : MonoBehaviour
         data.playerSaveData.baseHpDamage = playerStats.BaseHpDamage;
         data.playerSaveData.baseStabilityDamage = playerStats.BaseStabilityDamage;
         data.playerSaveData.summonCapacity = playerStats.SummonCapacity;
+        data.playerSaveData.spentMP = playerStats.SpentMP;
 
         WriteSaveFile(data);
         Debug.Log("Save Apply Upgrade");
@@ -141,9 +147,7 @@ public class SaveSystem : MonoBehaviour
         WriteSaveFile(data);
         Debug.Log("Save Experience");
     }
-    public void SaveBackpack() => SaveBackpack(false);
-
-    public void SaveBackpack(bool equipmentIndicesChanged)
+    public void SaveBackpack()
     {
         if (!isLoaded) return;
 
@@ -151,8 +155,8 @@ public class SaveSystem : MonoBehaviour
         HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
 
         data.backpackSaveData = SaveBackpackData();
-        if (equipmentIndicesChanged)
-            data.equipmentManagerSaveData = SaveEquipmentManagerData();
+        // Persist only settled losses. Active summon reservations end with the session.
+        data.playerSaveData.spentMP = playerStats.SpentMP;
 
         data.storedCreatures = new List<StoredCreatureData>();
         foreach (var creature in creatureInventory.Items)
@@ -175,11 +179,9 @@ public class SaveSystem : MonoBehaviour
         string json = File.ReadAllText(homeSavePath);
         HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
 
+        data.backpackSaveData = SaveBackpackData();
         data.equipmentManagerSaveData = SaveEquipmentManagerData();
-
         WriteSaveFile(data);
-
-        Debug.Log("Save Equipment Manager");
     }
     public void SaveAdvancedMaterialInventory()
     {
@@ -202,6 +204,7 @@ public class SaveSystem : MonoBehaviour
         HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
 
         data.equipmentInventorySaveData = SaveEquipmentInventoryData();
+        data.backpackSaveData = SaveBackpackData();
 
         WriteSaveFile(data);
 
@@ -214,6 +217,8 @@ public class SaveSystem : MonoBehaviour
         string json = File.ReadAllText(homeSavePath);
         HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
 
+        SnapshotMaterials(data);
+        data.backpackSaveData = SaveBackpackData();
         data.healingPotionStorageSaveData = SaveHealingPotionStorageData();
 
         WriteSaveFile(data);
@@ -228,6 +233,8 @@ public class SaveSystem : MonoBehaviour
         HomeSaveData data = JsonUtility.FromJson<HomeSaveData>(json);
 
         data.repairStorageSaveData = SaveRepairStorageData();
+        data.backpackSaveData = SaveBackpackData();
+        SnapshotMaterials(data);
 
         WriteSaveFile(data);
 
@@ -248,6 +255,13 @@ public class SaveSystem : MonoBehaviour
     }
     public void LoadHome()
     {
+        if (useLevelGear)
+        {
+            LoadLevelCatalog();
+            string previous = Path.Combine(Path.GetDirectoryName(homeSavePath), "home_save.json");
+            if (!File.Exists(homeSavePath) && File.Exists(previous))
+                File.Copy(previous, homeSavePath);
+        }
         if (!File.Exists(homeSavePath))
         {
             TextAsset defaultSave =
@@ -260,9 +274,27 @@ public class SaveSystem : MonoBehaviour
         HomeSaveData data =
             JsonUtility.FromJson<HomeSaveData>(json);
 
-        if (data.MigrateDurability())
-            WriteSaveFile(data);
+        isLoaded = false;
+        bool migrated = data.MigrateDurability();
+        if (data.MigrateMP()) migrated = true;
+        if (data.equipmentVersion == 0)
+        {
+            string legacyPath = homeSavePath + ".before-equipment-v1";
+            if (!File.Exists(legacyPath)) File.Copy(homeSavePath, legacyPath);
+            MigrateEquipment(data, JsonUtility.FromJson<LegacyEquipmentSave>(json).equipmentManagerSaveData);
+            migrated = true;
+        }
 
+        if (useLevelGear)
+        {
+            if (!data.levelGearInitialized)
+            {
+                StartLevelGear(data);
+                migrated = true;
+            }
+            if (StoreIncompatibleEquipment(data)) migrated = true;
+            ValidateLevelGear(data);
+        }
         // 1. Player base stats
         playerStats.LoadFromSave(data.playerSaveData);
 
@@ -302,6 +334,15 @@ public class SaveSystem : MonoBehaviour
 
         // 11. Disassembler
         LoadDisassembler(data.disassemblerSaveData);
+        // ForgeChanged refreshes the upgrade gate using the restored inventories.
+        if (useLevelGear)
+        {
+            var stored = data.forgeItem;
+            levelForge.RestoreForge(stored == null || stored.id <= 0 ? null :
+                new EquipmentItem(levelCatalog[stored.id]) { durability = stored.durability });
+        }
+        if (migrated) WriteSaveFile(data);
+        isLoaded = true;
         Debug.Log("LOAD!!!");
     }
     private BackpackSaveData SaveBackpackData()
@@ -430,6 +471,7 @@ public class SaveSystem : MonoBehaviour
         HealingPotionStorageSaveData data = new HealingPotionStorageSaveData();
 
         data.amount = healingPotionStorage.healingPotionItem.amount;
+        data.mpAmount = healingPotionStorage.MPPotionItem.amount;
 
         return data;
     }
@@ -461,9 +503,9 @@ public class SaveSystem : MonoBehaviour
         return data;
     }
     // Resolve recipes from the same catalogue used to reload equipment by ID.
-    public EquipmentSO FindUpgrade(EquipmentSO source, AdvancedMaterialSO material)
+    public EquipmentSO FindUpgrade(GearDefinition source, AdvancedMaterialSO material)
     {
-        if (source == null || !source.Accepts(material)) return null;
+        if (source is not EquipmentSO recipe || !recipe.Accepts(material)) return null;
         foreach (var result in equipmentSOs)
         {
             if (result != null && result.tier == EquipmentTier.Advanced &&
@@ -474,8 +516,9 @@ public class SaveSystem : MonoBehaviour
         return null;
     }
 
-    private EquipmentSO FindEquipmentSO(int id)
+    private GearDefinition FindEquipmentSO(int id)
     {
+        if (useLevelGear && levelCatalog.TryGetValue(id, out var level)) return level;
         foreach (EquipmentSO data in equipmentSOs)
         {
             if (data._ID == id)
@@ -560,7 +603,7 @@ public class SaveSystem : MonoBehaviour
             {
                 case BackpackItemType.Equipment:
                     {
-                        EquipmentSO equipmentSO = FindEquipmentSO(itemData.id);
+                        GearDefinition equipmentSO = FindEquipmentSO(itemData.id);
 
                         if (equipmentSO == null)
                         {
@@ -673,74 +716,58 @@ public class SaveSystem : MonoBehaviour
 
     private EquipmentManagerSaveData SaveEquipmentManagerData()
     {
-        EquipmentManagerSaveData data = new EquipmentManagerSaveData();
-
-        data.clubBackpackSlotIndex =
-            FindBackpackSlotIndex(equipmentManager.GetEquippedItem(0));
-
-        data.spearBackpackSlotIndex =
-            FindBackpackSlotIndex(equipmentManager.GetEquippedItem(1));
-
-        data.armorBackpackSlotIndex =
-            FindBackpackSlotIndex(equipmentManager.GetEquippedItem(2));
-
-        data.greavesBackpackSlotIndex =
-            FindBackpackSlotIndex(equipmentManager.GetEquippedItem(3));
-
-        data.gauntletsBackpackSlotIndex =
-            FindBackpackSlotIndex(equipmentManager.GetEquippedItem(4));
-
-        data.bootsBackpackSlotIndex =
-            FindBackpackSlotIndex(equipmentManager.GetEquippedItem(5));
-
+        var data = new EquipmentManagerSaveData();
+        foreach (var item in equipmentManager.GetEquippedItems())
+            data.items.Add(new EquipmentItemSaveData { id = item.data._ID, durability = item.durability });
         return data;
     }
-    private int FindBackpackSlotIndex(EquipmentItem equipment)
+
+    private void MigrateEquipment(HomeSaveData data, LegacyEquipmentSlots legacy)
     {
-        if (equipment == null)
-            return -1;
+        data.equipmentVersion = 1;
+        data.equipmentManagerSaveData = new EquipmentManagerSaveData();
+        var bag = data.backpackSaveData?.items;
+        if (legacy == null || bag == null) return;
 
-        IReadOnlyList<InventoryItem> items =
-            backpackInventory.GetItems();
-
-        for (int i = 0; i < items.Count; i++)
+        int[] indices = {
+            legacy.clubBackpackSlotIndex, legacy.spearBackpackSlotIndex,
+            legacy.armorBackpackSlotIndex, legacy.greavesBackpackSlotIndex,
+            legacy.gauntletsBackpackSlotIndex, legacy.bootsBackpackSlotIndex
+        };
+        // Inspect the original positions before compacting the bag.
+        var moved = new HashSet<int>();
+        for (int slot = 0; slot < indices.Length; slot++)
         {
-            if (items[i] == equipment)
-                return i;
+            int index = indices[slot];
+            if (index < 0 || index >= bag.Count) continue;
+            var gear = bag[index];
+            if (gear == null || gear.itemType != BackpackItemType.Equipment) continue;
+            var definition = FindEquipmentSO(gear.id);
+            if (definition == null || definition.type != (EquipmentType)slot || !moved.Add(index))
+                continue;
+            data.equipmentManagerSaveData.items.Add(new EquipmentItemSaveData
+            {
+                id = gear.id, durability = gear.durability
+            });
         }
-
-        return -1;
+        for (int i = bag.Count - 1; i >= 0; i--)
+            if (moved.Contains(i)) bag.RemoveAt(i);
     }
-    private void LoadEquipmentToSlot(int backpackSlotIndex)
+
+    private void LoadEquipmentManager(EquipmentManagerSaveData data)
     {
-        if (backpackSlotIndex < 0)
-            return;
-
-        InventoryItem item =
-            backpackInventory.GetItem(backpackSlotIndex);
-
-        if (item is not EquipmentItem equipment)
+        var items = new List<EquipmentItem>();
+        if (data?.items != null)
         {
-            Debug.LogWarning(
-                $"Could not load equipment from Backpack slot {backpackSlotIndex}."
-            );
-
-            return;
+            foreach (var saved in data.items)
+            {
+                var definition = FindEquipmentSO(saved.id);
+                if (definition == null)
+                    throw new InvalidDataException($"Unknown equipped item ID {saved.id}");
+                items.Add(new EquipmentItem(definition) { durability = saved.durability });
+            }
         }
-
-        equipmentManager.EquipItem(equipment);
-    }
-    public void LoadEquipmentManager(EquipmentManagerSaveData data)
-    {
-        if (data == null)
-            return;
-
-        LoadEquipmentToSlot(data.clubBackpackSlotIndex);
-        LoadEquipmentToSlot(data.spearBackpackSlotIndex);
-        LoadEquipmentToSlot(data.armorBackpackSlotIndex);
-        LoadEquipmentToSlot(data.greavesBackpackSlotIndex);
-        LoadEquipmentToSlot(data.gauntletsBackpackSlotIndex);
-        LoadEquipmentToSlot(data.bootsBackpackSlotIndex);
+        equipmentManager.RestoreEquipment(items);
     }
 
     private void LoadAdvancedMaterialInventory(
@@ -789,7 +816,7 @@ public class SaveSystem : MonoBehaviour
 
         foreach (EquipmentItemSaveData itemData in data.items)
         {
-            EquipmentSO equipmentSO =
+            GearDefinition equipmentSO =
                 FindEquipmentSO(itemData.id);
 
             if (equipmentSO == null)
@@ -807,7 +834,7 @@ public class SaveSystem : MonoBehaviour
             equipmentItem.durability =
                 itemData.durability;
 
-            equipmentInventory.Add(equipmentItem);
+            equipmentInventory.RestoreItem(equipmentItem);
         }
     }
     private void LoadRepairStorage(RepairStorageSaveData data)
@@ -818,7 +845,7 @@ public class SaveSystem : MonoBehaviour
         if (data.id < 0)
             return;
 
-        EquipmentSO equipmentSO = FindEquipmentSO(data.id);
+        GearDefinition equipmentSO = FindEquipmentSO(data.id);
 
         if (equipmentSO == null)
         {
@@ -855,7 +882,7 @@ public class SaveSystem : MonoBehaviour
         {
             case BackpackItemType.Equipment:
                 {
-                    EquipmentSO equipmentSO = FindEquipmentSO(data.id);
+                    GearDefinition equipmentSO = FindEquipmentSO(data.id);
 
                     if (equipmentSO == null)
                     {

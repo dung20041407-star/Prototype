@@ -9,14 +9,29 @@ public class CraftingPanelButtonUI : MonoBehaviour
     [SerializeField] private BackpackRootUI backpackRoot;
     [SerializeField] private CraftingSystem craftingSystem;
 
+    [SerializeField] private GameObject levelPanel;
+    [SerializeField] private GameObject levelTab;
+
+    private void OnEnable() => levelTab.SetActive(SaveSystem.Instance.UseLevelGear);
+
     public bool IsPanelOpen => gameObject.activeInHierarchy;
 
-    public void Open() => ToggleEquipmentCraftingButtonPanel();
+    public void Open()
+    {
+        if (SaveSystem.Instance.UseLevelGear) ToggleLevelPanel();
+        else ToggleEquipmentCraftingButtonPanel();
+    }
     public void Close() => backpackRoot.ClosePanel(gameObject);
 
     private void OnDisable()
     {
         if (craftingSystem != null) craftingSystem.ClearSelectedRecipe();
+    }
+
+    public void ToggleLevelPanel()
+    {
+        if (SaveSystem.Instance.UseLevelGear)
+            ShowTab(levelPanel, BackpackMode.LevelEquipment);
     }
 
     public void ToggleEquipmentCraftingButtonPanel() =>
@@ -41,6 +56,7 @@ public class CraftingPanelButtonUI : MonoBehaviour
         EquipmentRepairingPanel.SetActive(tab == EquipmentRepairingPanel);
         DisassemblerPanel.SetActive(tab == DisassemblerPanel);
         upgradePanel.SetActive(tab == upgradePanel);
+        levelPanel.SetActive(tab == levelPanel);
         backpackRoot.Show(gameObject, mode);
     }
 }

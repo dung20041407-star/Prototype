@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7b7666067b4b67b1c5d4f3ecd12ce5, type: 3}
+  m_Name: Greaves Lv.4
+  m_EditorClassIdentifier:
+  _ID: 10403
+  _itemName: Greaves Lv.4
+  _icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  _description: Greaves Lv.4
+  _cost:
+    chitinCost: 5000
+    softTissueCost: 5000
+    proteinFiberCost: 5000
+    hemolymphCost: 5000
+  type: 3
+  animationSet: {fileID: 11400000, guid: f93c90f8fa284ab6b2410f133735aa7c, type: 2}
+  overlayTint: {r: 1, g: 1, b: 1, a: 1}
+  maxDurability: 20000
+  HpPercent: 80
+  DamagePercent: 0
+  StabilityDamagePercent: 0
+  DefensePercent: 64
+  AttackSpeedPercent: 0
+  MoveSpeedPercent: 0
+  level: 4
+  nextLevel: {fileID: 11400000, guid: d482a386f0f1428182513867342f6ccb, type: 2}

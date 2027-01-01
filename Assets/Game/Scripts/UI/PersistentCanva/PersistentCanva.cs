@@ -16,8 +16,8 @@ public class PersistentCanvas : MonoBehaviour
 
     public RestPanelUI RestPanelUI { get; private set; }
 
-    private SummonedCreatureUI creaturePanel;
-    private bool restoreCreaturePanel;
+    [SerializeField] private CreaturePanelToggle creatureToggle;
+    [SerializeField, Min(0.01f)] private float creatureSlideSeconds = 0.45f;
     private ComboButtonUI comboButton;
     private UsingPotionButtonUI potionButton;
     private BasicMaterialPanelUI basicMaterials;
@@ -48,7 +48,6 @@ public class PersistentCanvas : MonoBehaviour
         LevelUpPanelUI = GetComponentInChildren<LevelUpPanelUI>(true);
 
         RestPanelUI = GetComponentInChildren<RestPanelUI>(true);
-        creaturePanel = GetComponentInChildren<SummonedCreatureUI>(true);
         comboButton = GetComponentInChildren<ComboButtonUI>(true);
         potionButton = GetComponentInChildren<UsingPotionButtonUI>(true);
         basicMaterials = GetComponentInChildren<BasicMaterialPanelUI>(true);
@@ -75,7 +74,7 @@ public class PersistentCanvas : MonoBehaviour
         HideWhile(comboButton, restMenu, ref restoreCombo);
         HideWhile(potionButton, restMenu, ref restorePotion);
         HideWhile(basicMaterials, restMenu || backpackRoot.ShowingAttributes, ref restoreMaterials);
-        HideWhile(creaturePanel, restOrLevel || crafting, ref restoreCreaturePanel);
+        creatureToggle?.Tick(restOrLevel || crafting, Time.unscaledDeltaTime, creatureSlideSeconds);
     }
 
     private static void HideWhile(Component target, bool hidden, ref bool restore)

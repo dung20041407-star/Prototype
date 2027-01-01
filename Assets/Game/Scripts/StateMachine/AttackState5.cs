@@ -30,7 +30,7 @@ public class AttackState5 : IState
             return;
         }
 
-        if (movement.damageZone.HasEnemy)
+        if (movement.WantsAttack)
         {
             if (movement.EquipmentManager.currentWeaponState == WeaponHandState.Sharp)
                 movement.ToAttack2();
@@ -55,6 +55,7 @@ public class AttackState5 : IState
 
     public void Exit()
     {
+        movement.ClearAttackRequest();
         movement.ResetDamageScale();
     }
 }

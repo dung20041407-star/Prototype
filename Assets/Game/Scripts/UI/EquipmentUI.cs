@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EquipmentUI : MonoBehaviour
@@ -6,15 +5,25 @@ public class EquipmentUI : MonoBehaviour
     [SerializeField] private EquipmentSlotUI[] slots;
     [SerializeField] private EquipmentManager equipmentManager;
 
+    [SerializeField] private GameObject durabilityBarPrefab;
+
     private void Start()
     {
         for (int i = 0; i < slots.Length; i++)
         {
             slots[i].SetSlotIndex(i);
+            slots[i].CreateDurabilityBar(durabilityBarPrefab);
             slots[i].OnSlotClicked += OnSlotClicked;
         }
         equipmentManager.OnEquipmentChanged += Refresh;
         Refresh();
+    }
+
+    private void OnDestroy()
+    {
+        if (equipmentManager) equipmentManager.OnEquipmentChanged -= Refresh;
+        foreach (var slot in slots)
+            if (slot) slot.OnSlotClicked -= OnSlotClicked;
     }
 
     public void Refresh()

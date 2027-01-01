@@ -35,9 +35,7 @@ public class RepairStorage : MonoBehaviour
             return false;
         }
 
-        EquipmentItem equipmentItem = (EquipmentItem)backpackInventory.Remove(slotIndex);
-
-        if (equipmentItem == null)
+        if (!backpackInventory.TakeEquipment(slotIndex, out var equipmentItem))
             return false;
 
         currentItem = equipmentItem;
@@ -45,6 +43,7 @@ public class RepairStorage : MonoBehaviour
 
         Debug.Log($"Moved {equipmentItem.data._itemName} to Repair Storage.");
         SaveSystem.Instance.SaveRepairStorage();
+        backpackInventory.NotifyInventoryChanged();
 
         return true;
     }
@@ -54,11 +53,12 @@ public class RepairStorage : MonoBehaviour
         if (currentItem == null)
             return;
 
-        if (!backpackInventory.Add(currentItem))
+        if (!backpackInventory.ReturnEquipment(currentItem))
             return;
 
         currentItem = null;
         SaveSystem.Instance.SaveRepairStorage();
+        backpackInventory.NotifyInventoryChanged();
         OnCurrentItemChanged?.Invoke();
     }
 

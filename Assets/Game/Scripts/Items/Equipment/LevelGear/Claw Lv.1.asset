@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7b7666067b4b67b1c5d4f3ecd12ce5, type: 3}
+  m_Name: Claw Lv.1
+  m_EditorClassIdentifier:
+  _ID: 10100
+  _itemName: Claw Lv.1
+  _icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  _description: Claw Lv.1
+  _cost:
+    chitinCost: 100
+    softTissueCost: 100
+    proteinFiberCost: 100
+    hemolymphCost: 100
+  type: 0
+  animationSet: {fileID: 11400000, guid: f618be61bc7d49e995685d9b99bc1bf4, type: 2}
+  overlayTint: {r: 1, g: 1, b: 1, a: 1}
+  maxDurability: 2000
+  HpPercent: 0
+  DamagePercent: 20
+  StabilityDamagePercent: 30
+  DefensePercent: 0
+  AttackSpeedPercent: 0
+  MoveSpeedPercent: 0
+  level: 1
+  nextLevel: {fileID: 11400000, guid: 35b513e98dfe4970b909c4023667adc2, type: 2}

@@ -34,72 +34,73 @@ public class EquipmentManager : MonoBehaviour
         greavesSlot.type = EquipmentType.Greaves;
         slots.Add(greavesSlot);
 
-        EquipmentSlot gauntletsSlot = new EquipmentSlot();
-        gauntletsSlot.type = EquipmentType.Gauntlets;
-        slots.Add(gauntletsSlot);
+        EquipmentSlot necklaceSlot = new EquipmentSlot();
+        necklaceSlot.type = EquipmentType.Necklace;
+        slots.Add(necklaceSlot);
 
         EquipmentSlot bootsSlot = new EquipmentSlot();
         bootsSlot.type = EquipmentType.Boots;
         slots.Add(bootsSlot);
     }
+    private EquipmentSlot SlotFor(EquipmentType type)
+    {
+        foreach (var slot in slots)
+            if (slot.type == type) return slot;
+        return null;
+    }
+
+    public bool CanEquip(EquipmentItem item)
+    {
+        if (item?.data == null || SaveSystem.Instance == null) return false;
+        return SaveSystem.Instance.UseLevelGear ? item.IsLevelGear : item.data is EquipmentSO;
+    }
+
     public void EquipItem(EquipmentItem item)
     {
-        if (item == null)
-        {
-            return;
-        }
-        EquipmentSlot targetSlot = null;
-        foreach (EquipmentSlot slot in slots)
-        {
-            if (slot.type == item.data.type)
-            {
-                targetSlot = slot;
-                break;
-            }
-        }
-        if (targetSlot == null)
-        {
-            Debug.Log("No matching equipment slot.");
-            return;
-        }
-        if(item == targetSlot.equippedItem)
-        {
-            Debug.Log($"{item.data.name} is already equipped.");
-            return ;
-        }
-        if (targetSlot.equippedItem != null)
-        {
-            targetSlot.equippedItem.isEquipped = false;
-            Debug.Log($"Unequipped {targetSlot.equippedItem.data.name}");
-        }
-        targetSlot.equippedItem = item;
-        item.isEquipped = true;
-        OnEquipmentChanged?.Invoke();
-        Debug.Log($"Equipped {item.data.name}");
-        SaveSystem.Instance.SaveEquipmentManager();
+        if (!CanEquip(item)) return;
+        var slot = SlotFor(item.data.type);
+        if (slot != null && backpackInventory.TryExchangeEquipment(slot, item))
+            CommitExchange();
     }
+
     public void UnequipItem(int equipmentSlotIndex)
     {
-        if (equipmentSlotIndex < 0 || equipmentSlotIndex >= slots.Count)
+        if (GetEquippedItem(equipmentSlotIndex) == null) return;
+        if (!backpackInventory.TryExchangeEquipment(slots[equipmentSlotIndex], null))
         {
-            Debug.Log("Invalid equipment slot.");
+            Debug.Log("Backpack is full. Equipment remains equipped.");
             return;
         }
+        CommitExchange();
+    }
 
-        EquipmentSlot slot = slots[equipmentSlotIndex];
-
-        if (slot.equippedItem == null)
-        {
-            Debug.Log("No equipment in this slot.");
-            return;
-        }
-
-        slot.equippedItem.isEquipped = false;
-        Debug.Log($"Unequipped {slot.equippedItem.data.name}");
-
-        slot.equippedItem = null;
-        OnEquipmentChanged?.Invoke();
+    private void CommitExchange()
+    {
         SaveSystem.Instance.SaveEquipmentManager();
+        backpackInventory.NotifyInventoryChanged();
+        OnEquipmentChanged?.Invoke();
+    }
+
+    internal void RestoreEquipment(List<EquipmentItem> items)
+    {
+        foreach (var item in items)
+            if (!CanEquip(item))
+                throw new InvalidOperationException("Saved equipment is incompatible with this character.");
+
+        foreach (var slot in slots)
+        {
+            if (slot.equippedItem != null) slot.equippedItem.isEquipped = false;
+            slot.equippedItem = null;
+        }
+        foreach (var item in items)
+        {
+            var slot = SlotFor(item.data.type);
+            if (slot == null || slot.equippedItem != null)
+                throw new InvalidOperationException($"Invalid slot for {item.data.name}");
+            slot.equippedItem = item;
+            item.isEquipped = true;
+        }
+        OnEquipmentChanged?.Invoke();
     }
 
     public bool ApplyDurabilityLoss(int amount)
@@ -122,7 +123,7 @@ public class EquipmentManager : MonoBehaviour
         if (selected == null) return false;
 
         selected.durability = Mathf.Max(0, selected.durability - amount);
-        backpackInventory.NotifyInventoryChanged();
+        OnEquipmentChanged?.Invoke();
         return true;
     }
 

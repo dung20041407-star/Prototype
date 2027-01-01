@@ -53,10 +53,10 @@ public class EquipmentUpgradeUI : MonoBehaviour
             if (!inventory.CanUpgrade(gear))
             {
                 message.text = gear.isEquipped ? "Unequip first" :
-                    gear.data.tier != EquipmentTier.Basic ? "Basic equipment only" : "Repair to full durability first";
+                    gear.data is not EquipmentSO recipe || recipe.tier != EquipmentTier.Basic ? "Basic equipment only" : "Repair to full durability first";
                 return;
             }
-            if (material != null && !gear.data.Accepts(material.data))
+            if (material != null && !((EquipmentSO)gear.data).Accepts(material.data))
             {
                 message.text = "Incompatible material";
                 return;
@@ -65,7 +65,7 @@ public class EquipmentUpgradeUI : MonoBehaviour
         }
         else if (item is AdvancedMaterialItem part && part.amount > 0 && part.data != null)
         {
-            if (equipment != null && !equipment.data.Accepts(part.data))
+            if (equipment != null && !((EquipmentSO)equipment.data).Accepts(part.data))
             {
                 message.text = "Incompatible material";
                 return;

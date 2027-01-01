@@ -18,7 +18,7 @@ public class LevelSystem : MonoBehaviour
     [Header("Potential Point")]
     [SerializeField] private int potentialPoint;
 
-    [Header("Summon Capacity Upgrade")]
+    [Header("MP Upgrade")]
     [SerializeField, Min(1)] private int summonCapacityCost = 1;
 
     // =========================================================
@@ -72,8 +72,10 @@ public class LevelSystem : MonoBehaviour
     public int PreviewDamage =>
         playerStats.BaseHpDamage + pendingDamagePoint;
 
+    private int PendingMPGain => pendingSummonCapacityUpgrade * 10;
+
     public int PreviewSummonCapacity =>
-        playerStats.SummonCapacity + pendingSummonCapacityUpgrade;
+        playerStats.SummonCapacity + PendingMPGain;
 
     public int PreviewSummonCapacityCost =>
         GetPendingSummonCapacityCost();
@@ -136,7 +138,7 @@ public class LevelSystem : MonoBehaviour
     }
 
     // =========================================================
-    // SUMMON CAPACITY COST
+    // MP COST
     // =========================================================
 
     private int GetPendingSummonCapacityCost()
@@ -185,7 +187,7 @@ public class LevelSystem : MonoBehaviour
     }
 
     // =========================================================
-    // SUMMON CAPACITY UPGRADE
+    // MP UPGRADE
     // =========================================================
 
     public void AddPendingSummonCapacity()
@@ -243,11 +245,11 @@ public class LevelSystem : MonoBehaviour
             );
         }
 
-        // Upgrade Summon Capacity.
+        // Upgrade MP.
         if (pendingSummonCapacityUpgrade > 0)
         {
             playerStats.IncreaseSummonCapacity(
-                pendingSummonCapacityUpgrade
+                PendingMPGain
             );
         }
 
@@ -258,7 +260,7 @@ public class LevelSystem : MonoBehaviour
             $"[LevelSystem] Upgrades applied. " +
             $"HP: +{pendingHpPoint * 10} | " +
             $"Damage: +{pendingDamagePoint} | " +
-            $"SC: +{pendingSummonCapacityUpgrade} | " +
+            $"MP: +{PendingMPGain} | " +
             $"Remaining PP: {potentialPoint}"
         );
 

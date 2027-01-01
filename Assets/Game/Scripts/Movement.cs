@@ -24,6 +24,18 @@ public class Movement : MonoBehaviour
     public DamageZone damageZone;
 
     private IdleState idleState;
+    private PowerUpState powerUpState;
+    public bool IsPoweringUp => powerUpState != null && stateManager.CurrentState == powerUpState;
+    public bool CanPowerUp => idleState != null && stateManager.CurrentState == idleState
+        && !IsMoving && animator && animator.isActiveAndEnabled && Time.timeScale > 0f;
+
+    public bool TryPowerUp()
+    {
+        if (!CanPowerUp || !animator.HasState(0, PowerUpState.AnimationHash)) return false;
+        powerUpState ??= new PowerUpState(this, animator, () => stateManager.ChangeState(idleState));
+        stateManager.ChangeState(powerUpState);
+        return IsPoweringUp;
+    }
     private WalkState walkState;
     private RunState runState;
     private DashState dashState;
@@ -50,7 +62,7 @@ public class Movement : MonoBehaviour
 
     public void ToIdle()
     {
-        if (IsKnockbacking && !IsKnockbackAnimationFinished)
+        if (IsPoweringUp || (IsKnockbacking && !IsKnockbackAnimationFinished))
             return;
 
         stateManager.ChangeState(idleState);
@@ -58,67 +70,67 @@ public class Movement : MonoBehaviour
 
     public void ToWalk()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(walkState);
     }
 
     public void ToRun()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(runState);
     }
 
     public void ToRest()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(restState);
     }
 
     public void ToRestToIdle()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(restToIdleState);
     }
 
     public void ToDash()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(dashState);
     }
 
     public void ToHeal()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(healState);
     }
 
     public void ToAttack()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(attackState);
     }
 
     public void ToAttack2()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(attackState2);
     }
 
     public void ToAttack3()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(attackState3);
     }
 
     public void ToAttack4()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(attackState4);
     }
 
     public void ToAttack5()
     {
-        if (IsKnockbacking) return;
+        if (IsPoweringUp || IsKnockbacking) return;
         stateManager.ChangeState(attackState5);
     }
 
@@ -163,8 +175,34 @@ public class Movement : MonoBehaviour
 
     private Rigidbody2D rb;
 
+    private const string ManualAttackKey = "Player.ManualAttack";
+    public bool ManualAttack { get; private set; }
+    private bool attackQueued;
+
+    public void ToggleAttackMode()
+    {
+        ManualAttack = !ManualAttack;
+        attackQueued = false;
+        PlayerPrefs.SetInt(ManualAttackKey, ManualAttack ? 1 : 0);
+        PlayerPrefs.Save();
+    }
+
+    public void RequestAttack()
+    {
+        if (ManualAttack && isActiveAndEnabled && Time.timeScale > 0f &&
+            (stateManager.CurrentState == idleState || IsAttacking))
+            attackQueued = true;
+    }
+
+    public bool WantsAttack => ManualAttack ? attackQueued : damageZone.HasEnemy;
+
+    public void ClearAttackRequest() => attackQueued = false;
+
+    private void OnDisable() => ClearAttackRequest();
+
     private void Awake()
     {
+        ManualAttack = PlayerPrefs.GetInt(ManualAttackKey, 0) == 1;
         rb = GetComponent<Rigidbody2D>();
 
         if (stateManager == null)
@@ -195,7 +233,7 @@ public class Movement : MonoBehaviour
 
     private void Update()
     {
-        if (IsKnockbacking)
+        if (IsPoweringUp || IsKnockbacking)
         {
             isMoving = false;
             isMovingFast = false;
@@ -212,7 +250,7 @@ public class Movement : MonoBehaviour
 
     public void StartKnockback(Vector2 direction, float knockbackSpeed)
     {
-        if (IsKnockbacking || direction.sqrMagnitude <= 0.0001f)
+        if (IsPoweringUp || IsKnockbacking || direction.sqrMagnitude <= 0.0001f)
             return;
 
         if (knockbackState == null || stateManager == null)
@@ -251,7 +289,7 @@ public class Movement : MonoBehaviour
 
     public void RequestDash()
     {
-        if (IsKnockbacking)
+        if (IsPoweringUp || IsKnockbacking)
             return;
 
         DashRequested = true;
@@ -318,7 +356,7 @@ public class Movement : MonoBehaviour
 
     public void Move(float movementSpeed)
     {
-        if (IsKnockbacking)
+        if (IsPoweringUp || IsKnockbacking)
             return;
 
         if (IsAttacking)
@@ -332,7 +370,7 @@ public class Movement : MonoBehaviour
 
     public void MoveInDirection(Vector2 direction, float movementSpeed)
     {
-        if (IsKnockbacking)
+        if (IsPoweringUp || IsKnockbacking)
             return;
 
         if (IsAttacking)
@@ -413,7 +451,7 @@ public class Movement : MonoBehaviour
 
     private void UpdateRestState()
     {
-        if (IsKnockbacking)
+        if (IsPoweringUp || IsKnockbacking)
             return;
 
         bool shouldRest =
@@ -457,11 +495,23 @@ public class Movement : MonoBehaviour
         IsHealAnimationFinished = value;
     }
 
-    public void RequestHeal()
-    {
-        if (IsKnockbacking)
-            return;
+    private bool requestedMPPotion;
+    private bool usingMPPotion;
 
+    public void RequestHeal() => RequestPotion(false);
+    public void RequestMPPotion() => RequestPotion(true);
+
+    private bool CanUsePotion(bool mp)
+    {
+        bool needsRecovery = mp ? playerStats.CanRestoreMP : playerStats.CurrentHp < playerStats.MaxHp;
+        return needsRecovery && backpackInventory.HasPotion(mp);
+    }
+
+    private void RequestPotion(bool mp)
+    {
+        if (IsPoweringUp || IsKnockbacking || IsHealing) return;
+        if (!CanUsePotion(mp)) return;
+        requestedMPPotion = mp;
         HealRequested = true;
     }
 
@@ -477,24 +527,25 @@ public class Movement : MonoBehaviour
 
     public void ApplyHeal()
     {
-        if (IsKnockbacking || IsHealApplied)
+        if (IsPoweringUp || IsKnockbacking || IsHealApplied)
             return;
 
-        if (!backpackInventory.UsePotion())
-            return;
+        if (!CanUsePotion(usingMPPotion)) return;
+        if (!backpackInventory.UsePotion(usingMPPotion)) return;
 
-        playerStats.Heal();
+        if (usingMPPotion) playerStats.RestoreMPOverTime();
+        else playerStats.Heal();
         SetHealApplied(true);
     }
 
     public bool CanHeal()
     {
-        return backpackInventory.HasPotion();
+        return CanUsePotion(requestedMPPotion);
     }
 
     public void Heal()
     {
-        if (IsKnockbacking || !HealRequested)
+        if (IsPoweringUp || IsKnockbacking || !HealRequested)
             return;
 
         ClearHealRequest();
@@ -502,6 +553,7 @@ public class Movement : MonoBehaviour
         if (!CanHeal())
             return;
 
+        usingMPPotion = requestedMPPotion;
         ToHeal();
     }
 }

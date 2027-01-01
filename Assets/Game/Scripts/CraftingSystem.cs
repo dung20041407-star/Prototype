@@ -10,6 +10,78 @@ public class CraftingSystem : MonoBehaviour
     [SerializeField] private EquipmentSO currentRecipe;
     [SerializeField] private RepairStorage repairStorage;
 
+    public EquipmentItem ForgeItem { get; private set; }
+    public event System.Action ForgeChanged;
+
+    internal void RestoreForge(EquipmentItem item)
+    {
+        ForgeItem = item;
+        ForgeChanged?.Invoke();
+    }
+
+    public bool PlaceInForge(int index)
+    {
+        if (!SaveSystem.Instance.UseLevelGear || ForgeItem != null ||
+            backpackInventory.GetItem(index) is not EquipmentItem { IsLevelGear: true } ||
+            !backpackInventory.TakeEquipment(index, out var item)) return false;
+        ForgeItem = item;
+        CommitForge();
+        return true;
+    }
+
+    public bool TakeFromForge()
+    {
+        if (!backpackInventory.ReturnEquipment(ForgeItem)) return false;
+        ForgeItem = null;
+        CommitForge();
+        return true;
+    }
+
+    public bool CanLevelUp => CheckLevelUp(out _);
+
+    internal bool CheckLevelUp(out string reason)
+    {
+        if (!SaveSystem.Instance.UseLevelGear || ForgeItem?.data is not LevelGearSO gear)
+            reason = "Select equipment";
+        else if (!gear.CanAdvance)
+            reason = "Max level";
+        else if (!SaveSystem.Instance.HasRequiredGearLevels(gear, out var lowest))
+            reason = lowest == null ? "Missing equipment" :
+                $"Upgrade {lowest._itemName} first";
+        else if (ForgeItem.durability != gear.maxDurability)
+            reason = "Repair to full durability first";
+        else if (!HasEnoughMaterials(gear.nextLevel._cost))
+            reason = "Not enough materials";
+        else
+        {
+            reason = null;
+            return true;
+        }
+        return false;
+    }
+
+    public bool LevelUpEquipment()
+    {
+        if (!CanLevelUp) return false;
+        var next = ((LevelGearSO)ForgeItem.data).nextLevel;
+        var cost = next._cost;
+        basicMaterialInventory.SpendMaterial(BasicMaterialType.ChitinFragment, cost.chitinCost);
+        basicMaterialInventory.SpendMaterial(BasicMaterialType.SoftTissue, cost.softTissueCost);
+        basicMaterialInventory.SpendMaterial(BasicMaterialType.ProteinFiber, cost.proteinFiberCost);
+        basicMaterialInventory.SpendMaterial(BasicMaterialType.Hemolymph, cost.hemolymphCost);
+        ForgeItem.data = next;
+        ForgeItem.durability = next.maxDurability;
+        CommitForge();
+        return true;
+    }
+
+    private void CommitForge()
+    {
+        SaveSystem.Instance.SaveForge();
+        backpackInventory.NotifyInventoryChanged();
+        ForgeChanged?.Invoke();
+    }
+
     void CraftEquipment(EquipmentSO data)
     {
         if (!HasEnoughMaterials(data._cost))
@@ -103,19 +175,24 @@ public class CraftingSystem : MonoBehaviour
             Debug.Log("Not enough materials");
             return;
         }
-        if (healingPotionStorage.AtMaxCapacity())
+        if (healingPotionStorage.AtMaxCapacity(data.RestoresMP))
         {
-            Debug.Log("Can not craft more Healing Potion!");
+            Debug.Log($"Storage full: {data._itemName}");
             return;
         }
         basicMaterialInventory.SpendMaterial(BasicMaterialType.ChitinFragment, data._cost.chitinCost);
         basicMaterialInventory.SpendMaterial(BasicMaterialType.SoftTissue, data._cost.softTissueCost);
         basicMaterialInventory.SpendMaterial(BasicMaterialType.ProteinFiber, data._cost.proteinFiberCost);
         basicMaterialInventory.SpendMaterial(BasicMaterialType.Hemolymph, data._cost.hemolymphCost);
-        healingPotionStorage.AddPotion(1);
-        Debug.Log($"Enough materials. Create 1 {data._itemName}. Current in storage: {healingPotionStorage.healingPotionItem.amount}");
+        healingPotionStorage.AddPotion(1, data.RestoresMP);
+        Debug.Log($"Enough materials. Create 1 {data._itemName}. Current in storage: {healingPotionStorage.GetPotion(data.RestoresMP).amount}");
         SaveSystem.Instance.SaveHealingPotionStorage();
     }
+    public void CraftMPPotionButton()
+    {
+        CraftHealingPotion(healingPotionStorage.MPPotionItem.data);
+    }
+
     public void CraftHealingPotionButton()
     {
         CraftHealingPotion(healingPotionSO);

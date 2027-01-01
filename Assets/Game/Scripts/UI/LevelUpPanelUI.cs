@@ -9,7 +9,8 @@ public class LevelUpPanelUI : MonoBehaviour
     [SerializeField] private LevelSystem levelSystem;
     [SerializeField] private TMP_Text pendingHpPotentialPoint;
     [SerializeField] private TMP_Text pendingDmgPotentialPoint;
-    [SerializeField] private TMP_Text pendingSCPotentialPoint;
+    [UnityEngine.Serialization.FormerlySerializedAs("pendingSCPotentialPoint")]
+    [SerializeField] private TMP_Text pendingMPPotentialPoint;
     [SerializeField] private TMP_Text previewHp;
     [SerializeField] private TMP_Text previewDamage;
     [SerializeField] private TMP_Text previewSummonCapacity;
@@ -23,7 +24,7 @@ public class LevelUpPanelUI : MonoBehaviour
     {
         pendingHpPotentialPoint.text = levelSystem.PendingHpPoint.ToString();
         pendingDmgPotentialPoint.text = levelSystem.PendingDamagepoint.ToString();
-        pendingSCPotentialPoint.text = levelSystem.PendingSummonCapacityPoint.ToString();
+        pendingMPPotentialPoint.text = levelSystem.PendingSummonCapacityPoint.ToString();
         previewHp.text = levelSystem.PreviewHp.ToString();
         previewDamage.text = levelSystem.PreviewDamage.ToString();
         previewSummonCapacity.text = levelSystem.PreviewSummonCapacity.ToString();

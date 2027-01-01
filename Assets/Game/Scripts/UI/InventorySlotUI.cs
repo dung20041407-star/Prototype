@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class InventorySlotUI : MonoBehaviour
 {
     [SerializeField] private Image icon;
+    private readonly LevelGearLabel levelLabel = new();
     [SerializeField] private TMP_Text amountText;
     [SerializeField] private TMP_Text durabilityText;
     [SerializeField] private GameObject equipIcon;
@@ -27,10 +28,15 @@ public class InventorySlotUI : MonoBehaviour
         durabilityBar.SetActive(equipment != null);
         if (equipment == null) return;
 
+        UpdateDurabilityFill(durabilityFill, equipment);
+    }
+
+    internal static void UpdateDurabilityFill(Image fill, EquipmentItem equipment)
+    {
         int max = equipment.data.maxDurability;
         float ratio = max > 0 ? Mathf.Clamp01((float)equipment.durability / max) : 0f;
-        durabilityFill.fillAmount = ratio;
-        durabilityFill.color = ratio < 0.25f ? Color.red
+        fill.fillAmount = ratio;
+        fill.color = ratio < 0.25f ? Color.red
             : ratio <= 0.5f ? Color.yellow
             : Color.green;
     }
@@ -58,11 +64,12 @@ public class InventorySlotUI : MonoBehaviour
         }
 
         icon.enabled = true;
+        levelLabel.Show(icon, item as EquipmentItem);
         UpdateDurabilityBar(item as EquipmentItem);
 
         if (item is EquipmentItem equipment)
         {
-            equipIcon.SetActive(equipment.isEquipped);
+            equipIcon.SetActive(false);
             icon.sprite = equipment.data._icon;
             amountText.text = "";
             if (!showDurabilityBar)
@@ -79,7 +86,7 @@ public class InventorySlotUI : MonoBehaviour
         {
             equipIcon.SetActive(false);
             icon.sprite = potion.data._icon;
-            amountText.text = potion.amount.ToString();
+            amountText.text = potion.data.RestoresMP ? $"MP {potion.amount}" : potion.amount.ToString();
             durabilityText.text = "";
         }
         else if (item is CreatureItem creature)
@@ -94,6 +101,7 @@ public class InventorySlotUI : MonoBehaviour
     public void Clear()
     {
         UpdateDurabilityBar(null);
+        levelLabel.Hide();
         icon.sprite = null;
         icon.enabled = false;
 

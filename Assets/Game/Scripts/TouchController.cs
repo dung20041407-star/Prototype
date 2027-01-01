@@ -4,12 +4,16 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
+[DefaultExecutionOrder(-100)]
 public class TouchController : MonoBehaviour
 {
     [SerializeField] private Movement movement;
 
     [SerializeField] private WorldInteractionInput worldInteractionInput;
 
+    [SerializeField, Min(0.01f)] private float tapDuration = 0.2f;
+    [SerializeField, Min(1f)] private float tapSlop = 15f;
+    private double pressedAt;
     private int movementTouchId = -1;
 
     [SerializeField] private bool isMoving;
@@ -25,7 +29,7 @@ public class TouchController : MonoBehaviour
     {
         ReadTouches();
 
-        if (isMoving && !IsMovementTouchStillPressed())
+        if (movementTouchId != -1 && !IsMovementTouchStillPressed())
         {
             EndMovementSession();
         }
@@ -73,7 +77,7 @@ public class TouchController : MonoBehaviour
         int touchId = touch.touchId.ReadValue();
         Vector2 position = touch.position.ReadValue();
 
-        if (!isMoving)
+        if (movementTouchId == -1)
         {
             if (IsTouchBlocked(position))
                 return;
@@ -86,12 +90,13 @@ public class TouchController : MonoBehaviour
             movementStartPosition = position;
             currentMovementPosition = position;
 
-            isMoving = true;
+            pressedAt = Time.unscaledTimeAsDouble;
+            isMoving = !movement.ManualAttack;
 
             return;
         }
 
-        if (touchId != movementTouchId)
+        if (touchId != movementTouchId && isMoving && !IsTouchBlocked(position))
         {
             TriggerDash();
         }
@@ -105,6 +110,8 @@ public class TouchController : MonoBehaviour
             return;
 
         currentMovementPosition = touch.position.ReadValue();
+        if (!isMoving && !IsQuickTap(currentMovementPosition))
+            isMoving = true;
     }
 
     private void HandleTouchReleased(TouchControl touch)
@@ -114,8 +121,19 @@ public class TouchController : MonoBehaviour
         if (touchId != movementTouchId)
             return;
 
+        Vector2 position = touch.position.ReadValue();
+        if (!isMoving && touch.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Ended &&
+            IsQuickTap(position) && !IsTouchBlocked(position))
+            movement.RequestAttack();
+
         EndMovementSession();
     }
+
+    private bool IsQuickTap(Vector2 position) =>
+        Time.unscaledTimeAsDouble - pressedAt < tapDuration &&
+        (position - movementStartPosition).sqrMagnitude < tapSlop * tapSlop;
+
+    private void OnDisable() => EndMovementSession();
 
     private void EndMovementSession()
     {
@@ -149,7 +167,8 @@ public class TouchController : MonoBehaviour
 
         foreach (RaycastResult result in results)
         {
-            if (result.gameObject.GetComponentInParent<InputBlocker>() != null)
+            if (result.gameObject.GetComponentInParent<InputBlocker>() != null ||
+                result.gameObject.GetComponentInParent<UnityEngine.UI.Selectable>() != null)
                 return true;
         }
 

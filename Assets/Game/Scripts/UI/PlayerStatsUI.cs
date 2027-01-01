@@ -21,6 +21,6 @@ public class PlayerStatsUI : MonoBehaviour
         HP.text = $"{playerStats.CurrentHp}";
         damage.text = $"{playerStats.HpDamage}";
         defense.text = $"{playerStats.Defense}";
-        summonCapacity.text = $"{playerStats.SummonCapacity}";
+        summonCapacity.text = $"{playerStats.CurrentMP}";
     }
 }

@@ -15,4 +15,4 @@ MonoBehaviour:
   _ID: 10003
   playerPrefab: {fileID: 8880382434072681526, guid: bbc50b48744d33c4480bf13439f069b9, type: 3}
   _icon: {fileID: -1591100961435601456, guid: d8027b57bdb259a4bbb064ae70687124, type: 3}
-  summonCost: 2
+  summonCost: 200

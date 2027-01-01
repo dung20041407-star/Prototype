@@ -66,6 +66,9 @@ public class EnemyHealthAndStability : MonoBehaviour, ICreatureDamageable
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
         currentHp = maxHp;
+        // Roll once per spawn, before a summon restores its saved HP.
+        int variation = maxHp / 5;
+        maxStability = UnityEngine.Random.Range(maxHp - variation, maxHp + variation + 1);
         currentStability = maxStability;
 
         if (spriteRenderer != null)

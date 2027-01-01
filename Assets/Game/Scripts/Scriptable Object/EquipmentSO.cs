@@ -11,22 +11,18 @@ public enum EquipmentType
     Spear,
     Armor,
     Greaves,
-    Gauntlets,
+    Necklace = 4,
     Boots
 }
 [CreateAssetMenu(menuName = "Items/Equipment")]
-public class EquipmentSO : ItemBaseSO
+public class EquipmentSO : GearDefinition
 {
     public EquipmentTier tier;
-    public EquipmentType type;
     public List<EquipmentEffectSO> effects;
 
     [Header("Upgrade recipe (Advanced only)")]
     public EquipmentSO upgradeFrom;
     public AdvancedMaterialSO upgradeMaterial;
-
-    [Header("Stats")]
-    public int maxDurability;
 
     public bool Accepts(AdvancedMaterialSO material)
     {
@@ -35,10 +31,4 @@ public class EquipmentSO : ItemBaseSO
         return material.type == (weapon ? AdvancedMaterialType.Weapon : AdvancedMaterialType.Armor);
     }
 
-    public int HpPercent;
-    public int DamagePercent;
-    public int StabilityDamagePercent;
-    public int DefensePercent;
-    public float AttackSpeedPercent;
-    public float MoveSpeedPercent;
 }

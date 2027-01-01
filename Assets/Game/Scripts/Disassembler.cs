@@ -12,7 +12,7 @@ public class Disassembler : MonoBehaviour
 
     public bool SetItem(int slotIndex)
     {
-        if (currentItem != null)
+        if (currentItem != null || backpackInventory.GetItem(slotIndex) is EquipmentItem { IsLevelGear: true })
             return false;
 
         InventoryItem item = backpackInventory.Remove(slotIndex);
@@ -30,13 +30,14 @@ public class Disassembler : MonoBehaviour
         if (currentItem == null)
             return;
 
-        backpackInventory.Add(currentItem);
+        if (!backpackInventory.Add(currentItem)) return;
         currentItem = null;
         OnCurrentItemChanged?.Invoke();
         SaveSystem.Instance.SaveDisassembler();
     }
     public void DisassembleItem()
     {
+        if (currentItem is EquipmentItem { IsLevelGear: true }) return;
         if (currentItem == null)
         {
             Debug.Log("No item in slot.");

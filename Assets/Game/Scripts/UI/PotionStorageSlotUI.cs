@@ -8,9 +8,11 @@ public class PotionStorageSlotUI : MonoBehaviour
     [SerializeField] private TMP_Text amountText;
     [SerializeField] private HealingPotionStorage healingPotionStorage;
 
+    [SerializeField] private bool mp;
+
     private void Start()
     {
-        healingPotionItemIcon.sprite = healingPotionStorage.healingPotionItem.data._icon;
+        healingPotionItemIcon.sprite = healingPotionStorage.GetPotion(mp).data._icon;
 
         healingPotionStorage.OnPotionChanged += Refresh;
         Refresh();
@@ -23,7 +25,7 @@ public class PotionStorageSlotUI : MonoBehaviour
 
     private void Refresh()
     {
-        int amount = healingPotionStorage.healingPotionItem.amount;
+        int amount = healingPotionStorage.GetPotion(mp).amount;
 
         amountText.text = amount.ToString();
 

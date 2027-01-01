@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class RepairSlotUI : MonoBehaviour
 {
     [SerializeField] private Image repairedItemIcon;
+    private readonly LevelGearLabel levelLabel = new();
     [SerializeField] private TMP_Text durabilityText;
     [SerializeField] private RepairStorage repairStorage;
 
@@ -22,6 +23,7 @@ public class RepairSlotUI : MonoBehaviour
     public void UpdateUI()
     {
         EquipmentItem equipment = repairStorage.currentItem;
+        levelLabel.Show(repairedItemIcon, equipment);
 
         if (equipment != null)
         {
